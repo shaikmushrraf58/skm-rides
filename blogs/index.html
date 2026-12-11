@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blogs · SKM Group</title>
+<meta name="description" content="SKM Group blog: route guides, riding tips and stories from Kashmir to Kanniyakumari.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#e0293f;--ink:#0b0d12;--paper:#f4f1ea;--muted:#9aa3b2;--card:#121621;--line:#232835;
+        --cond:'Barlow Condensed',Impact,sans-serif;--sans:'Inter',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6}
+  a{color:inherit}
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+       padding:14px clamp(16px,4vw,48px);background:rgba(11,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1a1e28}
+  .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo b{color:var(--red)}
+  .logo img{height:44px;width:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%)}
+  .nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none}
+  .nav ul a{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.85}
+  .nav ul a:hover,.nav ul a.on{opacity:1;color:#fff}
+  .nav ul a.on{border-bottom:2px solid var(--red)}
+  @media (max-width:640px){.nav ul li.hide-sm{display:none}}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:clamp(40px,8vh,80px) clamp(18px,5vw,40px)}
+  .eyebrow{font:700 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+  h1{font-family:var(--cond);font-weight:800;font-size:clamp(52px,9vw,110px);line-height:.88;text-transform:uppercase;margin:10px 0 16px}
+  .lead{color:var(--muted);max-width:640px;font-size:17px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 30px}
+  .tags button{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:transparent;
+               border:1px solid #3a4152;border-radius:99px;padding:8px 14px;cursor:pointer}
+  .tags button.on,.tags button:hover{background:var(--red);border-color:var(--red)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
+  .card:hover{border-color:var(--red)}
+  .card .img{aspect-ratio:16/9;background:#1a1f2b center/cover no-repeat}
+  .card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .meta{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card h2{font-family:var(--cond);font-size:30px;line-height:1;text-transform:uppercase}
+  .card p{color:#c4cad6;font-size:15px}
+  .card .more{margin-top:auto;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+  /* single post */
+  article{max-width:760px;margin:0 auto}
+  article .hero{aspect-ratio:16/8;border-radius:16px;background:#1a1f2b center/cover no-repeat;margin:22px 0 10px}
+  article .credit{font-size:12px;color:#6b7383;margin-bottom:28px}
+  article h1{font-size:clamp(44px,7vw,84px)}
+  article h3{font-family:var(--cond);font-size:30px;text-transform:uppercase;margin:34px 0 10px}
+  article p,article li{color:#d5dae3;font-size:17px;margin-bottom:14px}
+  article ul,article ol{padding-left:22px;margin-bottom:14px}
+  article table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}
+  article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  article th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .back{display:inline-block;margin-bottom:6px;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+  .back:hover{color:#fff}
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px;color:#c4cad6;font-size:15px;margin:22px 0}
+
+  footer{padding:28px;text-align:center;color:#5c6473;font-size:13px;border-top:1px solid #1a1e28;margin-top:40px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li class="hide-sm"><a href="/#ride">Ride</a></li>
+    <li class="hide-sm"><a href="/#map">Map</a></li>
+    <li><a href="/blogs/" class="on">Blogs</a></li>
+    <li class="hide-sm"><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer>© <span id="yr"></span> SKM Group · skmgroup.dpdns.org</footer>
+
+<script>
+/* =====================================================================
+   HOW TO ADD A NEW BLOG POST
+   Copy one { ... } block below, give it a new unique "slug", and fill in
+   the title, date (YYYY-MM-DD), tags, image, summary and body (HTML).
+   The newest date shows first. A post's own link is /blogs/#your-slug
+   ===================================================================== */
+const C='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const POSTS = [
+ {
+  slug: 'kashmir-to-kanniyakumari-route',
+  title: 'Kashmir to Kanniyakumari: the route',
+  date: '2026-12-12',
+  tags: ['Route guide'],
+  image: C+'e/e2/Sonmarg.JPG/1920px-Sonmarg.JPG',
+  credit: 'Sonamarg — Revoshots, CC BY-SA 4.0, Wikimedia Commons',
+  summary: 'Seventeen stops and roughly 10,000 km, from the glaciers of Sonamarg to land’s end at Kanniyakumari.',
+  body: `
+   <p>This is the route behind the ride on our home page. It zig-zags down the whole country so it takes in the Himalaya, high-altitude lakes, the Thar, the tea country of the North-East, the waterfalls of central India, the Western Ghats and finally three seas meeting at the southern tip.</p>
+   <h3>The stops</h3>
+   <table>
+    <tr><th>#</th><th>Stop</th><th>State</th><th>Terrain</th></tr>
+    <tr><td>1</td><td>Sonamarg</td><td>Jammu &amp; Kashmir</td><td>Himalaya, river valley</td></tr>
+    <tr><td>2</td><td>Pangong Tso</td><td>Ladakh</td><td>High-altitude lake</td></tr>
+    <tr><td>3</td><td>Chandratal</td><td>Himachal Pradesh</td><td>Lake, Spiti</td></tr>
+    <tr><td>4</td><td>Mustard fields</td><td>Punjab</td><td>Farmland</td></tr>
+    <tr><td>5</td><td>Thar Desert</td><td>Rajasthan</td><td>Dunes</td></tr>
+    <tr><td>6</td><td>Nanda Devi</td><td>Uttarakhand</td><td>Himalaya</td></tr>
+    <tr><td>7</td><td>Gurudongmar Lake</td><td>Sikkim</td><td>Glacial lake</td></tr>
+    <tr><td>8</td><td>Tea gardens</td><td>Assam</td><td>Plantations</td></tr>
+    <tr><td>9</td><td>Nohkalikai Falls</td><td>Meghalaya</td><td>Waterfall, cliffs</td></tr>
+    <tr><td>10</td><td>Chitrakote Falls</td><td>Chhattisgarh</td><td>River, waterfall</td></tr>
+    <tr><td>11</td><td>Malshej Ghat</td><td>Maharashtra</td><td>Western Ghats</td></tr>
+    <tr><td>12</td><td>Cola Bay</td><td>Goa</td><td>Arabian Sea coast</td></tr>
+    <tr><td>13</td><td>Jog Falls</td><td>Karnataka</td><td>Waterfall</td></tr>
+    <tr><td>14</td><td>Nilgiri Hills</td><td>Tamil Nadu</td><td>Tea estates</td></tr>
+    <tr><td>15</td><td>Athirappilly Falls</td><td>Kerala</td><td>Rainforest waterfall</td></tr>
+    <tr><td>16</td><td>Alappuzha backwaters</td><td>Kerala</td><td>Backwaters</td></tr>
+    <tr><td>17</td><td>Kanniyakumari</td><td>Tamil Nadu</td><td>Land’s end, three seas</td></tr>
+   </table>
+   <h3>Planning notes</h3>
+   <ul>
+    <li><b>Distance:</b> about 10,000 km as routed here. A direct Srinagar to Kanniyakumari run is much shorter, roughly 3,700 km; the detours are the point.</li>
+    <li><b>Season:</b> the high Himalayan passes are usually open only from about June to September, while the south and the Western Ghats are wettest in the June to September monsoon. Plan the north for summer and the south for after the rains, or split the ride into legs.</li>
+    <li><b>Time:</b> allow at least six to eight weeks to ride it end to end without rushing.</li>
+   </ul>
+   <div class="note">Road conditions, closures and permit rules change every season. Check the latest updates from the state and district authorities before you set off.</div>`
+ },
+ {
+  slug: 'riding-the-himalaya',
+  title: 'Riding the Himalaya: altitude, timing and permits',
+  date: '2026-12-11',
+  tags: ['Tips','Himalaya'],
+  image: C+'7/70/Chandratal_Lake%2C_Himachal_Pradesh.jpg/1920px-Chandratal_Lake%2C_Himachal_Pradesh.jpg',
+  credit: 'Chandratal Lake — Vivek Kumar Srivastava, CC BY-SA 4.0, Wikimedia Commons',
+  summary: 'How to ride Ladakh, Spiti and North Sikkim safely: acclimatisation, the riding season and paperwork.',
+  body: `
+   <p>Ladakh, Spiti and North Sikkim are the highlights of any India ride, and also the hardest on rider and bike. A little planning makes a huge difference.</p>
+   <h3>Acclimatise first</h3>
+   <ul>
+    <li>Gain height slowly. Spend at least one or two rest days at a base like Leh or Kaza before going higher.</li>
+    <li>Drink plenty of water and avoid alcohol for the first days at altitude.</li>
+    <li>Headache, nausea, dizziness or breathlessness at rest are warning signs of altitude sickness. Stop climbing, and if they get worse, go down and get medical help.</li>
+   </ul>
+   <h3>Pick the season</h3>
+   <p>Most high passes open around late May or June and close with the first heavy snow, usually by October. Lakes like Pangong Tso, Chandratal and Gurudongmar can freeze over in winter, and many roads to them are shut.</p>
+   <h3>Paperwork</h3>
+   <ul>
+    <li>Some border areas need permits, for example parts of Ladakh and North Sikkim. Rules differ for Indian and foreign nationals and change often, so check with the local administration before you go.</li>
+    <li>Carry your licence, registration, insurance and pollution certificate, plus printed copies.</li>
+   </ul>
+   <h3>Bike prep</h3>
+   <ul>
+    <li>Fresh tyres, chain and brake pads before you leave; there are long gaps between workshops.</li>
+    <li>Carry a puncture kit, tyre inflator, spare clutch and accelerator cables, and a basic tool roll.</li>
+    <li>Fuel stops can be over 200 km apart; carry extra fuel on the longest stretches.</li>
+   </ul>`
+ },
+ {
+  slug: 'packing-list-long-ride',
+  title: 'Packing list for a long motorcycle tour',
+  date: '2026-12-10',
+  tags: ['Tips','Gear'],
+  image: C+'d/db/The_Great_Indian_Thar_Desert.jpg/1920px-The_Great_Indian_Thar_Desert.jpg',
+  credit: 'The Great Indian Thar Desert — Kanthi Kiran, CC BY-SA 4.0, Wikimedia Commons',
+  summary: 'Everything that should go on the bike for a ride that crosses snow, desert and monsoon.',
+  body: `
+   <p>Riding the length of India means packing for every climate at once: below-freezing passes, 45°C desert and monsoon rain. Pack light, pack in layers, and keep the essentials easy to reach.</p>
+   <h3>Riding gear</h3>
+   <ul>
+    <li>Full-face helmet, riding jacket and pants with armour, gloves (one summer, one winter pair), and riding boots</li>
+    <li>Thermal base layers and a fleece for the high passes</li>
+    <li>Rain suit and waterproof boot and glove covers</li>
+   </ul>
+   <h3>For the bike</h3>
+   <ul>
+    <li>Puncture repair kit and compact inflator</li>
+    <li>Basic tools, spare fuses, cables and a chain lube</li>
+    <li>Waterproof saddlebags or dry bags and bungee straps</li>
+    <li>Phone mount and a power bank</li>
+   </ul>
+   <h3>For you</h3>
+   <ul>
+    <li>First-aid kit and any personal medicines</li>
+    <li>Sunscreen, lip balm and sunglasses (the sun at altitude is fierce)</li>
+    <li>Reusable water bottle and some dry snacks</li>
+    <li>Documents and copies in a waterproof pouch</li>
+   </ul>`
+ },
+ {
+  slug: 'monsoon-riding-western-ghats',
+  title: 'Monsoon riding in the Western Ghats',
+  date: '2026-12-09',
+  tags: ['Tips','Western Ghats'],
+  image: C+'2/2b/Malshej_Hills.jpg/1920px-Malshej_Hills.jpg',
+  credit: 'Malshej Hills — An@vrin, CC BY-SA 3.0, Wikimedia Commons',
+  summary: 'Waterfalls on every bend and clouds on the road. How to enjoy the ghats in the rain and stay safe.',
+  body: `
+   <p>From Malshej to Jog Falls and Athirappilly, the Western Ghats are at their most beautiful in the monsoon, and at their most slippery. These are the habits that keep a wet ride fun.</p>
+   <h3>On the road</h3>
+   <ul>
+    <li>Slow down and brake earlier. Painted lines, metal plates and leaves get very slippery when wet.</li>
+    <li>Ride smooth: gentle throttle, no sudden braking or leaning in corners.</li>
+    <li>In fog, use low beam and keep extra distance; high beam just reflects off the cloud.</li>
+    <li>Watch for landslides, fallen rocks and water flowing across the road on ghat sections.</li>
+   </ul>
+   <h3>For the bike</h3>
+   <ul>
+    <li>Tyres with good tread depth and the right pressure make the biggest difference.</li>
+    <li>Clean and lube the chain more often in the rain.</li>
+    <li>Check that brakes and lights work after riding through deep water.</li>
+   </ul>
+   <div class="note">If a road is flooded or a ghat section is closed, wait it out. No view is worth the risk.</div>`
+ },
+];
+
+/* ---------- rendering ---------- */
+const app=document.getElementById('app');
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const sorted=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+let filter='All';
+
+function list(){
+  document.title='Blogs · SKM Group';
+  const tags=['All',...new Set(POSTS.flatMap(p=>p.tags))];
+  const shown=sorted.filter(p=>filter==='All'||p.tags.includes(filter));
+  app.innerHTML=`<div class="eyebrow">Stories from the road</div><h1>Blogs</h1>
+    <p class="lead">Route guides, riding tips and stories from our rides across India, from Kashmir to Kanniyakumari.</p>
+    <div class="tags">${tags.map(t=>`<button class="${t===filter?'on':''}" data-t="${t}">${t}</button>`).join('')}</div>
+    <div class="grid">${shown.map(p=>`<a class="card" href="#${p.slug}">
+      <div class="img" style="background-image:url('${p.image.replace('/1920px-','/960px-')}')"></div>
+      <div class="body"><div class="meta">${fmt(p.date)} · ${p.tags.join(' · ')}</div>
+      <h2>${p.title}</h2><p>${p.summary}</p><span class="more">Read more →</span></div></a>`).join('')}</div>`;
+  app.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>{filter=b.dataset.t;list();});
+}
+function post(p){
+  document.title=p.title+' · SKM Group';
+  app.innerHTML=`<article><a class="back" href="#">← All blogs</a>
+    <div class="meta">${fmt(p.date)} · ${p.tags.join(' · ')}</div><h1>${p.title}</h1>
+    <div class="hero" style="background-image:url('${p.image}')"></div><div class="credit">Photo: ${p.credit}</div>
+    ${p.body}<p style="margin-top:30px"><a class="back" href="#">← All blogs</a></p></article>`;
+  scrollTo(0,0);
+}
+function route(){ const s=location.hash.slice(1); const p=POSTS.find(x=>x.slug===s); p?post(p):list(); }
+addEventListener('hashchange',route); route();
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
