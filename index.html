@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKM Rides — Moto Vlogs, Road Trips & Creator Studio</title>
+<meta name="description" content="SKM Rides: motorcycle vlogs, long rides across India, gear reviews and creator collabs.">
+<meta property="og:title" content="SKM Rides — Moto Vlogs & Creator Studio">
+<meta property="og:description" content="Ride stories, gear reviews and brand collabs from the saddle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --bg2:#141416; --card:#1a1a1d; --line:#2a2a2f;
+  --text:#f3f1ec; --muted:#9a9890; --accent:#ff5a1f; --accent2:#ffb21f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400;line-height:.95}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:"Bebas Neue";font-size:30px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo span{color:var(--accent)}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.links a{color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;transition:transform .2s,background .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#ff7340;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:28px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:70px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg svg{width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.95) 0%,rgba(11,11,12,.55) 55%,rgba(11,11,12,.2) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:22px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#e33;box-shadow:0 0 0 4px rgba(238,51,51,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(238,51,51,0)}}
+.hero h1{font-size:clamp(64px,11vw,150px);max-width:900px}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.hero p{max-width:520px;color:#cfccc4;font-size:18px;margin:24px 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+.stat b{display:block;font-family:"Bebas Neue";font-size:46px;font-weight:400;line-height:1}
+.stat small{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+/* MARQUEE */
+.marquee{background:var(--accent);color:#0b0b0c;overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee div{display:inline-block;animation:slide 28s linear infinite;font-family:"Bebas Neue";font-size:28px;letter-spacing:.06em}
+.marquee span{margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:50px;flex-wrap:wrap}
+.head h2{font-size:clamp(48px,7vw,84px)}
+.head p{color:var(--muted);max-width:420px}
+.kicker{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:block}
+
+/* VIDEOS */
+.filters{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;font:500 13px Inter;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s;cursor:pointer}
+.vid:hover{transform:translateY(-6px);border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.thumb .art{position:absolute;inset:0}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;border:2px solid rgba(255,255,255,.8);transition:.25s}
+.vid:hover .play i{background:var(--accent);border-color:var(--accent);transform:scale(1.1)}
+.play i::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);font-size:12px;padding:2px 8px;border-radius:6px;font-weight:600}
+.vid .meta{padding:18px 20px 22px}
+.vid .cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+.vid h3{font-family:Inter;font-weight:600;font-size:18px;line-height:1.35;margin:8px 0 10px}
+.vid .info{color:var(--muted);font-size:13px}
+
+/* ROUTES */
+.routes{background:var(--bg2)}
+.route-list{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.map{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;aspect-ratio:1/1}
+.map svg{width:100%;height:100%}
+.r{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.r:first-child{border-top:1px solid var(--line)}
+.r .n{font-family:"Bebas Neue";font-size:38px;color:var(--accent);line-height:1;min-width:46px}
+.r h3{font-family:Inter;font-weight:600;font-size:19px}
+.r p{color:var(--muted);font-size:14px}
+.r .km{font-size:12px;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:4px}
+
+/* GARAGE */
+.garage{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gear{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;transition:.3s}
+.gear:hover{border-color:var(--accent)}
+.gear .ic{width:52px;height:52px;border-radius:14px;background:rgba(255,90,31,.12);display:grid;place-items:center;margin-bottom:20px}
+.gear .ic svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.8}
+.gear small{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.gear h3{font-family:Inter;font-weight:600;font-size:18px;margin:6px 0 8px}
+.gear p{color:var(--muted);font-size:14px}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.portrait svg{width:100%;height:100%}
+.badge{position:absolute;left:20px;bottom:20px;background:var(--accent);color:#fff;padding:14px 20px;border-radius:14px}
+.badge b{font-family:"Bebas Neue";font-size:34px;font-weight:400;display:block;line-height:1}
+.badge small{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.about h2{font-size:clamp(48px,6vw,76px);margin-bottom:22px}
+.about p{color:#cfccc4;margin-bottom:16px}
+.socials{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.socials a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;transition:.2s}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+
+/* COLLAB */
+.collab{background:linear-gradient(135deg,#ff5a1f 0%,#c2310a 100%);border-radius:32px;padding:70px 60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;position:relative;overflow:hidden}
+.collab::before{content:"SKM";position:absolute;right:-30px;bottom:-80px;font-family:"Bebas Neue";font-size:320px;color:rgba(0,0,0,.12);line-height:1}
+.collab h2{font-size:clamp(48px,6vw,80px);position:relative}
+.collab p{color:rgba(255,255,255,.85);margin:18px 0;position:relative}
+.collab ul{list-style:none;position:relative}
+.collab li{padding:8px 0;font-weight:500}
+.collab li::before{content:"→ "}
+form{background:rgba(11,11,12,.92);border-radius:22px;padding:30px;display:grid;gap:14px;position:relative}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:12px;font:15px Inter}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-content:center;border:0;cursor:pointer}
+.ok{display:none;color:var(--accent2);font-weight:600;text-align:center}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:24px}
+.modal.open{display:grid}
+.modal .box{width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;position:relative}
+.modal iframe{width:100%;height:100%;border:0}
+.modal .x{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .garage{grid-template-columns:repeat(2,1fr)}
+  .route-list,.about,.collab{grid-template-columns:1fr}
+  .collab{padding:48px 28px}
+}
+@media(max-width:720px){
+  .links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .burger{display:block}
+  nav .btn-primary{display:none}
+  .grid,.garage{grid-template-columns:1fr}
+  .stats{gap:28px}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 40 40"><circle cx="11" cy="26" r="8" fill="none" stroke="#ff5a1f" stroke-width="3"/><circle cx="31" cy="26" r="8" fill="none" stroke="#ff5a1f" stroke-width="3"/><path d="M11 26 L18 14 H26 L31 26 M18 14 L22 26 H11" fill="none" stroke="#f3f1ec" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      SKM<span>RIDES</span>
+    </a>
+    <div class="links" id="links">
+      <a href="#videos">Vlogs</a>
+      <a href="#routes">Routes</a>
+      <a href="#garage">Garage</a>
+      <a href="#about">About</a>
+      <a href="#collab">Collab</a>
+    </div>
+    <a href="#collab" class="btn btn-primary">Work with me</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0a"/><stop offset=".55" stop-color="#7a2a0e"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1150" cy="560" r="260" fill="url(#sun)"/>
+      <circle cx="1150" cy="560" r="90" fill="#ffd9a0"/>
+      <path d="M0 600 L180 470 L320 560 L520 380 L700 540 L880 420 L1050 560 L1250 400 L1420 520 L1600 430 V900 H0Z" fill="#3a1608"/>
+      <path d="M0 690 L220 590 L430 660 L640 560 L860 650 L1080 570 L1300 660 L1600 580 V900 H0Z" fill="#1e0b05"/>
+      <path d="M700 900 C 900 780, 1050 720, 1160 690 L1180 690 C 1090 730, 980 800, 900 900Z" fill="#2c2c2c"/>
+      <path d="M800 900 C 960 790, 1080 730, 1170 692" stroke="#ffb21f" stroke-width="4" stroke-dasharray="22 18" fill="none"/>
+      <!-- rider silhouette -->
+      <g transform="translate(1040 640) scale(.9)" fill="#0b0b0c">
+        <circle cx="0" cy="60" r="34"/><circle cx="150" cy="60" r="34"/>
+        <circle cx="0" cy="60" r="20" fill="#3a1608"/><circle cx="150" cy="60" r="20" fill="#3a1608"/>
+        <path d="M0 60 L40 10 L110 10 L150 60 L120 60 L95 30 L50 30 L20 60Z"/>
+        <path d="M110 10 L130 -10 L140 -8 L125 15Z"/>
+        <path d="M55 8 L70 -45 Q80 -60 95 -52 L100 -30 L85 8Z"/>
+        <circle cx="88" cy="-70" r="18"/>
+        <path d="M95 -45 L128 -12 L122 -6 L90 -32Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="tag">New vlog every Sunday</div>
+    <h1>Throttle up.<br><em>Live the road.</em></h1>
+    <p>Moto vlogs, long-distance rides across India, honest gear reviews and stories from the saddle. Grab your helmet — we're going somewhere.</p>
+    <div class="cta">
+      <a href="#videos" class="btn btn-primary">▶ Watch latest ride</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-ghost">Subscribe on YouTube</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="48000">0</b><small>Kilometres ridden</small></div>
+      <div class="stat"><b data-count="120">0</b><small>Vlogs published</small></div>
+      <div class="stat"><b data-count="22">0</b><small>States explored</small></div>
+    </div>
+  </div>
+  <div class="scroll">Scroll ↓</div>
+</header>
+
+<div class="marquee"><div>
+  <span>Ladakh</span>★<span>Spiti Valley</span>★<span>Konkan Coast</span>★<span>Western Ghats</span>★<span>Rann of Kutch</span>★<span>Northeast Loop</span>★<span>Ladakh</span>★<span>Spiti Valley</span>★<span>Konkan Coast</span>★<span>Western Ghats</span>★<span>Rann of Kutch</span>★<span>Northeast Loop</span>★
+</div></div>
+
+<section id="videos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Latest from the channel</span><h2>Fresh off<br>the road</h2></div>
+      <p>Full-length ride vlogs, quick reviews and behind-the-scenes. Tap any card to watch.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="ride">Ride vlogs</button>
+      <button data-f="review">Reviews</button>
+      <button data-f="tips">Tips</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="routes" class="routes">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Ride map</span><h2>Routes I've<br>conquered</h2></div>
+      <p>Every trip comes with route notes, fuel stops and stay tips in the video description.</p>
+    </div>
+    <div class="route-list">
+      <div class="map reveal">
+        <svg viewBox="0 0 400 400">
+          <path d="M150 30 L210 25 L250 60 L235 95 L290 110 L345 130 L360 165 L320 170 L300 200 L270 210 L250 260 L225 320 L200 375 L180 340 L160 290 L140 250 L95 215 L60 200 L70 170 L110 150 L120 110 L140 80Z" fill="#232327" stroke="#3a3a40" stroke-width="2"/>
+          <path d="M165 55 Q190 80 175 120 T150 190 T190 280 T200 360" stroke="#ff5a1f" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <path d="M175 120 Q240 130 320 150" stroke="#ffb21f" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <path d="M150 190 Q110 200 75 185" stroke="#ffb21f" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <g fill="#ff5a1f"><circle cx="165" cy="55" r="7"/><circle cx="320" cy="150" r="7"/><circle cx="75" cy="185" r="7"/><circle cx="200" cy="360" r="7"/><circle cx="175" cy="120" r="5" fill="#f3f1ec"/></g>
+          <g font-family="Inter" font-size="12" fill="#f3f1ec" font-weight="600"><text x="178" y="50">Ladakh</text><text x="282" y="140">Northeast</text><text x="30" y="178">Kutch</text><text x="212" y="365">Kerala</text><text x="188" y="122">Delhi</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="r reveal"><div class="n">01</div><div><h3>Manali → Leh → Khardung La</h3><p>High passes, river crossings and the thinnest air my bike has ever breathed.</p><div class="km">1,850 km · 9 days</div></div></div>
+        <div class="r reveal"><div class="n">02</div><div><h3>Northeast Seven Sisters Loop</h3><p>Living root bridges, tea estates and some of the best twisties in the country.</p><div class="km">3,400 km · 16 days</div></div></div>
+        <div class="r reveal"><div class="n">03</div><div><h3>Konkan Coastal Highway</h3><p>Beaches, ferries and fish thali stops all the way from Mumbai to Goa.</p><div class="km">640 km · 4 days</div></div></div>
+        <div class="r reveal"><div class="n">04</div><div><h3>Rann of Kutch White Desert</h3><p>Salt flats under a full moon — the most surreal ride of the year.</p><div class="km">1,100 km · 5 days</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garage">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">The garage</span><h2>Machine &amp;<br>creator kit</h2></div>
+      <p>The bike and the gear behind every frame. Edit these cards with your exact setup.</p>
+    </div>
+    <div class="garage">
+      <div class="gear reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h5l3 7M10 9l3 7"/></svg></div><small>Main ride</small><h3>Adventure Tourer</h3><p>Long-travel suspension, panniers and a tank range built for remote stretches.</p></div>
+      <div class="gear reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg></div><small>Camera</small><h3>Action Cam + Chin Mount</h3><p>Stabilised 4K footage with a helmet chin mount for that rider POV.</p></div>
+      <div class="gear reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 014 4v5a4 4 0 01-8 0V7a4 4 0 014-4z"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><small>Audio</small><h3>Wireless Helmet Mic</h3><p>Wind-muffled commentary so every story comes through clear at speed.</p></div>
+      <div class="gear reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><small>Riding gear</small><h3>Full ATGATT Kit</h3><p>Helmet, armoured jacket, gloves, pants and boots — every single ride.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div class="portrait reveal">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1208"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#pg)"/>
+        <circle cx="200" cy="200" r="90" fill="#0b0b0c"/>
+        <path d="M120 190 Q200 150 285 190 L280 225 Q200 205 120 225Z" fill="#ff5a1f" opacity=".85"/>
+        <path d="M60 500 Q70 330 200 310 Q330 330 340 500Z" fill="#0b0b0c"/>
+        <path d="M150 340 L200 420 L250 340" stroke="#ff5a1f" stroke-width="6" fill="none"/>
+      </svg>
+      <div class="badge"><b>5+ YRS</b><small>On two wheels</small></div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">The rider behind the lens</span>
+      <h2>Hey, I'm SKM.</h2>
+      <p>I started filming my weekend rides just to remember them. Five years later it's a full-time obsession — chasing sunrises on mountain passes, finding the best roadside chai, and sharing every kilometre with a community of riders who get it.</p>
+      <p>On this channel you'll find honest gear reviews, detailed route guides and the unfiltered highs and lows of life on the road. Ride safe, ride far.</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15V9l5.8 3z"/></svg>YouTube</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1C3.5 2.5 2.5 3.5 2.3 8 2.2 9 2.2 9.3 2.2 12s0 3 .1 4c.2 4.5 1.2 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c4.5-.2 5.5-1.2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4C21.5 3.5 20.5 2.5 16 2.3c-1-.1-1.3-.1-4-.1z"/></svg>Instagram</a>
+        <a href="mailto:hello@skmgroup.dpdns.org"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm0 2.8V17h16V9.8l-8 5z"/></svg>Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collab" style="padding-top:0">
+  <div class="wrap">
+    <div class="collab reveal">
+      <div>
+        <span class="kicker" style="color:#fff">Brands &amp; creators</span>
+        <h2>Let's ride<br>together.</h2>
+        <p>Looking to reach an engaged audience of riders and travellers? I partner with brands that make the road better.</p>
+        <ul>
+          <li>Dedicated ride vlogs &amp; integrations</li>
+          <li>Gear &amp; motorcycle reviews</li>
+          <li>Instagram reels &amp; shorts</li>
+          <li>Tourism &amp; destination features</li>
+          <li>Group rides &amp; events</li>
+        </ul>
+      </div>
+      <form id="form">
+        <input required name="name" placeholder="Your name">
+        <input required type="email" name="email" placeholder="Email address">
+        <select name="type"><option>Brand collaboration</option><option>Creator collab</option><option>Group ride / event</option><option>Just saying hi</option></select>
+        <textarea required name="message" placeholder="Tell me about your idea…"></textarea>
+        <button class="btn btn-primary" type="submit">Send message →</button>
+        <div class="ok" id="ok">Opening your email app — talk soon! 🏍️</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> SKM Rides · skmgroup.dpdns.org</div>
+    <div>Ride safe. Wear your gear. 🏍️</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="x" aria-label="Close">×</button><iframe id="frame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>
+
+<script>
+/* ===== EDIT YOUR VIDEOS HERE =====
+   yt: the YouTube video ID (the part after watch?v=). Leave "" to open your channel instead. */
+const CHANNEL = "https://www.youtube.com/";
+const VIDEOS = [
+  {t:"Khardung La on a Cold Morning — Ladakh Ep. 4", c:"ride", d:"24:18", v:"18K views · 2 weeks ago", yt:"", h:[18,25]},
+  {t:"Riding the Konkan Coast: Mumbai to Goa in 4 Days", c:"ride", d:"31:02", v:"26K views · 1 month ago", yt:"", h:[195,170]},
+  {t:"Best Riding Jacket Under ₹10K? Honest Review", c:"review", d:"12:45", v:"9.4K views · 3 weeks ago", yt:"", h:[30,0]},
+  {t:"Night Ride Across the White Rann of Kutch", c:"ride", d:"19:37", v:"41K views · 2 months ago", yt:"", h:[230,260]},
+  {t:"10 Things I Pack for Every Long Ride", c:"tips", d:"9:58", v:"15K views · 1 month ago", yt:"", h:[40,15]},
+  {t:"My Helmet Camera Setup for Clear Audio", c:"tips", d:"8:21", v:"7.8K views · 5 weeks ago", yt:"", h:[280,320]},
+];
+const grid=document.getElementById('grid');
+function art(i,[a,b]){return `<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${a},55%,22%)"/><stop offset="1" stop-color="hsl(${b},80%,55%)"/></linearGradient></defs><rect width="320" height="180" fill="url(#g${i})"/><circle cx="${220-i*15}" cy="105" r="${26+i*3}" fill="hsl(${b},90%,75%)" opacity=".7"/><path d="M0 130 L${60+i*8} ${90-i*4} L130 125 L${200+i*5} 80 L260 120 L320 100 V180 H0Z" fill="hsl(${a},40%,12%)"/><path d="M120 180 Q170 140 200 125 L206 125 Q180 145 160 180Z" fill="#222"/></svg>`}
+function render(f){grid.innerHTML=VIDEOS.map((x,i)=>({x,i})).filter(o=>f==='all'||o.x.c===f).map(({x,i})=>`
+  <article class="vid" data-i="${i}"><div class="thumb">${x.yt?`<img class="art" style="width:100%;height:100%;object-fit:cover" src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="">`:art(i,x.h)}<div class="play"><i></i></div><span class="dur">${x.d}</span></div>
+  <div class="meta"><span class="cat">${{ride:'Ride vlog',review:'Review',tips:'Tips'}[x.c]}</span><h3>${x.t}</h3><div class="info">${x.v}</div></div></article>`).join('')}
+render('all');
+document.getElementById('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');render(e.target.dataset.f)});
+const modal=document.getElementById('modal'),frame=document.getElementById('frame');
+grid.addEventListener('click',e=>{const c=e.target.closest('.vid');if(!c)return;const v=VIDEOS[c.dataset.i];if(!v.yt){window.open(CHANNEL,'_blank');return}frame.src=`https://www.youtube.com/embed/${v.yt}?autoplay=1`;modal.classList.add('open')});
+function close(){modal.classList.remove('open');frame.src=''}
+document.getElementById('x').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* nav */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+document.getElementById('burger').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,t0=performance.now();(function step(t){const p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+(p===1?'+':'');if(p<1)requestAnimationFrame(step)})(t0)});
+
+/* contact form -> mailto */
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href=`mailto:hello@skmgroup.dpdns.org?subject=${encodeURIComponent(d.get('type')+' — '+d.get('name'))}&body=${encodeURIComponent(d.get('message')+'\n\nFrom: '+d.get('name')+' <'+d.get('email')+'>')}`;document.getElementById('ok').style.display='block'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
