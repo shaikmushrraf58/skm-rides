@@ -62,7 +62,6 @@
   };
   const m = await SKM.drawMap(document.getElementById('imap'), { onClick: pick, tip: document.getElementById('tip') });
   if (!m) return;
-  SKM.drawRoute(m.svg, SKM.RIDE);
   const start = location.hash.slice(1);
   if (m.paths[start]) pick(start, m.paths[start]);
 })();
