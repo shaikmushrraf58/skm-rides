@@ -148,6 +148,44 @@ form .btn{justify-content:center;border:0;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
+
+/* ===== SCROLL RIDE ===== */
+.ride{position:relative;height:440vh;background:#070708;--bike:url('1796972035970_1772215210477.png')}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 78%,rgba(227,30,36,.32),transparent 70%),linear-gradient(#050505 0%,#120607 62%,#0b0b0c 100%)}
+.sunr{position:absolute;left:50%;bottom:30vh;width:42vh;height:42vh;margin-left:-21vh;border-radius:50%;background:radial-gradient(circle,#ff4a3d 0%,#b3121a 45%,rgba(179,18,26,0) 70%);opacity:.55;filter:blur(2px)}
+.mtn{position:absolute;left:0;width:100%;background-repeat:repeat-x;background-position:0 100%;will-change:background-position}
+.mtn.far{bottom:24vh;height:34vh;opacity:.55;background-size:auto 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V260L90 170 160 230 260 90 330 160 420 60 520 200 600 140 700 230 800 70 880 150 980 100 1080 210 1200 260V400Z' fill='%23241012'/%3E%3Cpath d='M260 90 290 130 275 128 300 160 260 140 240 120ZM420 60 452 105 430 100 445 125 410 100 400 90ZM800 70 830 110 812 108 826 130 790 104 782 95Z' fill='%236a4a4c'/%3E%3C/svg%3E")}
+.mtn.mid{bottom:24vh;height:24vh;background-size:auto 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V200L70 150 120 190 200 110 270 180 330 140 420 210 500 120 590 190 650 160 740 220 820 150 900 200V300Z' fill='%23130a0b'/%3E%3Cg fill='%230c0809'%3E%3Cpath d='M40 300 60 230 80 300ZM150 300 175 215 200 300ZM380 300 398 240 416 300ZM560 300 585 205 610 300ZM700 300 718 245 736 300ZM840 300 862 225 884 300Z'/%3E%3C/g%3E%3C/svg%3E")}
+.road{position:absolute;left:0;right:0;bottom:0;height:24vh;background:linear-gradient(#1c1c1f 0%,#111113 40%,#08080a 100%);border-top:2px solid #2c2c31}
+.road .dash{position:absolute;left:0;top:46%;width:100%;height:5px;background:repeating-linear-gradient(90deg,#e31e24 0 90px,transparent 90px 190px);will-change:background-position;box-shadow:0 0 12px rgba(227,30,36,.5)}
+.road .edge{position:absolute;left:0;top:12%;width:100%;height:2px;background:repeating-linear-gradient(90deg,#3a3a40 0 30px,transparent 30px 60px);opacity:.7}
+.streaks{position:absolute;inset:0;pointer-events:none}
+.streaks i{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));opacity:0}
+.bikewrap{position:absolute;left:0;top:0;will-change:transform;transform-origin:30% 100%;z-index:2;opacity:0;transition:opacity .8s}
+.bikewrap.ready{opacity:1}
+.bikewrap.blend{mix-blend-mode:lighten}
+.bikeimg{position:relative;overflow:hidden;background:var(--bike) no-repeat}
+.wheel{position:absolute;border-radius:50%;
+ -webkit-mask-image:radial-gradient(circle closest-side,transparent 37%,#000 41%,#000 69.6%,transparent 70.4%),linear-gradient(transparent 46%,#000 54%);
+ -webkit-mask-composite:source-in;mask-image:radial-gradient(circle closest-side,transparent 37%,#000 41%,#000 69.6%,transparent 70.4%),linear-gradient(transparent 46%,#000 54%);mask-composite:intersect}
+.wheel .spin{position:absolute;inset:0;will-change:transform}
+.wheel .h{position:absolute;left:0;width:100%;height:50%;background:var(--bike) no-repeat}
+.wheel .h.b{top:50%}.wheel .h.t{top:0;transform:rotate(180deg)}
+.glowlamp{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,200,120,.25) 35%,transparent 70%);mix-blend-mode:screen;pointer-events:none}
+.beam{position:absolute;height:60%;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,235,190,.35),rgba(255,235,190,0));clip-path:polygon(0 45%,100% 0,100% 100%,0 55%);mix-blend-mode:screen;pointer-events:none}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(160,140,130,.35),transparent 70%);pointer-events:none}
+.rcopy{position:absolute;left:0;right:0;top:13vh;z-index:1;text-align:center;pointer-events:none}
+.rcopy h2{position:absolute;left:0;right:0;font-size:clamp(42px,6.5vw,100px);opacity:0;transform:translateY(30px);will-change:opacity,transform}
+.rcopy h2 span{color:var(--accent)}
+.rkick{position:absolute;left:0;right:0;top:9vh;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.hud{position:absolute;left:4vw;bottom:5vh;display:flex;gap:34px;z-index:3}
+.hud div{font-family:"Bebas Neue";font-size:40px;line-height:1}
+.hud small{display:block;font-family:Inter;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.prog{position:absolute;right:4vw;bottom:6vh;width:180px;height:3px;background:#2a2a2f;border-radius:3px;z-index:3}
+.prog b{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;box-shadow:0 0 10px var(--accent)}
+@media(max-width:720px){.hud div{font-size:30px}.hud{gap:20px}.prog{display:none}.ride{height:380vh}}
+
 /* MODAL */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:24px}
 .modal.open{display:grid}
@@ -183,6 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   <div class="wrap">
     <a href="#" class="logo"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="SKM Group"></a>
     <div class="links" id="links">
+      <a href="#ride">Ride</a>
       <a href="#videos">Vlogs</a>
       <a href="#routes">Routes</a>
       <a href="#garage">Garage</a>
@@ -219,6 +258,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <div class="marquee"><div>
   <span>Ladakh</span>★<span>Spiti Valley</span>★<span>Konkan Coast</span>★<span>Western Ghats</span>★<span>Rann of Kutch</span>★<span>Northeast Loop</span>★<span>Ladakh</span>★<span>Spiti Valley</span>★<span>Konkan Coast</span>★<span>Western Ghats</span>★<span>Rann of Kutch</span>★<span>Northeast Loop</span>★
 </div></div>
+
+
+<section class="ride" id="ride" style="padding:0">
+  <div class="stage" id="stage">
+    <div class="sky"></div><div class="sunr"></div>
+    <div class="mtn far" id="mFar"></div><div class="mtn mid" id="mMid"></div>
+    <div class="road"><div class="edge" id="rEdge"></div><div class="dash" id="rDash"></div></div>
+    <div class="streaks" id="streaks"></div>
+    <div class="rkick">Scroll to ride</div>
+    <div class="rcopy">
+      <h2 data-a=".06" data-b=".30">Built for <span>every road.</span></h2>
+      <h2 data-a=".34" data-b=".58">Ladakh. Spiti. <span>Konkan.</span></h2>
+      <h2 data-a=".62" data-b=".84">Twist the throttle. <span>Live it.</span></h2>
+      <h2 data-a=".88" data-b="1.2">See you on <span>the road.</span></h2>
+    </div>
+    <div class="bikewrap" id="bike">
+      <div class="beam" id="beam"></div>
+      <div class="bikeimg" id="bikeImg">
+        <div class="wheel" id="w0"><div class="spin"><div class="h t"></div><div class="h b"></div></div></div>
+        <div class="wheel" id="w1"><div class="spin"><div class="h t"></div><div class="h b"></div></div></div>
+      </div>
+      <div class="glowlamp" id="lamp"></div>
+    </div>
+    <div class="hud"><div><span id="odo">0</span><small>km ridden</small></div><div><span id="spd">0</span><small>km/h</small></div></div>
+    <div class="prog"><b id="prog"></b></div>
+  </div>
+</section>
 
 <section id="videos">
   <div class="wrap">
@@ -357,6 +423,92 @@ const modal=document.getElementById('modal'),frame=document.getElementById('fram
 grid.addEventListener('click',e=>{const c=e.target.closest('.vid');if(!c)return;const v=VIDEOS[c.dataset.i];if(!v.yt){window.open(CHANNEL,'_blank');return}frame.src=`https://www.youtube.com/embed/${v.yt}?autoplay=1`;modal.classList.add('open')});
 function close(){modal.classList.remove('open');frame.src=''}
 document.getElementById('x').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+
+/* ===== SCROLL RIDE ===== */
+(function(){
+  const sec=document.getElementById('ride'); if(!sec) return;
+  // source crop of the bike image (px in the original 1376x768 file)
+  const IW=1376, IH=768, CX=140, CY=60, CWd=980, CHt=660;
+  const WHEELS=[{x:340,y:539,r:133},{x:970,y:564,r:136}]; // rear, front
+  const LAMP={x:893,y:262};
+  const bike=document.getElementById('bike'), img=document.getElementById('bikeImg'), lamp=document.getElementById('lamp'), beam=document.getElementById('beam');
+  const wEls=[0,1].map(i=>document.getElementById('w'+i)), spins=wEls.map(w=>w.querySelector('.spin'));
+  const far=document.getElementById('mFar'), mid=document.getElementById('mMid'), dash=document.getElementById('rDash'), edge=document.getElementById('rEdge');
+  const odo=document.getElementById('odo'), spd=document.getElementById('spd'), prog=document.getElementById('prog');
+  const heads=[...sec.querySelectorAll('.rcopy h2')];
+  const st=document.getElementById('streaks'); const streaks=[];
+  for(let i=0;i<14;i++){const e=document.createElement('i');st.appendChild(e);streaks.push({e,y:20+Math.random()*55,len:80+Math.random()*220,sp:.6+Math.random()*1.2,x:Math.random()})}
+  const dusts=[];for(let i=0;i<10;i++){const d=document.createElement('div');d.className='dust';bike.appendChild(d);dusts.push({d,t:Math.random()})}
+  let s=1,BW=0,BH=0;
+  function layout(){
+    BW=Math.min(innerWidth*(innerWidth<720?0.96:0.6),860, innerHeight*0.95); s=BW/CWd; BH=CHt*s;
+    img.style.width=BW+'px'; img.style.height=BH+'px';
+    const bs=`${IW*s}px ${IH*s}px`;
+    img.style.backgroundSize=bs; img.style.backgroundPosition=`${-CX*s}px ${-CY*s}px`;
+    WHEELS.forEach((w,i)=>{const R=w.r/0.7, el=wEls[i]; // box larger than tyre so mask ring hits tyre
+      el.style.width=el.style.height=2*R*s+'px'; el.style.left=(w.x-CX-R)*s+'px'; el.style.top=(w.y-CY-R)*s+'px';
+      el.querySelectorAll('.h').forEach(h=>{h.style.backgroundSize=bs;h.style.backgroundPosition=`${-(w.x-R)*s}px ${-(w.y)*s}px`});
+    });
+    const L=90*s; lamp.style.width=lamp.style.height=L+'px'; lamp.style.left=(LAMP.x-CX)*s-L/2+'px'; lamp.style.top=(LAMP.y-CY)*s-L/2+'px';
+    beam.style.left=(LAMP.x-CX)*s+'px'; beam.style.top=(LAMP.y-CY)*s-BH*0.3+'px'; beam.style.width=BW*1.1+'px'; beam.style.height=BH*0.6+'px';
+    dusts.forEach(o=>{const z=(40+Math.random()*60)*s;o.d.style.width=o.d.style.height=z+'px';o.z=z});
+  }
+  layout(); addEventListener('resize',layout);
+  // remove the picture's black background so the bike sits on the scene
+  (function cutout(){
+    const src='1796972035970_1772215210477.png', im=new Image();
+    const done=url=>{ if(url) sec.style.setProperty('--bike',`url(${url})`); else bike.classList.add('blend'); bike.classList.add('ready'); };
+    im.onload=()=>{ try{
+      const c=document.createElement('canvas'),W=c.width=im.naturalWidth,H=c.height=im.naturalHeight,g=c.getContext('2d');
+      g.drawImage(im,0,0); const D=g.getImageData(0,0,W,H),a=D.data,N=W*H,seen=new Uint8Array(N),st=new Int32Array(N); let sp=0;
+      const dark=i=>{const k=i<<2;return a[k]<30&&a[k+1]<30&&a[k+2]<30};
+      const push=i=>{if(!seen[i]&&dark(i)){seen[i]=1;st[sp++]=i}};
+      for(let x=0;x<W;x++){push(x);push((H-1)*W+x)} for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+      while(sp){const i=st[--sp],x=i%W; if(x>0)push(i-1); if(x<W-1)push(i+1); if(i>=W)push(i-W); if(i<N-W)push(i+W)}
+      WHEELS.forEach(w=>{const R=w.r*0.74; for(let y=Math.floor(w.y-R);y<=w.y+R;y++)for(let x=Math.floor(w.x-R);x<=w.x+R;x++){if((x-w.x)**2+(y-w.y)**2<R*R){const i=y*W+x; if(dark(i))seen[i]=1}}});
+      for(let i=0;i<N;i++) if(seen[i]) a[(i<<2)+3]=0;
+      g.putImageData(D,0,0); c.toBlob(b=>done(b?URL.createObjectURL(b):null),'image/png');
+    }catch(e){done(null)} };
+    im.onerror=()=>done(null); im.src=src;
+  })();
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let target=0,cur=0,last=0,vel=0,dist=0,lastX=null;
+  function readScroll(){const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;target=clamp(-r.top/tot,0,1)}
+  addEventListener('scroll',readScroll,{passive:true}); readScroll(); cur=target;
+  function frame(){
+    cur+= (target-cur)*0.1;
+    const p=cur, vw=innerWidth, roadTop=innerHeight*0.76;
+    // bike screen position: ride in, cruise, ride out
+    let x;
+    if(p<0.22) x=-BW-40 + (vw/2-BW/2+BW+40)*ease(p/0.22);
+    else if(p<0.86) x=vw/2-BW/2 + Math.sin((p-0.22)*9)*vw*0.04;
+    else x=vw/2-BW/2 + (vw/2+BW/2+60)*Math.pow((p-0.86)/0.14,1.8);
+    const world=p*9000;                          // distance the scenery scrolls
+    const dx=lastX===null?0:x-lastX; lastX=x;
+    const travel=world+x;                        // total ground distance for the wheels
+    const dv=travel-last; last=travel; vel+= (dv-vel)*0.15;
+    dist=travel;
+    const y=roadTop-BH+ (BH-(700-CY)*s) + innerHeight*0.035 + Math.sin(travel/35)*Math.min(3,Math.abs(vel)*.15);
+    const lean=clamp(-vel*0.05,-4,4);
+    bike.style.transform=`translate3d(${x}px,${y}px,0) rotate(${lean}deg)`;
+    spins.forEach((sp,i)=>{const r=WHEELS[i].r*s;sp.style.transform=`rotate(${(travel/r)*57.2958}deg)`});
+    far.style.backgroundPosition=`${-world*0.08}px 100%`; mid.style.backgroundPosition=`${-world*0.25}px 100%`;
+    dash.style.backgroundPosition=`${-world}px 0`; edge.style.backgroundPosition=`${-world*0.9}px 0`;
+    const speed=Math.min(1,Math.abs(vel)/40);
+    streaks.forEach(o=>{o.x-= o.sp*speed*0.03; if(o.x<-0.3){o.x=1.1;o.y=20+Math.random()*55}
+      o.e.style.cssText=`top:${o.y}vh;left:${o.x*100}vw;width:${o.len*(0.4+speed)}px;opacity:${speed*0.6}`});
+    dusts.forEach(o=>{o.t+=0.02+speed*0.05; if(o.t>1)o.t=0; const k=o.t;
+      o.d.style.transform=`translate(${(WHEELS[0].x-CX-60)*s - k*160*s}px,${(WHEELS[0].y-CY+90)*s - k*70*s}px) scale(${0.5+k})`;
+      o.d.style.opacity=(1-k)*speed});
+    lamp.style.opacity=0.6+0.4*Math.abs(Math.sin(travel/400)); beam.style.opacity=clamp((p-0.5)*3,0,1)*0.9;
+    heads.forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b,m=Math.min(clamp((p-a)/0.06,0,1),clamp((b-p)/0.06,0,1));h.style.opacity=m;h.style.transform=`translateY(${(1-m)*30}px)`});
+    odo.textContent=Math.round(p*48000).toLocaleString('en-IN'); spd.textContent=Math.round(Math.min(160,Math.abs(vel)*2.2));
+    prog.style.width=p*100+'%';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 /* nav */
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
