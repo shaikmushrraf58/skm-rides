@@ -45,10 +45,10 @@
 
   .bike{position:absolute;left:44%;bottom:3.2vh;width:clamp(250px,42vw,600px);transform-origin:22% 96%;
         will-change:transform;z-index:3}
-  .bike img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:filter}
-  .bike .tail{position:absolute;left:1%;top:28%;width:14%;aspect-ratio:1;border-radius:50%;
+  .bike canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:filter}
+  .bike .tail{position:absolute;left:3%;top:30%;width:14%;aspect-ratio:1;border-radius:50%;
               background:radial-gradient(circle,rgba(255,40,40,.95),rgba(255,0,0,.35) 35%,transparent 70%);opacity:0;mix-blend-mode:screen}
-  .bike .head{position:absolute;left:72%;top:20%;width:12%;aspect-ratio:1;border-radius:50%;
+  .bike .head{position:absolute;left:67%;top:13%;width:12%;aspect-ratio:1;border-radius:50%;
               background:radial-gradient(circle,#fff,rgba(255,248,220,.6) 35%,transparent 70%);opacity:0;mix-blend-mode:screen}
   @media (max-width:720px){.bike{left:50%;bottom:26vh;width:80vw}}
 
@@ -147,7 +147,7 @@
 
   .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;
            background:radial-gradient(1200px 500px at 20% 60%,#1d2230,transparent 70%),var(--ink)}
-  .machine img{width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+  .machine canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
   .machine ul{list-style:none;display:grid;gap:14px;margin-top:8px}
   .machine li{border-top:1px solid #232835;padding-top:14px;display:flex;justify-content:space-between;gap:16px;font-size:15px}
   .machine li span{color:var(--muted)}
@@ -193,28 +193,28 @@
       <div class="scroll-hint"><i></i> Scroll to ride</div>
     </div>
     <div class="chapter" data-in="0.09" data-out="0.22">
-      <div class="kicker">Chapter 01</div><h2>Morning<br>fields</h2>
-      <p>Cold air, dirt trails and endless green rows. Where every ride starts.</p>
+      <div class="kicker">Chapter 01 · Maharashtra</div><h2>Western<br>Ghats</h2>
+      <p>Misty mornings, green fields and twisting ghat roads. Where every ride starts.</p>
     </div>
     <div class="chapter" data-in="0.27" data-out="0.42">
-      <div class="kicker">Chapter 02</div><h2>Into the<br>mountains</h2>
-      <p>Hairpins, pine forests and snow peaks on the horizon.</p>
+      <div class="kicker">Chapter 02 · Ladakh</div><h2>Khardung<br>La</h2>
+      <p>One of the highest motorable passes on the planet. Thin air, prayer flags and snow on every peak.</p>
     </div>
-    <div class="chapter" data-in="0.47" data-out="0.63">
-      <div class="kicker">Chapter 03</div><h2>Along the<br>lake</h2>
-      <p>Still water, mirrored peaks. The best stretch of tarmac on the map.</p>
+    <div class="chapter" data-in="0.47" data-out="0.64">
+      <div class="kicker">Chapter 03 · Ladakh</div><h2>Pangong<br>Tso</h2>
+      <p>A high-altitude lake that shifts from turquoise to deep blue, with the Himalaya mirrored in it.</p>
     </div>
-    <div class="chapter" data-in="0.68" data-out="0.82">
-      <div class="kicker">Chapter 04</div><h2>Golden<br>hour</h2>
-      <p>The sun drops into the water and the whole sky catches fire.</p>
+    <div class="chapter" data-in="0.68" data-out="0.84">
+      <div class="kicker">Chapter 04 · Jaisalmer, Rajasthan</div><h2>Thar<br>Desert</h2>
+      <p>Golden sand, sandstone cliffs and a sunset that sets the whole sky on fire.</p>
     </div>
     <div class="chapter" data-in="0.87" data-out="1.2">
-      <div class="kicker">Chapter 05</div><h2>Night<br>ride</h2>
-      <p>Headlight on. Just the road, the engine and the stars.</p>
+      <div class="kicker">Chapter 05 · Kutch, Gujarat</div><h2>Rann of<br>Kutch</h2>
+      <p>Headlight on. An endless white salt desert under a sky full of stars.</p>
     </div>
 
     <div class="bike" id="bike">
-      <img src="bike.webp" alt="SKM Group adventure motorcycle" onerror="this.onerror=null;this.src='bike.png'">
+      <canvas class="bikecv" role="img" aria-label="SKM Group adventure motorcycle"></canvas>
       <div class="head" id="headGlow"></div>
       <div class="tail" id="tailGlow"></div>
     </div>
@@ -258,7 +258,7 @@
 </section>
 
 <section class="block machine" id="machine">
-  <img src="bike.webp" alt="The SKM Group motorcycle" onerror="this.onerror=null;this.src='bike.png'" loading="lazy">
+  <canvas class="bikecv" role="img" aria-label="The SKM Group motorcycle"></canvas>
   <div>
     <div class="eyebrow">The machine</div>
     <h3>Built for<br>any road</h3>
@@ -344,12 +344,13 @@ function ridge(x,s){let a=0,amp=.55,f=1,n=0;for(let k=0;k<5;k++){let r=1-Math.ab
 
 /* ---------- time-of-day palette along the route ---------- */
 const KEYS=[
-  {p:0.00, top:[118,165,212], bot:[246,224,196], light:1.00},
-  {p:0.30, top:[ 58,128,200], bot:[192,224,246], light:1.00},
-  {p:0.58, top:[ 72,112,172], bot:[250,206,150], light:0.92},
-  {p:0.76, top:[ 44, 48,104], bot:[255,132, 82], light:0.68},
-  {p:0.88, top:[ 14, 18, 48], bot:[ 84, 50, 96], light:0.34},
-  {p:1.00, top:[  4,  6, 16], bot:[ 18, 26, 54], light:0.22},
+  {p:0.00, top:[118,165,212], bot:[246,224,196], light:1.00},  // Western Ghats morning
+  {p:0.30, top:[ 32,104,204], bot:[170,212,246], light:1.00},  // Ladakh, high-altitude blue
+  {p:0.58, top:[ 30, 92,192], bot:[184,218,242], light:1.00},  // Pangong
+  {p:0.68, top:[ 96, 82,164], bot:[255,176, 96], light:0.92},  // Thar, golden hour
+  {p:0.78, top:[ 74, 52,136], bot:[255,118, 48], light:0.72},  // Thar sunset
+  {p:0.88, top:[ 14, 18, 48], bot:[ 60, 46, 92], light:0.36},
+  {p:1.00, top:[  4,  6, 18], bot:[ 20, 28, 58], light:0.24},  // Rann night
 ];
 function palette(p){
   let i=0; while(i<KEYS.length-2 && p>KEYS[i+1].p) i++;
@@ -407,11 +408,15 @@ function targetProgress(){
    ===================================================================== */
 function render(p,cam,t){
   const pal=palette(p), L=pal.light;
-  const fields=band(p,-1,-0.5,0.18,0.30);
-  const mtn=band(p,0.14,0.30,0.95,1.2);
-  const water=band(p,0.40,0.47,0.84,0.90);
-  const pines=band(p,0.20,0.30,0.42,0.48)+band(p,0.86,0.92,2,3);
-  const night=sstep(0.8,0.95,p);
+  // where are we on the route?
+  const ghats =band(p,-1,-0.5,0.17,0.27);     // Western Ghats: green fields, misty hills
+  const ladakh=band(p,0.15,0.27,0.64,0.72);   // Khardung La + Pangong: barren peaks, snow
+  const lake  =band(p,0.42,0.48,0.62,0.67);   // Pangong Tso
+  const desert=band(p,0.62,0.70,0.84,0.90);   // Thar: dunes + sandstone mesas
+  const rann  =sstep(0.84,0.92,p);            // Rann of Kutch: white salt flat
+  const flags =band(p,0.22,0.27,0.42,0.47);   // prayer flags on Khardung La
+  const night =sstep(0.8,0.95,p);
+  const fields=ghats, water=lake;
 
   /* ---- upper scene into offscreen (sky, sun, clouds, mountains) ---- */
   const g=uctx;
@@ -419,44 +424,70 @@ function render(p,cam,t){
   sky.addColorStop(0,rgb(pal.top)); sky.addColorStop(1,rgb(pal.bot));
   g.fillStyle=sky; g.fillRect(0,0,W,HOR);
 
-  if(night>0){ // stars
+  if(night>0){ // stars + milky band + moon
     for(const s of stars){const a=night*(0.5+0.5*Math.sin(t*1.5+s.tw)); g.fillStyle=`rgba(255,255,255,${a})`;
       g.fillRect(((s.x*W - cam*0.002)%W+W)%W, s.y*HOR, s.r, s.r);}
-    const mx=W*0.78,my=HOR*0.22; const mg=g.createRadialGradient(mx,my,0,mx,my,90);
-    mg.addColorStop(0,`rgba(230,236,255,${.35*night})`);mg.addColorStop(1,'rgba(230,236,255,0)');
-    g.fillStyle=mg; g.fillRect(mx-90,my-90,180,180);
-    g.fillStyle=`rgba(238,242,255,${night})`; g.beginPath(); g.arc(mx,my,16,0,7); g.fill();
-    g.fillStyle=rgb(pal.top,night*.9); g.beginPath(); g.arc(mx+7,my-4,14,0,7); g.fill();
+    const mw=g.createLinearGradient(0,HOR*0.05,W,HOR*0.6);
+    mw.addColorStop(0,'rgba(200,190,255,0)'); mw.addColorStop(.5,`rgba(200,190,255,${.10*rann})`); mw.addColorStop(1,'rgba(200,190,255,0)');
+    g.fillStyle=mw; g.fillRect(0,0,W,HOR);
+    const mx=W*0.78,my=HOR*0.22; const mg=g.createRadialGradient(mx,my,0,mx,my,120);
+    mg.addColorStop(0,`rgba(230,236,255,${.4*night})`);mg.addColorStop(1,'rgba(230,236,255,0)');
+    g.fillStyle=mg; g.fillRect(mx-120,my-120,240,240);
+    g.fillStyle=`rgba(244,246,255,${night})`; g.beginPath(); g.arc(mx,my,22,0,7); g.fill();
+    g.fillStyle=`rgba(200,205,225,${night*.5})`;
+    [[-7,-5,5],[6,4,4],[-2,9,3],[8,-8,2.5]].forEach(([a,b,r])=>{g.beginPath();g.arc(mx+a,my+b,r,0,7);g.fill();});
   }
   // sun
   const sunE=Math.sin(Math.PI*clamp((p+0.15)/0.97));
   const sx=W*(0.22+0.56*p), sy=HOR-HOR*0.75*sunE+10;
   if(p<0.86){
     const sr=Math.max(W,H)*0.45; const sg=g.createRadialGradient(sx,sy,0,sx,sy,sr);
-    const warm=mixC([255,246,220],[255,120,60],sstep(0.55,0.8,p));
+    const warm=mixC([255,246,220],[255,120,50],sstep(0.6,0.8,p));
     sg.addColorStop(0,rgb(warm,.75)); sg.addColorStop(.06,rgb(warm,.45)); sg.addColorStop(1,rgb(warm,0));
     g.fillStyle=sg; g.fillRect(0,0,W,HOR);
     g.fillStyle=rgb(mixC([255,252,240],warm,.5),1-sstep(0.8,0.86,p)); g.beginPath(); g.arc(sx,sy,Math.max(14,W*0.018),0,7); g.fill();
   }
-  // clouds
-  g.globalAlpha=0.85*(1-night*0.8);
+  // clouds (streaky at sunset, puffy in the Ghats, few in Ladakh)
+  g.globalAlpha=(0.9-0.5*ladakh)*(1-night*0.85);
   for(let i=0;i<9;i++){const sp=W*0.55, cx=((i*sp*0.83 - cam*0.03)%(sp*9)+sp*9)%(sp*9)-sp*0.6;
-    const cy=HOR*(0.12+hash(i,3)*0.32), cw=180+hash(i,4)*260; g.drawImage(cloud,cx,cy,cw,cw*0.42);}
+    const cy=HOR*(0.10+hash(i,3)*0.34), cw=180+hash(i,4)*260, flat=lerp(0.42,0.16,desert);
+    g.drawImage(cloud,cx,cy,cw*(1+desert*0.8),cw*flat);}
+  if(desert>0.05){ // sunset tints clouds
+    g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(255,120,60,${0.35*desert})`; g.fillRect(0,0,W,HOR*0.7);
+    g.globalCompositeOperation='source-over';
+  }
   g.globalAlpha=1;
+
   // mountain ranges (far → near)
-  const haze=pal.bot;
-  drawRange(g,cam,0.035,H*(0.08+0.30*mtn),1/380,11,true, mulC([140,158,186],L),haze,0.55,mtn*sstep(0.2,0.4,p)*(1-night*0.5));
-  drawRange(g,cam,0.09, H*(0.06+0.20*mtn),1/260,23,true, mulC([ 78,102,112],L),haze,0.35,0);
-  const hillCol=mixC(mulC([72,112,54],L),mulC([46,70,48],L),mtn);
-  drawRange(g,cam,0.22, H*(0.05+0.06*fields+0.07*mtn)*(1-water*0.75),1/520,37,false,hillCol,haze,0.18,0);
-  // distant tree line on hills
-  if(pines>0.02){
-    g.fillStyle=rgb(mulC([28,52,36],L),pines);
-    const off=cam*0.22;
-    for(let i=Math.floor(off/14)-1;i<(off+W)/14+1;i++){
-      if(hash(i,9)>0.75*pines) continue;
-      const x=i*14-off, base=mountainY(x+off,H*(0.05+0.06*fields+0.07*mtn)*(1-water*0.75),1/520,37,false)+6, h=10+hash(i,8)*14;
-      g.beginPath(); g.moveTo(x-5,base); g.lineTo(x,base-h); g.lineTo(x+5,base); g.fill();
+  const haze=pal.bot, flat=1-rann*0.97;
+  const farCol=mixC(mixC([118,140,168],[178,150,126],ladakh),[190,120,90],desert);
+  const midCol=mixC(mixC([ 70, 98,104],[138,104, 82],ladakh),[160, 92,62],desert);
+  drawRange(g,cam,0.035,H*(0.06+0.10*ghats+0.30*ladakh+0.03*desert)*flat,1/380,11,true, mulC(farCol,L),haze,0.5,ladakh*(1-night*0.5));
+  drawRange(g,cam,0.09, H*(0.05+0.07*ghats+0.20*ladakh)*flat*(1-desert*0.7),1/260,23,true, mulC(midCol,L),haze,0.32,ladakh*0.55);
+
+  // Thar: flat-topped sandstone mesas
+  if(desert>0.02){
+    const off=cam*0.14, step=3, amp=H*0.2*desert;
+    const ys=[]; for(let x=-step;x<=W+step;x+=step){const n=fbm((x+off)/300,61,3); ys.push(HOR-amp*sstep(0.40,0.44,n)*(0.7+0.3*sstep(0.3,0.7,vnoise((x+off)/160,62))));}
+    const mg=g.createLinearGradient(0,HOR-amp,0,HOR);
+    mg.addColorStop(0,rgb(mulC([226,128,70],L))); mg.addColorStop(1,rgb(mixC(mulC([150,70,44],L),haze,.25)));
+    g.save(); g.fillStyle=mg; g.beginPath(); g.moveTo(-step,HOR+2); ys.forEach((y,i)=>g.lineTo(i*step-step,y)); g.lineTo(W+step,HOR+2); g.closePath(); g.fill();
+    g.clip(); g.strokeStyle=rgb(mulC([120,50,30],L),.35); g.lineWidth=1;      // rock strata
+    for(let k=1;k<6;k++){const yy=HOR-amp*k*0.15; g.beginPath(); g.moveTo(0,yy); g.lineTo(W,yy); g.stroke();}
+    g.fillStyle=rgb(mulC([110,46,30],L),.28);                                 // shaded cliff faces
+    ys.forEach((y,i)=>{ if(i&&y<ys[i-1]-2) g.fillRect(i*step-step,y,10,HOR-y); }); g.restore();
+  }
+  // near hills: green in the Ghats, brown scree in Ladakh, dunes in the Thar
+  const hillCol=mixC(mixC([72,112,54],[150,120,92],ladakh),[222,160,96],desert);
+  drawRange(g,cam,0.22, H*(0.04+0.08*ghats+0.05*ladakh+0.05*desert)*(1-lake*0.8)*flat,1/520,37,false,mulC(hillCol,L),haze,0.15,0);
+  // tree line on the Ghats hills
+  if(ghats>0.02){
+    g.fillStyle=rgb(mulC([40,72,40],L),ghats);
+    const off=cam*0.22, amp=H*(0.04+0.08*ghats+0.05*ladakh+0.05*desert)*(1-lake*0.8)*flat;
+    for(let i=Math.floor(off/12)-1;i<(off+W)/12+1;i++){
+      if(hash(i,9)>0.6) continue;
+      const x=i*12-off, base=mountainY(x+off,amp,1/520,37,false)+4, r=4+hash(i,8)*5;
+      g.beginPath(); g.arc(x,base-r,r,0,7); g.fill();
     }
   }
   // horizon haze
@@ -469,15 +500,17 @@ function render(p,cam,t){
 
   /* ---- ground between horizon and road ---- */
   const gH=ROAD-HOR;
-  // base meadow / forest floor
-  const g1=mixC(mulC([96,138,62],L),mulC([52,78,44],L),mtn);
-  const g2=mixC(mulC([60,96,40],L),mulC([30,46,30],L),mtn);
-  const gg=ctx.createLinearGradient(0,HOR,0,ROAD); gg.addColorStop(0,rgb(mixC(g1,haze,.35))); gg.addColorStop(1,rgb(g2));
+  let g1=mixC(mixC([96,138,62],[166,140,108],ladakh),[230,170,104],desert);
+  let g2=mixC(mixC([60,96,40],[118,96,72],ladakh),[196,126,70],desert);
+  g1=mulC(g1,L); g2=mulC(g2,L);
+  // salt flat stays bright under the moon
+  g1=mixC(g1,mixC([236,234,226],[150,160,196],night),rann); g2=mixC(g2,mixC([220,216,206],[110,118,156],night),rann);
+  const gg=ctx.createLinearGradient(0,HOR,0,ROAD); gg.addColorStop(0,rgb(mixC(g1,haze,.3*(1-rann)))); gg.addColorStop(1,rgb(g2));
   ctx.fillStyle=gg; ctx.fillRect(0,HOR,W,gH);
-  // crop rows (perspective) — like the field in the photo
-  if(fields>0.02){
+  // Ghats crop rows (perspective)
+  if(ghats>0.02){
     const sp=46, vp=W*0.5;
-    ctx.globalAlpha=fields;
+    ctx.globalAlpha=ghats;
     for(let i=Math.floor((cam-W)/sp);i<(cam+W*2)/sp;i++){
       const xb=i*sp-cam, xb2=xb+sp*0.5;
       const xt=vp+(xb-vp)*0.18, xt2=vp+(xb2-vp)*0.18;
@@ -485,11 +518,23 @@ function render(p,cam,t){
       ctx.fillStyle=rgb(mulC([150,186,118],L),.35);
       ctx.beginPath(); ctx.moveTo(xt,HOR); ctx.lineTo(xt2,HOR); ctx.lineTo(xb2,ROAD); ctx.lineTo(xb,ROAD); ctx.fill();
     }
-    const fg=ctx.createLinearGradient(0,HOR,0,HOR+gH*0.4); fg.addColorStop(0,rgb(mixC(pal.bot,[255,255,255],.2),.55)); fg.addColorStop(1,rgb(pal.bot,0));
-    ctx.fillStyle=fg; ctx.fillRect(0,HOR,W,gH*0.4); // morning mist
+    const fg=ctx.createLinearGradient(0,HOR,0,HOR+gH*0.45); fg.addColorStop(0,rgb(mixC(pal.bot,[255,255,255],.3),.6)); fg.addColorStop(1,rgb(pal.bot,0));
+    ctx.fillStyle=fg; ctx.fillRect(0,HOR,W,gH*0.45); // morning mist
     ctx.globalAlpha=1;
   }
-  // water with mirrored reflections
+  // Thar dune ripples
+  if(desert>0.02){
+    ctx.strokeStyle=rgb(mulC([160,90,50],L),.35*desert); ctx.lineWidth=1.2;
+    for(let k=0;k<16;k++){const yy=HOR+gH*(0.06+k*0.06), sp=(0.4+k*0.08), ph=cam*sp*0.35;
+      ctx.beginPath(); for(let x=0;x<=W;x+=12) ctx.lineTo(x, yy+Math.sin((x+ph)/(40+k*6))*(2+k*0.4)); ctx.stroke();}
+  }
+  // Rann: hexagonal salt crust cracks
+  if(rann>0.02){
+    ctx.strokeStyle=`rgba(120,120,135,${0.22*rann})`; ctx.lineWidth=1;
+    for(let r=0;r<9;r++){const k=r/9, yy=HOR+gH*Math.pow(k,1.6), cell=14+k*70, off=cam*(0.2+k*0.8);
+      for(let x=-((off)%cell);x<W;x+=cell){ctx.beginPath(); ctx.moveTo(x,yy); ctx.lineTo(x+cell*0.5,yy+cell*0.12); ctx.lineTo(x+cell,yy); ctx.stroke();}}
+  }
+  // Pangong Tso with mirrored reflections
   if(water>0.01){
     ctx.save(); ctx.globalAlpha=water;
     const wTop=HOR, wBot=ROAD-Math.max(8,gH*0.08), wH=wBot-wTop;
@@ -498,63 +543,78 @@ function render(p,cam,t){
       const dx=Math.sin(y*0.22+t*2.2)*(1+k*6)+Math.sin(y*0.05-t*1.3)*k*4;
       ctx.drawImage(up,0,src*DPR,W*DPR,2*DPR,dx,wTop+y,W,2.2);
     }
-    const wc=mixC(mulC([28,72,96],L),pal.top,.3);
-    const wg=ctx.createLinearGradient(0,wTop,0,wBot); wg.addColorStop(0,rgb(wc,.25)); wg.addColorStop(1,rgb(mulC(wc,.6),.75));
+    // Pangong's colour bands: turquoise near shore, deep blue further out
+    const wg=ctx.createLinearGradient(0,wTop,0,wBot);
+    wg.addColorStop(0,rgb(mulC([22,70,160],L),.55)); wg.addColorStop(.55,rgb(mulC([20,120,170],L),.55)); wg.addColorStop(1,rgb(mulC([40,180,180],L),.7));
     ctx.fillStyle=wg; ctx.fillRect(0,wTop,W,wH);
-    // ripples
-    ctx.strokeStyle=`rgba(255,255,255,${0.10+0.08*(1-night)})`; ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1;
     for(let i=0;i<46;i++){const yy=wTop+wH*Math.pow(hash(i,21),0.7), len=20+hash(i,22)*90*(yy-wTop)/wH;
       const xx=((hash(i,23)*W*1.4 - cam*0.35*((yy-wTop)/wH+0.2) + t*12)%(W*1.4)+W*1.4)%(W*1.4)-W*0.2;
       ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+len,yy); ctx.stroke();}
-    // sun / moon glitter path
-    const gx = p<0.86 ? sx : W*0.78, gl = p<0.86 ? (1-sstep(0.8,0.86,p)) : night;
     for(let i=0;i<70;i++){const k=hash(i,31), yy=wTop+wH*k, spread=8+k*70;
-      const a=gl*(0.3+0.7*Math.abs(Math.sin(t*3+i)))*(p<0.86?0.8:0.5);
-      ctx.fillStyle=p<0.86?rgb([255,230,180],a):`rgba(220,230,255,${a})`;
-      ctx.fillRect(gx+(hash(i,32)-0.5)*spread*2,yy,4+k*16,1.5);}
-    // shoreline rocks
-    ctx.fillStyle=rgb(mulC([92,86,76],L)); ctx.fillRect(0,wBot,W,ROAD-wBot);
-    ctx.fillStyle=rgb(mulC([60,56,50],L));
+      const a=(0.3+0.7*Math.abs(Math.sin(t*3+i)))*0.7;
+      ctx.fillStyle=rgb([255,245,220],a); ctx.fillRect(sx+(hash(i,32)-0.5)*spread*2,yy,4+k*16,1.5);}
+    ctx.fillStyle=rgb(mulC([150,128,104],L)); ctx.fillRect(0,wBot,W,ROAD-wBot);   // pebble shore
+    ctx.fillStyle=rgb(mulC([108,92,76],L));
     for(let i=Math.floor(cam*0.9/18)-1;i<(cam*0.9+W)/18+1;i++){const x=i*18-cam*0.9, r=3+hash(i,41)*6;
       ctx.beginPath(); ctx.ellipse(x,wBot+2,r*1.4,r*0.7,0,0,7); ctx.fill();}
     ctx.restore();
   }
 
-  // roadside pines (near layer)
-  if(pines>0.02){
-    const par=0.6, off=cam*par, sp=34;
+  // Ghats roadside trees (round canopies)
+  if(ghats>0.02){
+    const off=cam*0.6, sp=70;
     for(let i=Math.floor(off/sp)-2;i<(off+W)/sp+2;i++){
-      if(hash(i,51)>0.62*pines) continue;
-      const x=i*sp-off+hash(i,52)*20, h=(60+hash(i,53)*110)*(H/900), w=h*0.36, base=ROAD-4;
-      ctx.fillStyle=rgb(mulC([22+hash(i,54)*14,44+hash(i,55)*18,30],L*0.95));
-      for(let k=0;k<4;k++){const yy=base-h*k*0.22, ww=w*(1-k*0.2);
-        ctx.beginPath(); ctx.moveTo(x-ww,yy-h*0.08); ctx.lineTo(x,yy-h*0.45); ctx.lineTo(x+ww,yy-h*0.08); ctx.fill();}
-      ctx.fillStyle=rgb(mulC([60,40,28],L)); ctx.fillRect(x-2,base-h*0.1,4,h*0.1+4);
+      if(hash(i,51)>0.45) continue;
+      const x=i*sp-off+hash(i,52)*30, h=(70+hash(i,53)*90)*(H/900), base=ROAD-4;
+      ctx.fillStyle=rgb(mulC([70,50,34],L)); ctx.fillRect(x-3,base-h*0.55,6,h*0.55);
+      ctx.fillStyle=rgb(mulC([38+hash(i,54)*20,78+hash(i,55)*24,40],L),ghats);
+      for(let k=0;k<5;k++){ctx.beginPath(); ctx.arc(x+(hash(i*5+k,56)-0.5)*h*0.5, base-h*0.6-hash(i*5+k,57)*h*0.35, h*(0.18+hash(i*5+k,58)*0.12),0,7); ctx.fill();}
+    }
+  }
+  // Khardung La prayer flags (lung ta) strung across the pass
+  if(flags>0.02){
+    const FL=[[40,90,200],[245,245,245],[210,40,40],[40,150,70],[240,200,40]];
+    const off=cam*0.75, span=420;
+    for(let i=Math.floor(off/span)-1;i<(off+W)/span+1;i++){
+      const x0=i*span-off, x1=x0+span*0.8, y0=ROAD-140*(H/900)-hash(i,81)*30, y1=y0+20*(hash(i,82)-0.5);
+      ctx.globalAlpha=flags;
+      ctx.fillStyle=rgb(mulC([90,70,50],L)); ctx.fillRect(x0-2,y0,4,ROAD-y0); ctx.fillRect(x1-2,y1,4,ROAD-y1);
+      ctx.strokeStyle=rgb(mulC([60,50,40],L)); ctx.lineWidth=1; ctx.beginPath();
+      for(let k=0;k<=24;k++){const u=k/24, x=lerp(x0,x1,u), y=lerp(y0,y1,u)+Math.sin(u*Math.PI)*34; k?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke();
+      for(let k=1;k<24;k++){const u=k/24, x=lerp(x0,x1,u), y=lerp(y0,y1,u)+Math.sin(u*Math.PI)*34, sw=Math.sin(t*6+k*0.9+i)*3;
+        ctx.fillStyle=rgb(mulC(FL[k%5],L)); ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+6,y); ctx.lineTo(x+6+sw,y+16); ctx.lineTo(x-6+sw,y+16); ctx.fill();}
+      ctx.globalAlpha=1;
     }
   }
 
   /* ---- road ---- */
-  const asphalt=mixC(mulC([58,60,66],L),mulC([150,112,76],L),fields*0.85);
+  let asphalt=mixC(mulC([58,60,66],L),mulC([150,112,76],L),ghats*0.85);
+  asphalt=mixC(asphalt,mulC([86,74,66],L),desert*0.4);
   const rg=ctx.createLinearGradient(0,ROAD,0,H); rg.addColorStop(0,rgb(mulC(asphalt,1.08))); rg.addColorStop(1,rgb(mulC(asphalt,.7)));
-  ctx.fillStyle=rgb(mulC(mixC([120,110,96],[170,130,90],fields),L)); ctx.fillRect(0,ROAD-5,W,6); // shoulder
+  const shoulder=mixC(mixC([120,110,96],[170,130,90],ghats),[226,170,110],desert);
+  ctx.fillStyle=rgb(mulC(mixC(shoulder,[230,228,220],rann),Math.max(L,rann*0.6))); ctx.fillRect(0,ROAD-5,W,6);
   ctx.fillStyle=rg; ctx.fillRect(0,ROAD,W,H-ROAD);
-  // texture streaks
   ctx.fillStyle=rgb(mulC(asphalt,1.25),.25);
   for(let i=0;i<60;i++){const yy=ROAD+(H-ROAD)*hash(i,61), xx=((hash(i,62)*W*2 - cam)%(W*2)+W*2)%(W*2)-W*0.5;
     ctx.fillRect(xx,yy,10+hash(i,63)*40,1);}
-  // lines (fade in as we leave the dirt fields)
-  const tar=1-fields*0.9;
+  if(desert>0.05){ // drifting sand on the tarmac
+    ctx.fillStyle=rgb(mulC([220,160,96],L),.35*desert);
+    for(let i=0;i<18;i++){const xx=((hash(i,91)*W*2 - cam)%(W*2)+W*2)%(W*2)-W*0.5, yy=ROAD+(H-ROAD)*hash(i,92);
+      ctx.beginPath(); ctx.ellipse(xx,yy,40+hash(i,93)*80,3+hash(i,94)*4,0,0,7); ctx.fill();}
+  }
+  const tar=1-ghats*0.9;
   ctx.fillStyle=`rgba(240,240,235,${0.85*tar*Math.max(L,0.45)})`;
   ctx.fillRect(0,ROAD+6,W,3);
   const cy=ROAD+(H-ROAD)*0.5, dl=70, gap=60;
   ctx.fillStyle=`rgba(245,205,70,${0.9*tar*Math.max(L,0.5)})`;
   for(let x=-((cam)%(dl+gap));x<W;x+=dl+gap) ctx.fillRect(x,cy,dl,5);
-  // guard posts in mountains / reflectors at night
-  if(mtn>0.3){
-    const sp=240;
-    for(let x=-(cam%sp);x<W;x+=sp){
-      ctx.fillStyle=rgb(mulC([235,235,230],L)); ctx.fillRect(x,ROAD-30,6,30);
-      ctx.fillStyle=`rgba(230,40,40,${0.7+night*0.3})`; ctx.fillRect(x,ROAD-30,6,6);
+  // BRO-style yellow/black milestones on the Ladakh roads
+  if(ladakh>0.3){
+    const sp=520;
+    for(let x=-(cam%sp)+120;x<W;x+=sp){
+      ctx.fillStyle=rgb(mulC([240,240,235],L)); ctx.beginPath(); ctx.moveTo(x,ROAD); ctx.lineTo(x,ROAD-34); ctx.arc(x+11,ROAD-34,11,Math.PI,0); ctx.lineTo(x+22,ROAD); ctx.fill();
+      ctx.fillStyle=rgb(mulC([245,200,30],L)); ctx.beginPath(); ctx.moveTo(x,ROAD-34); ctx.arc(x+11,ROAD-34,11,Math.PI,0); ctx.fill();
     }
   }
 
@@ -562,7 +622,7 @@ function render(p,cam,t){
   const br=bikeEl.getBoundingClientRect(), sr=cvs.getBoundingClientRect();
   const bx=br.left-sr.left, by=br.top-sr.top, bw=br.width, bh=br.height;
   if(night>0.05){
-    const hx=bx+bw*0.78, hy=by+bh*0.27, far=W*1.1;
+    const hx=bx+bw*0.73, hy=by+bh*0.2, far=W*1.1;
     ctx.save(); ctx.globalCompositeOperation='lighter';
     const beam=ctx.createLinearGradient(hx,0,hx+far*0.8,0);
     beam.addColorStop(0,`rgba(255,246,210,${0.45*night})`); beam.addColorStop(1,'rgba(255,246,210,0)');
@@ -580,15 +640,15 @@ function render(p,cam,t){
   ctx.save(); ctx.translate(0,shy); ctx.scale(1,0.09); ctx.translate(0,-shy);
   ctx.fillStyle=sh; ctx.fillRect(bx-bw*0.1,shy-bw*0.6,bw*1.2,bw*1.2); ctx.restore();
 
-  /* ---- dust / spray from rear wheel ---- */
+  /* ---- dust / sand from rear wheel ---- */
   if(kmh>4 && !reduce){
-    const n=Math.min(4,kmh/30);
+    const n=Math.min(4,kmh/30), dusty=Math.max(ghats,desert);
     for(let i=0;i<n;i++) dust.push({x:bx+bw*0.2,y:shy-4,vx:-(80+kmh*4)*(0.6+Math.random()*0.6),vy:-(10+Math.random()*50),life:1,
-      r:4+Math.random()*8,c:fields>0.3?[190,150,105]:(water>0.5?[220,230,240]:[150,150,150])});
+      r:4+Math.random()*8,c:desert>0.3?[226,160,96]:(ghats>0.3?[190,150,105]:(rann>0.5?[235,235,240]:[150,150,150])),d:dusty});
   }
   for(let i=dust.length-1;i>=0;i--){const d=dust[i]; d.life-=0.03; if(d.life<=0){dust.splice(i,1);continue;}
     d.x+=d.vx*0.016; d.y+=d.vy*0.016; d.vy+=40*0.016; d.r+=0.6;
-    ctx.fillStyle=rgb(mulC(d.c,Math.max(L,.4)),d.life*0.22*(fields>0.3?1.4:0.6)); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,7); ctx.fill();}
+    ctx.fillStyle=rgb(mulC(d.c,Math.max(L,.4)),d.life*0.22*(d.d>0.3?1.4:0.6)); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,7); ctx.fill();}
 
   /* ---- speed lines ---- */
   if(kmh>60 && !reduce){
@@ -597,14 +657,31 @@ function render(p,cam,t){
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+60+kmh,y); ctx.stroke();}
   }
 
-  return {L,night,fields,water};
+  return {L,night,fields,water,desert};
 }
 
 /* =====================================================================
    DASHBOARD
    ===================================================================== */
 const el=id=>document.getElementById(id);
-const bikeEl=el('bike'), bikeImg=bikeEl.querySelector('img');
+const bikeEl=el('bike'), bikeImg=bikeEl.querySelector('canvas');
+
+/* ---------- the bike: your photo (bike.jpg) cut out with a transparency mask ---------- */
+const BIKE_SRC='WhatsApp%20Image%202026-12-11%20at%206.48.53%20PM.jpeg', BIKE_CROP=[26,711,640,424];   // x, y, width, height of the bike inside the photo
+const BIKE_MASK='data:image/png;base64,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';
+(()=>{
+  const photo=new Image(), mask=new Image(); let n=0;
+  const done=()=>{ if(++n<2) return;
+    const [x,y,w,h]=BIKE_CROP;
+    document.querySelectorAll('canvas.bikecv').forEach(c=>{
+      c.width=w; c.height=h; const g=c.getContext('2d');
+      g.drawImage(photo,x,y,w,h,0,0,w,h);
+      g.globalCompositeOperation='destination-in'; g.drawImage(mask,0,0,w,h);
+    });
+  };
+  photo.onload=done; mask.onload=done; photo.src=BIKE_SRC; mask.src=BIKE_MASK;
+  document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=BIKE_CROP[2];c.height=BIKE_CROP[3];});
+})();
 const D={rpm:el('rpmBar'),gear:el('gear'),speed:el('speed'),odo:el('odo'),odo2:el('odo2'),trip:el('trip'),
          temp:el('tempLvl'),fuel:el('fuelLvl'),clock:el('clock'),oil:el('oil'),fill:el('routeFill')};
 const GEARS=[[0,0],[1,22],[18,40],[35,60],[55,85],[78,112],[100,200]]; // km/h ranges per gear
@@ -625,10 +702,10 @@ function updateDash(p){
   setTxt('g',D.gear,gear===0?'N':String(gear));
   const str=String(Math.min(s,199)).padStart(3,'0'), lead=str.match(/^0*/)[0].slice(0,2);
   setTxt('s',D.speed,`<span class="dim">${lead}</span>${str.slice(lead.length)}<small>km/h</small>`);
-  const dist=p*42;  // the full route = 42 km
+  const dist=p*2950;  // Ghats → Ladakh → Thar → Kutch, roughly 2,950 km
   setTxt('o',D.odo,String(12345+Math.floor(dist)));
   setTxt('o2',D.odo2,(12345+Math.floor(dist)).toLocaleString('en-IN'));
-  setTxt('t',D.trip,dist.toFixed(1));
+  setTxt('t',D.trip,dist.toFixed(0));
   D.temp.style.height=(28+40*clamp(p*3))+'%';
   D.fuel.style.height=(88-50*p)+'%';
   D.oil.classList.toggle('on',p<0.003 && s===0);
@@ -640,7 +717,7 @@ function tickClock(){const d=new Date();let h=d.getHours(),m=String(d.getMinutes
 tickClock(); setInterval(tickClock,15000);
 
 // route stops
-const STOPS=[[0,'Start'],[0.12,'Fields'],[0.32,'Mountains'],[0.52,'Lake'],[0.74,'Sunset'],[0.92,'Night']];
+const STOPS=[[0,'Start'],[0.12,'Western Ghats'],[0.32,'Khardung La'],[0.53,'Pangong Tso'],[0.74,'Thar Desert'],[0.92,'Rann of Kutch']];
 const stops=STOPS.map(([p,n])=>{const d=document.createElement('div');d.className='stop';d.style.left=(p*100)+'%';
   d.innerHTML=`<span>${n}</span>`;el('route').appendChild(d);return {p,el:d}});
 
@@ -697,8 +774,8 @@ function frame(now){
   const bob = reduce?0:(Math.sin(tAcc*(6+kmh*0.12))*Math.min(2.2,kmh*0.03) + (st.fields>0.3?Math.sin(tAcc*23)*Math.min(1.6,kmh*0.02):0));
   const pitch = reduce?0:clamp(-accel*0.012,-3.5,2);
   bikeEl.style.transform=`translateX(${innerWidth<720?'-50%':'0'}) translateY(${bob}px) rotate(${pitch}deg)`;
-  const warm=sstep(0.6,0.82,pS)*(1-st.night);
-  bikeImg.style.filter=`brightness(${0.35+0.65*st.L}) sepia(${warm*0.35}) saturate(${1+warm*0.2}) drop-shadow(0 6px 6px rgba(0,0,0,.35))`;
+  const warm=sstep(0.62,0.8,pS)*(1-st.night);
+  bikeImg.style.filter=`brightness(${0.4+0.65*st.L}) saturate(${0.82+warm*0.3}) hue-rotate(${-6*(1-warm)*(1-st.night)}deg) drop-shadow(0 6px 6px rgba(0,0,0,.35))`;
   el('tailGlow').style.opacity=st.night; el('headGlow').style.opacity=st.night;
 
   updateDash(pS); updateChapters(pS); updateAudio();
