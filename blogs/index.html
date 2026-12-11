@@ -17,14 +17,14 @@
   a{color:inherit}
   .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
        padding:14px clamp(16px,4vw,48px);background:rgba(11,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1a1e28}
-  .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .logo b{color:var(--red)}
   .logo img{height:44px;width:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%)}
   .nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none}
   .nav ul a{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.85}
   .nav ul a:hover,.nav ul a.on{opacity:1;color:#fff}
   .nav ul a.on{border-bottom:2px solid var(--red)}
-  @media (max-width:640px){.nav ul li.hide-sm{display:none}}
+  @media (max-width:640px){.nav ul li.hide-sm{display:none}.nav ul{gap:10px}.nav ul a{font-size:14px}.logo{font-size:20px}.logo img{height:30px}}
 
   .wrap{max-width:1100px;margin:0 auto;padding:clamp(40px,8vh,80px) clamp(18px,5vw,40px)}
   .eyebrow{font:700 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
@@ -67,13 +67,13 @@
 <body>
 
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM Group</a>
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
   <ul>
-    <li><a href="/">Home</a></li>
-    <li class="hide-sm"><a href="/#ride">Ride</a></li>
-    <li class="hide-sm"><a href="/#map">Map</a></li>
+    <li class="hide-sm"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
     <li><a href="/blogs/" class="on">Blogs</a></li>
-    <li class="hide-sm"><a href="/#contact">Contact</a></li>
   </ul>
 </nav>
 
