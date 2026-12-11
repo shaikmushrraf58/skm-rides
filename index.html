@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SKM Group · Moto Vlogs</title>
-<meta name="description" content="SKM Group — moto vlogs, rides and stories from the road. Mountains, sea and open land across India.">
+<title>SKM Group · Kashmir to Kanniyakumari</title>
+<meta name="description" content="SKM Group moto vlogs: one ride from Jammu & Kashmir to Kanniyakumari through Himalayan passes, lakes, deserts, farmland and seas.">
 <link rel="icon" type="image/png" href="SKMGROUP%20Mountain%20Rider%20Logo.png">
 <meta property="og:image" content="https://www.skmgroup.dpdns.org/SKMGROUP%20Mountain%20Rider%20Logo.png">
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
@@ -12,10 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --red:#e0293f; --ink:#0b0d12; --paper:#f4f1ea; --muted:#9aa3b2;
-    --cond:'Barlow Condensed', Impact, sans-serif; --sans:'Inter', system-ui, sans-serif;
-  }
+  :root{--red:#e0293f;--ink:#0b0d12;--paper:#f4f1ea;--muted:#9aa3b2;
+        --cond:'Barlow Condensed',Impact,sans-serif;--sans:'Inter',system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
@@ -23,7 +21,7 @@
 
   /* ---------- NAV ---------- */
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-       padding:18px clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+       padding:14px clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
   .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;
         display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .logo b{color:var(--red)}
@@ -34,59 +32,145 @@
   .nav ul a:hover{opacity:1;color:#fff}
   @media (max-width:720px){.nav ul li.hide-sm{display:none}}
 
-  /* ---------- ROUTE PROGRESS ---------- */
-  .route{position:fixed;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);top:78px;z-index:40;height:22px;
-         opacity:0;transition:opacity .3s;pointer-events:none}
-  .route.show{opacity:1}
-  .route .line{position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.3)}
-  .route .fill{position:absolute;left:0;top:10px;height:2px;background:var(--red);width:0}
-  .route .stop{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
-               background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.7)}
-  .route .stop.on{background:var(--red);border-color:var(--red)}
-  .route .stop span{position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;
-                    font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85;
-                    text-shadow:0 1px 6px rgba(0,0,0,.7)}
-  @media (max-width:720px){.route .stop span{display:none}}
+  /* ---------- RIDE: a 2D world of real photos/videos, moved sideways and down by scroll ---------- */
+  #ride{position:relative}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+  .world{position:absolute;left:0;top:0;will-change:transform}
+  .panel{position:absolute;overflow:hidden;background:#111}
+  .panel img,.panel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+     background:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.22) 40%,transparent 62%),
+                linear-gradient(0deg,rgba(0,0,0,.55),transparent 34%)}
+  .cap{position:absolute;left:clamp(18px,5vw,72px);top:clamp(96px,17vh,170px);max-width:min(560px,58vw);z-index:2;
+       text-shadow:0 2px 22px rgba(0,0,0,.55)}
+  .kicker{font:700 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.92}
+  .cap h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px,min(7vw,12vh),104px);line-height:.88;text-transform:uppercase;margin:10px 0 12px}
+  .cap p{font-size:clamp(14px,1.3vw,17px);line-height:1.55;max-width:440px;opacity:.95}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tags span{font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;
+             border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.3)}
+  .next{margin-top:16px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#ffd6db}
+  .hero .cap h2{font-size:clamp(56px,min(9vw,15vh),140px)}
+  .hero .cap h2 b{color:var(--red)}
 
-  /* ---------- SCENES: full-screen real photos & videos ---------- */
-  .scene{position:relative;height:160vh}
-  .scene:last-of-type{height:100vh}
-  .scene .media{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-  .scene .media img,.scene .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .scene .media::after{content:"";position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 45%,transparent 70%),
-                 linear-gradient(0deg,rgba(0,0,0,.45),transparent 35%)}
-  .scene .text{position:sticky;top:0;height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;z-index:2;
-               display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
-               padding:0 clamp(18px,5vw,72px) clamp(60px,14vh,140px);max-width:min(820px,100%);text-shadow:0 2px 24px rgba(0,0,0,.5)}
-  .kicker{font:700 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.9}
-  .scene h2{font-family:var(--cond);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.88;
-            text-transform:uppercase;letter-spacing:.01em;margin:10px 0 14px}
-  .scene p{font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:460px;opacity:.95}
-  .scene .tag{display:inline-block;margin-top:16px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;
-              padding:6px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.3)}
-  .scene.hero h2{font-size:clamp(64px,12vw,170px)}
-  .scene.hero h2 b{color:var(--red)}
-  .scene.hero .text{justify-content:flex-start;padding-top:24vh}
-  .scroll-hint{margin-top:26px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+  /* route bar */
+  .route{position:absolute;left:clamp(18px,5vw,72px);right:clamp(170px,22vw,300px);top:74px;z-index:6;height:18px}
+  .route .line{position:absolute;left:0;right:0;top:8px;height:2px;background:rgba(255,255,255,.3)}
+  .route .fill{position:absolute;left:0;top:8px;height:2px;background:var(--red);width:0}
+  .route i{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.7)}
+  .route i.on{background:var(--red);border-color:var(--red)}
+  .where{position:absolute;left:clamp(18px,5vw,72px);top:98px;z-index:6;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+
+  /* compass */
+  .compass{position:absolute;right:clamp(14px,3vw,40px);top:70px;z-index:6;width:clamp(110px,11vw,150px);text-align:center;
+           font-family:var(--cond)}
+  .compass svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+  .compass .hdg{margin-top:6px;font-weight:700;font-size:13px;letter-spacing:.1em;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+
+  /* GPS mini map */
+  .gps{position:absolute;right:clamp(14px,3vw,40px);top:calc(70px + clamp(110px,11vw,150px) + 34px);z-index:6;
+       width:clamp(120px,12vw,160px);aspect-ratio:612/696;background:rgba(8,10,14,.55);border:1px solid rgba(255,255,255,.18);
+       border-radius:12px;padding:6px;backdrop-filter:blur(4px)}
+  .gps svg{width:100%;height:100%;display:block}
+  .gps path{fill:#2a3140;stroke:#0b0d12;stroke-width:.8}
+  .gps path.on{fill:#e0293f}
+  .gps .lbl{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+  @media (max-width:720px){.gps{display:none}.route{right:104px}
+    .compass{width:84px;top:66px}.compass .hdg{font-size:9.5px;letter-spacing:.06em}
+    .cap{top:130px;right:18px;max-width:none}.cap h2{font-size:44px;margin:8px 0}.cap p{font-size:13.5px;max-width:none}
+    .tags span{font-size:9.5px;padding:4px 8px}.next{font-size:10.5px;margin-top:10px}
+    .hero .cap h2{font-size:58px}}
+
+  /* the bike */
+  .bike{position:absolute;right:clamp(10px,6vw,110px);bottom:clamp(6px,2vh,26px);width:clamp(240px,36vw,560px);z-index:5;
+        transform-origin:30% 92%;will-change:transform}
+  .bike canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
+  .bike .shadow{position:absolute;left:12%;right:10%;bottom:4.5%;height:7%;border-radius:50%;
+                background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+  @media (max-width:720px){.bike{right:50%;transform:translateX(50%);bottom:calc(min(76vw,290px)*0.53 + 22px);width:60vw}}
+
+  /* ---------- DASHBOARD (modelled on the real TFT) ---------- */
+  .dash{position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,36px);z-index:7;
+        width:clamp(270px,26vw,380px);aspect-ratio:470/250;container-type:inline-size;
+        background:linear-gradient(180deg,#14161b,#07080a 60%);border-radius:5cqw 5cqw 7cqw 7cqw;
+        box-shadow:0 0 0 1.4cqw #1b1d22,0 0 0 1.8cqw #000,0 20px 50px rgba(0,0,0,.6);padding:4cqw 4cqw 3cqw;
+        color:#e9ecf1;font-family:var(--cond);user-select:none}
+  .dash::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+               background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 35%)}
+  @media (max-width:720px){.dash{left:50%;transform:translateX(-50%);width:min(76vw,290px)}}
+  .rpm{position:relative;height:13cqw;margin-left:5cqw}
+  .rpm .unit{position:absolute;left:-5.5cqw;top:-1cqw;font:600 2cqw/1.1 var(--sans);color:#c6cbd4;text-align:center}
+  .rpm .track{position:absolute;left:0;right:0;top:2cqw;height:7cqw;background:#3a3f48;
+              clip-path:polygon(0 70%,13% 70%,18% 0,100% 0,100% 100%,0 100%)}
+  .rpm .bar{position:absolute;left:0;top:2cqw;height:7cqw;width:0;background:linear-gradient(90deg,#e8ecf2 0 78%,#ff3b3b 82%);
+            clip-path:polygon(0 70%,13% 70%,18% 0,100% 0,100% 100%,0 100%)}
+  .rpm .ticks{position:absolute;left:0;right:0;top:9.6cqw;display:flex;justify-content:space-between;font-weight:700;font-size:3.4cqw;line-height:1}
+  .rpm .ticks span:nth-child(n+11){color:#ff3b3b}
+  .rpm .ticks::before{content:"";position:absolute;left:0;right:0;top:-.8cqw;height:.5cqw;
+                      background:repeating-linear-gradient(90deg,#d9dde3 0 .5cqw,transparent .5cqw 8.27cqw)}
+  .dash-body{display:grid;grid-template-columns:4cqw 1fr 4cqw;gap:3cqw;margin-top:4cqw;height:30cqw}
+  .gauge{position:relative;border:.4cqw solid #3a3f48;background:#1a1d23}
+  .gauge .lvl{position:absolute;left:0;right:0;bottom:0;background:#e9ecf1}
+  .gauge .t,.gauge .b{position:absolute;left:50%;transform:translateX(-50%);font:700 2.4cqw var(--sans)}
+  .gauge .t{top:-4cqw}.gauge .b{bottom:-4cqw}.gauge .t.red{color:#ff3b3b}
+  .center{display:grid;grid-template-columns:30% 1fr;align-items:center}
+  .mode{text-align:center;border-right:.3cqw solid #3a3f48;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
+  .mode svg{width:9cqw;margin:0 auto}
+  .mode .m{font-weight:700;font-size:3.6cqw;letter-spacing:.08em}
+  .mode .gear{font-weight:700;font-size:9cqw;line-height:1}
+  .mode .gear small{font-size:5cqw;color:#9aa3b2;margin-right:1cqw}
+  .speed{padding-left:3cqw}
+  .speed .num{font-weight:700;font-size:21cqw;line-height:.85;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .speed .num .dim{color:#3b414b}
+  .speed .num small{font-size:4.6cqw;font-weight:600;margin-left:1cqw;letter-spacing:0}
+  .speed .odo{font-family:var(--sans);font-weight:600;font-size:3.2cqw;margin-top:1.6cqw;display:flex;gap:4cqw}
+  .speed .odo em{font-style:normal;color:#c6cbd4;margin-right:1cqw;font-size:2.6cqw}
+  .dash-foot{display:flex;justify-content:space-between;align-items:center;margin-top:2.4cqw;font:600 3cqw var(--sans);color:#c6cbd4}
+  .oil{width:6cqw;height:3.4cqw;opacity:.12}.oil.on{opacity:1}
 
   /* ---------- CONTENT ---------- */
   section.block{position:relative;padding:clamp(80px,12vh,140px) clamp(18px,6vw,96px);background:var(--ink)}
   .eyebrow{font:700 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
-  .block h3{font-family:var(--cond);font-weight:800;font-size:clamp(42px,6vw,84px);line-height:.9;
-            text-transform:uppercase;margin:12px 0 36px}
+  .block h3{font-family:var(--cond);font-weight:800;font-size:clamp(42px,6vw,84px);line-height:.9;text-transform:uppercase;margin:12px 0 30px}
+  .lead{color:var(--muted);max-width:620px;line-height:1.6;margin:-14px 0 30px}
+
+  /* India map */
+  .mapwrap{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+  @media (max-width:880px){.mapwrap{grid-template-columns:1fr}}
+  #indiaMap{width:100%;max-width:620px;margin:0 auto;position:relative}
+  #indiaMap svg{width:100%;height:auto;display:block}
+  #indiaMap path{fill:#1f2533;stroke:#0b0d12;stroke-width:.9;cursor:pointer;transition:fill .15s}
+  #indiaMap path.ride{fill:#3a2730}
+  #indiaMap path:hover{fill:#5a6477}
+  #indiaMap path.sel{fill:var(--red)}
+  .tip{position:absolute;pointer-events:none;background:#000;color:#fff;font:600 12px var(--sans);padding:5px 8px;border-radius:6px;
+       transform:translate(-50%,-130%);white-space:nowrap;display:none}
+  .legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--muted);justify-content:center}
+  .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .state-panel{background:#121621;border:1px solid #232835;border-radius:16px;padding:22px;min-height:300px}
+  .state-panel h4{font-family:var(--cond);font-size:clamp(34px,4vw,52px);text-transform:uppercase;line-height:.95}
+  .state-panel .capital{color:var(--muted);font-size:14px;margin:6px 0 18px}
+  .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .place{background:#0c0f16;border:1px solid #232835;border-radius:12px;overflow:hidden;text-decoration:none;display:block}
+  .place:hover{border-color:var(--red)}
+  .place .ph{aspect-ratio:4/3;background:#1a1f2b center/cover no-repeat}
+  .place b{display:block;padding:10px 12px 2px;font-family:var(--cond);font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+  .place span{display:block;padding:0 12px 12px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .hint{color:var(--muted);line-height:1.6}
+
   .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
   .vcard{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:#151821;border:1px solid #232835}
   .vcard:hover{border-color:var(--red)}
   .vthumb{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
   .vthumb::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:40px;margin:-20px 0 0 -29px;border-radius:10px;
-                 background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat}
+     background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat}
   .vmeta{padding:16px 18px 20px}
   .vmeta b{display:block;font-family:var(--cond);font-size:24px;letter-spacing:.02em;text-transform:uppercase}
   .vmeta span{font-size:14px;color:var(--muted)}
 
-  .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-  .machine img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;
+           background:radial-gradient(1100px 480px at 25% 60%,#1d2230,transparent 70%),var(--ink)}
+  .machine canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
   .machine ul{list-style:none;display:grid;gap:14px;margin-top:8px}
   .machine li{border-top:1px solid #232835;padding-top:14px;display:flex;justify-content:space-between;gap:16px;font-size:15px}
   .machine li span{color:var(--muted)}
@@ -95,153 +179,110 @@
   .contact{text-align:center}
   .contact p{color:var(--muted);max-width:520px;margin:0 auto 28px;line-height:1.6}
   .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .btn{font:700 15px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border-radius:99px;
-       border:1.5px solid #fff}
+  .btn{font:700 15px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border-radius:99px;border:1.5px solid #fff}
   .btn.red{background:var(--red);border-color:var(--red)}
   footer{padding:28px clamp(18px,6vw,96px);color:#5c6473;font-size:13px;border-top:1px solid #1a1e28;text-align:center}
-  footer details{margin-top:14px;text-align:left;max-width:900px;margin-inline:auto}
+  footer details{margin:14px auto 0;text-align:left;max-width:960px}
   footer summary{cursor:pointer;text-align:center}
-  footer ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:12px;line-height:1.5}
+  footer ul{list-style:none;margin-top:12px;display:grid;gap:5px;font-size:12px;line-height:1.5}
   footer ul a{color:#8a93a3}
 </style>
 </head>
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#top"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
+  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
   <ul>
     <li class="hide-sm"><a href="#ride">Ride</a></li>
-    <li><a href="#videos">Videos</a></li>
+    <li><a href="#map">Map</a></li>
+    <li class="hide-sm"><a href="#videos">Videos</a></li>
     <li class="hide-sm"><a href="#machine">Machine</a></li>
     <li class="hide-sm"><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<div class="route" id="route" aria-hidden="true"><div class="line"></div><div class="fill" id="routeFill"></div></div>
+<!-- ================= THE RIDE ================= -->
+<section id="ride" aria-label="Ride from Kashmir to Kanniyakumari">
+  <div class="stage" id="stage">
+    <div class="world" id="world"></div>
 
-<!-- ================= THE RIDE: real photos & videos ================= -->
-<main id="top">
-<section class="scene hero">
-  <div class="media">
-    <video autoplay muted loop playsinline preload="auto"
-      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm/1920px-Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm.jpg">
-      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm.1080p.vp9.webm" type="video/webm">
-    </video>
-  </div>
-  <div class="text">
-    <div class="kicker">Moto vlogs · Rides · Stories</div>
-    <h2>SKM<b>.</b><br>GROUP</h2>
-    <p>Mountains, sea and open land — real roads across India, one ride at a time.</p>
-    <div class="scroll-hint">↓ Scroll to ride</div>
+    <div class="route" id="route" aria-hidden="true"><div class="line"></div><div class="fill" id="routeFill"></div></div>
+    <div class="where" id="where"></div>
+
+    <div class="compass" aria-label="Compass">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" fill="rgba(10,12,16,.72)" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+        <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <g stroke="rgba(255,255,255,.6)" stroke-width="1.4">
+          <line x1="60" y1="5" x2="60" y2="12"/><line x1="115" y1="60" x2="108" y2="60"/>
+          <line x1="60" y1="115" x2="60" y2="108"/><line x1="5" y1="60" x2="12" y2="60"/>
+          <line x1="99" y1="21" x2="95" y2="25"/><line x1="99" y1="99" x2="95" y2="95"/>
+          <line x1="21" y1="99" x2="25" y2="95"/><line x1="21" y1="21" x2="25" y2="25"/>
+        </g>
+        <g font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="15" text-anchor="middle" fill="#fff">
+          <text x="60" y="27" fill="#ff4d5e">N</text><text x="97" y="65">E</text>
+          <text x="60" y="103">S</text><text x="23" y="65">W</text>
+        </g>
+        <g id="needle">
+          <path d="M60 30 L67 60 L60 56 L53 60 Z" fill="#e0293f"/>
+          <path d="M60 90 L67 60 L60 64 L53 60 Z" fill="#cfd5dd"/>
+          <circle cx="60" cy="60" r="4" fill="#0b0d12" stroke="#fff" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="hdg" id="hdg">HEADING E · 090°</div>
+    </div>
+
+    <div class="gps" id="gps" aria-label="Live position on the map of India"><div class="lbl">GPS · India</div></div>
+
+    <div class="bike" id="bike"><div class="shadow"></div><canvas class="bikecv" role="img" aria-label="Hero XPulse adventure motorcycle"></canvas></div>
+
+    <div class="dash" id="dash" aria-label="Speedometer">
+      <div class="rpm">
+        <div class="unit">x1000<br>RPM</div>
+        <div class="track"></div>
+        <div class="bar" id="rpmBar"></div>
+        <div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+      </div>
+      <div class="dash-body">
+        <div class="gauge temp"><div class="lvl" id="tempLvl"></div><div class="t red">H</div><div class="b">C</div></div>
+        <div class="center">
+          <div class="mode">
+            <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M14 2h12l12 26H2z" fill="#e9ecf1"/><path d="M19 4h2v5h-2zm0 8h2v6h-2zm0 9h2v7h-2z" fill="#111"/></svg>
+            <div class="m">ROAD</div>
+            <div class="gear"><small>‹</small><span id="gear">N</span></div>
+          </div>
+          <div class="speed">
+            <div class="num" id="speed"><span class="dim">00</span>0<small>km/h</small></div>
+            <div class="odo"><span><em>ODO</em><b id="odo">12345</b> km</span><span><em>TRIP</em><b id="trip">0</b></span></div>
+          </div>
+        </div>
+        <div class="gauge fuel"><div class="lvl" id="fuelLvl"></div><div class="t">F</div><div class="b">E</div></div>
+      </div>
+      <div class="dash-foot">
+        <span id="clock">--:-- --</span>
+        <svg class="oil on" id="oil" viewBox="0 0 48 26" aria-hidden="true"><path d="M4 10l8 2h16l6-4 12 4-10 10H12V14l-8-2z" fill="#ff7a1a"/><circle cx="44" cy="20" r="2.6" fill="#ff7a1a"/></svg>
+      </div>
+    </div>
   </div>
 </section>
 
-<div id="ride"></div>
-
-<section class="scene" data-stop="Konkan Coast">
-  <div class="media">
-    <img loading="lazy" alt="Deogad beach and cliffs on the Konkan coast"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG/1920px-Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 01 · Sindhudurg, Maharashtra</div><h2>Konkan<br>Coast</h2>
-    <p>Red cliffs, quiet coves and the Arabian Sea on your left the whole way down.</p>
-    <span class="tag">Sea</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Western Ghats">
-  <div class="media">
-    <img loading="lazy" alt="Cliffs and valleys of the Western Ghats near Matheran"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Western-Ghats-Matheran.jpg/1920px-Western-Ghats-Matheran.jpg">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 02 · Matheran, Maharashtra</div><h2>Western<br>Ghats</h2>
-    <p>Misty mornings, green valleys and twisting ghat roads. Where every ride starts.</p>
-    <span class="tag">Land</span>
+<!-- ================= MAP ================= -->
+<section class="block" id="map">
+  <div class="eyebrow">Explore India</div>
+  <h3>Every state.<br>Every road.</h3>
+  <p class="lead">Tap any state or union territory to see places worth riding to. States on our Kashmir-to-Kanniyakumari ride are tinted red.</p>
+  <div class="mapwrap">
+    <div>
+      <div id="indiaMap"><div class="tip" id="tip"></div></div>
+      <div class="legend"><span><b style="background:#3a2730"></b>On the ride</span><span><b style="background:#1f2533"></b>Other states</span><span><b style="background:#e0293f"></b>Selected</span></div>
+    </div>
+    <div class="state-panel" id="statePanel">
+      <h4>Pick a state</h4>
+      <p class="hint">Click a state on the map to see its capital and the best places to visit, with photos.</p>
+    </div>
   </div>
 </section>
 
-<section class="scene" data-stop="Shinku La">
-  <div class="media">
-    <img loading="lazy" alt="Snow-covered mountain road below Shinku La, Lahaul"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg/1920px-Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 03 · Lahaul, Himachal Pradesh</div><h2>Shinku<br>La</h2>
-    <p>Switchbacks climbing through fresh snow on the Darcha–Padum road.</p>
-    <span class="tag">Mountains</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Khardung La">
-  <div class="media">
-    <img loading="lazy" alt="Snow peaks of the Ladakh Range at Khardung La"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg/1920px-Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 04 · Ladakh</div><h2>Khardung<br>La</h2>
-    <p>One of the highest motorable passes on the planet. Thin air, prayer flags and snow on every peak.</p>
-    <span class="tag">Mountains</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Pangong Tso">
-  <div class="media">
-    <video muted loop playsinline preload="none"
-      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/1920px-PANGONG_LAKE_%2C_LEH_LADAKH.webm.jpg">
-      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/PANGONG_LAKE_%2C_LEH_LADAKH.webm.1080p.vp9.webm" type="video/webm">
-      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/PANGONG_LAKE_%2C_LEH_LADAKH.webm.360p.mpeg4.mov" type="video/mp4">
-    </video>
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 05 · Ladakh</div><h2>Pangong<br>Tso</h2>
-    <p>A high-altitude lake that shifts from turquoise to deep blue, with the Himalaya all around it.</p>
-    <span class="tag">Lake · Video</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Thar Desert">
-  <div class="media">
-    <img loading="lazy" alt="Camel caravan on the sand dunes of Khuri, Thar Desert"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Thar_Khuri.jpg/1920px-Thar_Khuri.jpg">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 06 · Jaisalmer, Rajasthan</div><h2>Thar<br>Desert</h2>
-    <p>Golden sand, long shadows and a sunset that sets the whole sky on fire.</p>
-    <span class="tag">Land</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Rann of Kutch">
-  <div class="media">
-    <img loading="lazy" alt="The white salt desert of the Rann of Kutch"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/White_salt_desert_at_Rann_of_Kutch.jpg/1920px-White_salt_desert_at_Rann_of_Kutch.jpg">
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 07 · Kutch, Gujarat</div><h2>Rann of<br>Kutch</h2>
-    <p>An endless white salt desert that runs all the way to the horizon.</p>
-    <span class="tag">Land</span>
-  </div>
-</section>
-
-<section class="scene" data-stop="Bay of Bengal">
-  <div class="media">
-    <video muted loop playsinline preload="none"
-      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/1920px-Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.jpg">
-      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.1080p.vp9.webm" type="video/webm">
-      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.360p.mpeg4.mov" type="video/mp4">
-    </video>
-  </div>
-  <div class="text">
-    <div class="kicker">Chapter 08 · Tajpur, West Bengal</div><h2>Bay of<br>Bengal</h2>
-    <p>Coast to coast. The ride ends where the waves roll in.</p>
-    <span class="tag">Sea · Video</span>
-  </div>
-</section>
-</main>
-
-<!-- ================= CONTENT ================= -->
 <section class="block" id="videos">
   <div class="eyebrow">Latest from the channel</div>
   <h3>Fresh rides</h3>
@@ -249,16 +290,16 @@
 </section>
 
 <section class="block machine" id="machine">
-  <img src="WhatsApp%20Image%202026-12-11%20at%206.48.53%20PM.jpeg" alt="The SKM Group motorcycle" loading="lazy">
+  <canvas class="bikecv" role="img" aria-label="Hero XPulse adventure motorcycle"></canvas>
   <div>
     <div class="eyebrow">The machine</div>
     <h3>Built for<br>any road</h3>
     <ul>
+      <li><span>Bike</span><b>Hero XPulse</b></li>
       <li><span>Type</span><b>Adventure / dual-sport</b></li>
       <li><span>Wheels</span><b>Spoked, dual-purpose tyres</b></li>
       <li><span>Setup</span><b>Rally screen · handguards · rear rack</b></li>
       <li><span>Dash</span><b>Full TFT · Road mode</b></li>
-      <li><span>Terrain</span><b>Mountains · sea · desert</b></li>
     </ul>
   </div>
 </section>
@@ -277,73 +318,376 @@
 <footer>
   © <span id="yr"></span> SKM Group · skmgroup.dpdns.org
   <details>
-    <summary>Photo &amp; video credits</summary>
-    <ul>
-      <li>Basgo, Ladakh (video) — Yann Forget, <a href="https://commons.wikimedia.org/wiki/File:Panorama_from_Basgo_monastery,_Ladakh,_2.webm">CC BY 3.0</a></li>
-      <li>Deogad Beach, Konkan — Nilesh.shintre, <a href="https://commons.wikimedia.org/wiki/File:Deogad_Beach_in_Sindhudurg_district_,Konkan_region_Maharashtra,_India.JPG">CC BY-SA 3.0</a></li>
-      <li>Western Ghats, Matheran — Nicholas (Nichalp), <a href="https://commons.wikimedia.org/wiki/File:Western-Ghats-Matheran.jpg">CC BY-SA 2.5</a></li>
-      <li>Road below Shinku La, Lahaul — Timothy A. Gonsalves, <a href="https://commons.wikimedia.org/wiki/File:Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg">CC BY-SA 4.0</a></li>
-      <li>Khardung La, Ladakh Range — Vyacheslav Argenberg, <a href="https://commons.wikimedia.org/wiki/File:Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg">CC BY 4.0</a></li>
-      <li>Pangong Lake (video) — Tseringangchuk502, <a href="https://commons.wikimedia.org/wiki/File:PANGONG_LAKE_,_LEH_LADAKH.webm">CC BY-SA 4.0</a></li>
-      <li>Thar Desert, Khuri — Wikimedia Commons contributor, <a href="https://commons.wikimedia.org/wiki/File:Thar_Khuri.jpg">CC BY-SA 3.0</a></li>
-      <li>White Rann of Kutch — Prof Ranga Sai, <a href="https://commons.wikimedia.org/wiki/File:White_salt_desert_at_Rann_of_Kutch.jpg">CC BY-SA 4.0</a></li>
-      <li>Sea waves, Tajpur Beach (video) — gangulybiswarup, <a href="https://commons.wikimedia.org/wiki/File:Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv">CC BY 3.0</a></li>
-    </ul>
+    <summary>Photo, video &amp; map credits</summary>
+    <ul id="credits"></ul>
   </details>
 </footer>
 
 <script>
 /* =====================================================================
-   EDIT HERE — your links and videos
-   Put YouTube video IDs (the part after watch?v=) in VIDEOS.
+   EDIT HERE — your links and videos (YouTube IDs = the part after watch?v=)
    ===================================================================== */
 const LINKS = { youtube: "#", instagram: "#" };
 const VIDEOS = [
-  { id: "", title: "Sunrise ride through the Ghats", note: "Coming soon",
-    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Western-Ghats-Matheran.jpg/960px-Western-Ghats-Matheran.jpg" },
-  { id: "", title: "Mountain hairpins vlog", note: "Coming soon",
-    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg/960px-Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg" },
-  { id: "", title: "Coastal ride down the Konkan", note: "Coming soon",
-    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG/960px-Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG" },
+  { id: "", title: "Kashmir to Ladakh", note: "Coming soon", stop: 0 },
+  { id: "", title: "Thar desert sunset ride", note: "Coming soon", stop: 4 },
+  { id: "", title: "Down to Kanniyakumari", note: "Coming soon", stop: 14 },
 ];
 
-document.getElementById('yr').textContent = new Date().getFullYear();
-document.getElementById('ytLink').href = LINKS.youtube;
-document.getElementById('igLink').href = LINKS.instagram;
-document.getElementById('videoGrid').innerHTML = VIDEOS.map(v=>{
-  const href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : LINKS.youtube;
-  const img  = v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : v.thumb;
-  return `<a class="vcard" href="${href}" target="_blank" rel="noopener">
-    <div class="vthumb" style="background-image:url('${img}')"></div>
-    <div class="vmeta"><b>${v.title}</b><span>${v.id ? 'Watch on YouTube' : v.note}</span></div></a>`;
-}).join('');
+/* ---------- media ---------- */
+const C = 'https://upload.wikimedia.org/wikipedia/commons/';
+const img = (h, f, w = 1920) => `${C}thumb/${h}/${f}/${w}px-${f}`;
+const vid = (h, f, q) => `${C}transcoded/${h}/${f}/${f}.${q}`;
 
-/* ---------- play each video only while it's on screen ---------- */
-const vids = document.querySelectorAll('.scene video');
-const vio = new IntersectionObserver(entries=>{
-  for(const e of entries){
-    const v=e.target;
-    if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';v.load();} v.play().catch(()=>{}); }
-    else v.pause();
-  }
-},{threshold:0.25});
-vids.forEach(v=>vio.observe(v));
+/* ---------- the ride: grid position (col,row) — each step moves one screen sideways or down ---------- */
+const STOPS = [
+ { c:1,r:0, lat:34.11,lon:74.87, km:0,   st:'jk', state:'Jammu & Kashmir', name:'Dal Lake', place:'Srinagar',
+   text:'Shikaras glide across the lake with snow on the Zabarwan range behind. Mile zero of the ride.',
+   tags:['Lake','Himalaya'], img:img('e/e1','Dal_Lake_Hazratbal_Srinagar.jpg'),
+   credit:['Dal Lake Hazratbal Srinagar','Suhail Skindar Sofi','CC BY-SA 4.0','Dal_Lake_Hazratbal_Srinagar.jpg'] },
+ { c:2,r:0, lat:32.90,lon:78.31, km:640, st:'jk', state:'Ladakh', name:'Tso Moriri', place:'Changthang plateau',
+   text:'A high-altitude Himalayan lake at about 4,500 m, ringed by bare brown peaks.',
+   tags:['Himalaya','Lake'], img:img('a/aa','Tso_Moriri_-_3.jpg',3840),
+   credit:['Tso Moriri','Ingo Mehling','CC BY-SA 3.0','Tso_Moriri_-_3.jpg'] },
+ { c:2,r:1, lat:31.54,lon:78.25, km:420, st:'hp', state:'Himachal Pradesh', name:'Kinnaur', place:'Monsoon clouds',
+   text:'Clouds pour over the ridges of Kinnaur, where the road is cut into the cliff above the Sutlej.',
+   tags:['Himalaya','Video'], video:vid('3/3d','Timelapse_2025_Kinnaur_Monsoon.webm','1080p.vp9.webm'),
+   poster:img('3/3d','Timelapse_2025_Kinnaur_Monsoon.webm')+'.jpg',
+   credit:['Timelapse 2025 Kinnaur Monsoon (video)','Dfromhimalayas','CC BY 4.0','Timelapse_2025_Kinnaur_Monsoon.webm'] },
+ { c:1,r:1, lat:30.90,lon:75.85, km:560, st:'pb', state:'Punjab', name:'Golden Fields', place:'Punjab farmland',
+   text:'Wheat and paddy to the horizon. The granary of India, flat roads and endless green.',
+   tags:['Agriculture','Land'], img:img('2/2a','Agriculture_in_Punjab_India.jpg'),
+   credit:['Agriculture in Punjab India','deepay','CC BY 2.0','Agriculture_in_Punjab_India.jpg'] },
+ { c:1,r:2, lat:26.85,lon:70.55, km:700, st:'rj', state:'Rajasthan', name:'Thar Desert', place:'Sam sand dunes, Jaisalmer',
+   text:'Camel caravans, golden dunes and a sunset that turns the whole sky orange.',
+   tags:['Desert','Land'], img:img('f/fc','Sam_Sand_dunes.jpg'),
+   credit:['Sam Sand dunes','Rohanguj2','CC BY-SA 4.0','Sam_Sand_dunes.jpg'] },
+ { c:2,r:2, lat:25.31,lon:83.01, km:1300, st:'up', state:'Uttar Pradesh', name:'Varanasi', place:'Ghats of the Ganga',
+   text:'Stone steps, temples and boats on the holy Ganga. One of the oldest living cities on earth.',
+   tags:['River','Culture'], img:img('3/3a','Varanasi_Munshi_Ghat3.jpg'),
+   credit:['Varanasi Munshi Ghat','Marcin Białek','CC BY-SA 3.0','Varanasi_Munshi_Ghat3.jpg'] },
+ { c:3,r:2, lat:27.04,lon:88.26, km:750, st:'wb', state:'West Bengal', name:'Darjeeling', place:'Tea gardens & Kanchenjunga',
+   text:'Rows of tea bushes roll down the hills, and Kanchenjunga, the third-highest peak on earth, fills the sky.',
+   tags:['Himalaya','Agriculture'], img:img('d/d6','Kanchenjunga_range_from_tea_gardens_of_darjeeling.jpg'),
+   credit:['Kanchenjunga range from tea gardens of Darjeeling','Souviknshm','CC BY-SA 4.0','Kanchenjunga_range_from_tea_gardens_of_darjeeling.jpg'] },
+ { c:3,r:3, lat:19.72,lon:85.32, km:1000, st:'or', state:'Odisha', name:'Chilika Lake', place:'Asia’s largest brackish lagoon',
+   text:'Flamingos, fishing boats and Irrawaddy dolphins where the lagoon meets the Bay of Bengal.',
+   tags:['Lake','Sea'], img:img('9/90','Chilika_Bhubaneswar.me.jpg'),
+   credit:['Chilika (Bhubaneswar.me)','Government of Odisha','CC BY 4.0','Chilika_Bhubaneswar.me.jpg'] },
+ { c:2,r:3, lat:18.50,lon:73.60, km:1400, st:'mh', state:'Maharashtra', name:'Sahyadri', place:'Monsoon villages near Pune',
+   text:'Paddy fields, mist on the hills and waterfalls on every turn of the Western Ghats.',
+   tags:['Mountains','Agriculture'], img:img('e/ee','Village_from_the_dreams_-_'+encodeURIComponent('स्वप्नामधील_गावा')+'_(6021136517).jpg'),
+   credit:['Village from the dreams','UrbanWanderer from Pune','CC BY-SA 2.0','Village_from_the_dreams_-_स्वप्नामधील_गावा_(6021136517).jpg'] },
+ { c:2,r:4, lat:15.01,lon:74.02, km:450, st:'ga', state:'Goa', name:'Palolem', place:'Arabian Sea',
+   text:'A crescent of sand, coconut palms and fishing boats on the blue Arabian Sea.',
+   tags:['Sea','Beach'], img:img('b/b6','Palolem_beach%2C_Goa_-_panoramio.jpg'),
+   credit:['Palolem beach, Goa','Biswajit Majumdar','CC BY-SA 3.0','Palolem_beach,_Goa_-_panoramio.jpg'] },
+ { c:2,r:5, lat:15.33,lon:76.46, km:320, st:'ka', state:'Karnataka', name:'Hampi', place:'Boulder country',
+   text:'Giant granite boulders and the ruins of the Vijayanagara empire beside the Tungabhadra.',
+   tags:['Land','Heritage'], img:C+'d/dc/Hampi_bouldering_-_03.jpg',
+   credit:['Hampi bouldering','ryguywy','CC BY 2.0','Hampi_bouldering_-_03.jpg'] },
+ { c:2,r:6, lat:10.09,lon:77.06, km:900, st:'kl', state:'Kerala', name:'Munnar', place:'Roads through the tea estates',
+   text:'Hairpin roads wind through tea estates in the clouds of the Western Ghats.',
+   tags:['Agriculture','Mountains','Video'], video:vid('5/56','Munnar_road_and_tea_gardens_02.webm','1080p.vp9.webm')+'#t=20',
+   poster:img('0/01','Munnar_-_Lockhart_tea_plantation.jpg'),
+   credit:['Munnar road and tea gardens 02 (video)','Vinayaraj','CC BY-SA 4.0','Munnar_road_and_tea_gardens_02.webm'],
+   credit2:['Munnar - Lockhart tea plantation','Ingo Mehling','CC BY-SA 4.0','Munnar_-_Lockhart_tea_plantation.jpg'] },
+ { c:1,r:6, lat:9.50,lon:76.34, km:170, st:'kl', state:'Kerala', name:'Backwaters', place:'Alappuzha',
+   text:'Houseboats drift along palm-lined canals, past paddy fields that sit below the level of the water.',
+   tags:['Lake','Agriculture'], img:img('8/80','Kerala_backwaters%2C_Houseboat%2C_India.jpg'),
+   credit:['Kerala backwaters, Houseboat','Vyacheslav Argenberg','CC BY 4.0','Kerala_backwaters,_Houseboat,_India.jpg'] },
+ { c:1,r:7, lat:8.73,lon:76.71, km:110, st:'kl', state:'Kerala', name:'Varkala', place:'Cliffs over the Arabian Sea',
+   text:'Red laterite cliffs drop straight down to the surf. Almost at the end of the road.',
+   tags:['Sea','Video'], video:vid('4/4f','Varkala_Beach.webm','1080p.vp9.webm'),
+   poster:img('4/4f','Varkala_Beach.webm')+'.jpg',
+   credit:['Varkala Beach (video)','Shishirdasika','CC BY-SA 4.0','Varkala_Beach.webm'] },
+ { c:2,r:7, lat:8.08,lon:77.55, km:140, st:'tn', state:'Tamil Nadu', name:'Kanniyakumari', place:'Land’s end of India',
+   text:'Where the Arabian Sea, the Indian Ocean and the Bay of Bengal meet, with the Vivekananda Rock offshore. Ride complete.',
+   tags:['Sea','The end'], img:img('a/a5','Vivekananda_Rock%2C_Kanyakumari%2C_India.jpg'),
+   credit:['Vivekananda Rock, Kanyakumari','Adityan Ramkumar Budhisigamani','CC BY-SA 4.0','Vivekananda_Rock,_Kanyakumari,_India.jpg'] },
+];
+const N = STOPS.length;
+const DIRS = {E:90,S:180,W:270,N:0};
+function dirOf(a,b){ if(!b) return null; if(b.c>a.c) return 'E'; if(b.c<a.c) return 'W'; if(b.r>a.r) return 'S'; return 'N'; }
+const DIRNAME = {E:'East',S:'South',W:'West',N:'North'};
+const ARROW = {E:'→',S:'↓',W:'←',N:'↑'};
 
-/* ---------- route progress bar ---------- */
-const scenes=[...document.querySelectorAll('.scene[data-stop]')];
-const route=document.getElementById('route'), fill=document.getElementById('routeFill');
-const stops=scenes.map((s,i)=>{const d=document.createElement('div');d.className='stop';
-  d.style.left=(scenes.length>1?i/(scenes.length-1)*100:0)+'%';d.innerHTML=`<span>${s.dataset.stop}</span>`;route.appendChild(d);return d;});
-function onScroll(){
-  const first=scenes[0].offsetTop, last=scenes[scenes.length-1].offsetTop;
-  const y=scrollY+innerHeight*0.5;
-  const p=Math.min(1,Math.max(0,(y-first)/(last-first)));
-  const inRide=y>=first && y<=last+scenes[scenes.length-1].offsetHeight;
-  route.classList.toggle('show',inRide);
-  fill.style.width=(p*100)+'%';
-  stops.forEach((d,i)=>d.classList.toggle('on',y>=scenes[i].offsetTop));
+/* ---------- build panels ---------- */
+const world = document.getElementById('world');
+const panels = STOPS.map((s,i)=>{
+  const el = document.createElement('div'); el.className = 'panel'+(i===0?' hero':'');
+  const nx = STOPS[i+1], d = dirOf(s,nx);
+  const media = s.video
+    ? `<video muted loop playsinline preload="none" poster="${s.poster}"><source src="${s.video}" type="video/webm"></video>`
+    : `<img src="${s.img}" alt="${s.name}, ${s.state}" ${i>1?'loading="lazy"':''}>`;
+  const head = i===0
+    ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<b>.</b><br>GROUP</h2>
+       <p>One ride down the length of India: Himalayan passes, high lakes, desert, farmland and three seas. Starting at Dal Lake, Srinagar. Scroll to ride. The road turns sideways and down.</p>`
+    : `<div class="kicker">Stop ${String(i+1).padStart(2,'0')} · ${s.state}</div><h2>${s.name}</h2><p>${s.text}</p>`;
+  el.innerHTML = media + `<div class="cap">${head}
+      <div class="tags">${(i===0?['Start','Lake','Himalaya']:s.tags).map(t=>`<span>${t}</span>`).join('')}</div>
+      ${nx?`<div class="next">Next ${ARROW[d]} ${DIRNAME[d]} to ${nx.name}, ${nx.state}</div>`:''}</div>`;
+  world.appendChild(el); return el;
+});
+const COLS = Math.max(...STOPS.map(s=>s.c))+1, ROWS = Math.max(...STOPS.map(s=>s.r))+1;
+
+/* route dots */
+const route = document.getElementById('route');
+const dots = STOPS.map((s,i)=>{const d=document.createElement('i');d.style.left=(i/(N-1)*100)+'%';d.title=s.name;route.appendChild(d);return d;});
+
+/* ---------- layout ---------- */
+const ride = document.getElementById('ride'), stage = document.getElementById('stage');
+const SEG_VH = 125;                       // scroll length per step
+let W=0,H=0;
+function layout(){
+  W = stage.clientWidth; H = stage.clientHeight;
+  ride.style.height = ((N-1)*SEG_VH + 100) + 'vh';
+  world.style.width = COLS*W+'px'; world.style.height = ROWS*H+'px';
+  STOPS.forEach((s,i)=>{const p=panels[i].style; p.left=s.c*W+'px'; p.top=s.r*H+'px'; p.width=W+'px'; p.height=H+'px';});
 }
-addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+addEventListener('resize', layout); layout();
+
+/* ---------- helpers ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function progress(){ const r=ride.getBoundingClientRect(), tot=ride.offsetHeight-innerHeight; return clamp(-r.top/Math.max(1,tot))*(N-1); }
+// camera position along the path: dwell on each stop, then travel one screen
+function camAt(p){
+  const k=Math.min(N-2,Math.floor(p)), t=p-k, u=ease(clamp((t-0.38)/0.62));
+  const a=STOPS[k], b=STOPS[k+1];
+  return { x:lerp(a.c,b.c,u), y:lerp(a.r,b.r,u), k, u, dir:dirOf(a,b) };
+}
+const CUM=[0]; STOPS.forEach((s,i)=>{ if(i) CUM[i]=CUM[i-1]+s.km; });
+const TOTAL_KM = CUM[N-1];
+
+/* ---------- compass ---------- */
+const needle=document.getElementById('needle'), hdg=document.getElementById('hdg');
+let needleAng=90, needleTarget=90;
+function setHeading(d){
+  let a=DIRS[d]; while(a-needleTarget>180)a-=360; while(a-needleTarget<-180)a+=360; needleTarget=a;
+  hdg.textContent=`HEADING ${d} · ${String(DIRS[d]).padStart(3,'0')}°`;
+}
+
+/* ---------- dashboard ---------- */
+const el=id=>document.getElementById(id);
+const D={rpm:el('rpmBar'),gear:el('gear'),speed:el('speed'),odo:el('odo'),trip:el('trip'),temp:el('tempLvl'),fuel:el('fuelLvl'),clock:el('clock'),oil:el('oil'),fill:el('routeFill'),where:el('where')};
+const GEARS=[[0,0],[1,22],[18,40],[35,60],[55,85],[78,112],[100,200]];
+let gear=0, rpm=1200, kmh=0, lastTxt={};
+function setTxt(k,n,v){ if(lastTxt[k]!==v){ n.innerHTML=v; lastTxt[k]=v; } }
+function updateDash(km,p){
+  const s=Math.round(kmh);
+  if(s<1) gear=0; else { if(gear===0) gear=1; while(gear<6&&s>GEARS[gear][1]) gear++; while(gear>1&&s<GEARS[gear][0]) gear--; }
+  const target = gear===0 ? 1250 : 2200 + clamp((s-GEARS[gear][0])/(GEARS[gear][1]-GEARS[gear][0]))*7800;
+  rpm += (target-rpm)*0.18;
+  D.rpm.style.width=(rpm/12000*100)+'%';
+  setTxt('g',D.gear,gear===0?'N':String(gear));
+  const str=String(Math.min(s,199)).padStart(3,'0'), lead=str.match(/^0*/)[0].slice(0,2);
+  setTxt('s',D.speed,`<span class="dim">${lead}</span>${str.slice(lead.length)}<small>km/h</small>`);
+  setTxt('o',D.odo,String(12345+Math.floor(km)));
+  setTxt('t',D.trip,String(Math.floor(km)));
+  D.temp.style.height=(26+44*clamp(kmh/120))+'%';
+  D.fuel.style.height=(92-80*((km%1100)/1100))+'%';     // refuels every ~1,100 km
+  D.oil.classList.toggle('on', km<1 && s===0);
+}
+function tickClock(){const d=new Date();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;D.clock.textContent=`${String(h).padStart(2,'0')}:${m} ${ap}`}
+tickClock(); setInterval(tickClock,15000);
+
+/* ---------- the bike: your XPulse photo, white studio background removed in the browser ---------- */
+const BIKE_SRC='m4500fb_1809023%201.avif';
+function cutout(photo){
+  const w=photo.naturalWidth, h=photo.naturalHeight, sx=w/1056, sy=h/594;
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+  g.drawImage(photo,0,0); const im=g.getImageData(0,0,w,h), d=im.data, n=w*h;
+  const mn=new Uint8Array(n), sat=new Uint8Array(n);
+  for(let i=0;i<n;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2],lo=Math.min(r,gg,b),hi=Math.max(r,gg,b);mn[i]=lo;sat[i]=hi-lo;}
+  const W1=[[275*sx,432*sy,121*sx],[812*sx,432*sy,127*sx]], in2=(x,y,c,r)=>(x-c[0])**2+(y-c[1])**2<r*r;
+  const cand=new Uint8Array(n);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;
+    cand[i]=(mn[i]>232&&sat[i]<14)||(y>500*sy&&mn[i]>110&&sat[i]<22&&!in2(x,y,W1[0],W1[0][2])&&!in2(x,y,W1[1],W1[1][2]))?1:0;}
+  const bg=new Uint8Array(n), q=new Int32Array(n); let qh=0,qt=0;
+  const push=i=>{if(cand[i]&&!bg[i]){bg[i]=1;q[qt++]=i;}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x);} for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
+  while(qh<qt){const i=q[qh++],x=i%w; if(x>0)push(i-1); if(x<w-1)push(i+1); if(i>=w)push(i-w); if(i<n-w)push(i+w);}
+  for(const c of W1){const r=c[2]*100/121;
+    for(let y=Math.max(0,c[1]-r|0);y<Math.min(h,c[1]+r+1);y++)for(let x=Math.max(0,c[0]-r|0);x<Math.min(w,c[0]+r+1);x++){
+      const i=y*w+x; if(in2(x,y,c,r)&&mn[i]>238&&sat[i]<12) bg[i]=1;}}
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;            // soft 3x3 edge
+    let s=0; for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++) s+=bg[i+dy*w+dx]; d[i*4+3]=Math.round(255*(1-s/9));}
+  for(let x=0;x<w;x++){d[x*4+3]=bg[x]?0:255;d[((h-1)*w+x)*4+3]=bg[(h-1)*w+x]?0:255;}
+  for(let y=0;y<h;y++){d[y*w*4+3]=bg[y*w]?0:255;d[(y*w+w-1)*4+3]=bg[y*w+w-1]?0:255;}
+  g.putImageData(im,0,0); return cv;
+}
+(()=>{ const photo=new Image();
+  photo.onload=()=>{ const cut=cutout(photo);
+    document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=cut.width;c.height=cut.height;c.getContext('2d').drawImage(cut,0,0);}); };
+  photo.src=BIKE_SRC;
+  document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=1056;c.height=594;});
+})();
+const bikeEl=el('bike');
+
+/* ---------- map data (CC BY 4.0, @svg-maps/india) + mini GPS ---------- */
+const MAP_URL='https://cdn.jsdelivr.net/npm/@svg-maps/india@2.0.0/index.js';
+const merc=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
+const toMap=(lat,lon)=>[(lon-68.18)*20.94,(merc(37.08)-merc(lat))*1201];   // fitted to the map's projection
+let gpsDot=null, gpsPaths={};
+const mapReady = import(MAP_URL).then(m=>m.default).catch(()=>null);
+mapReady.then(MAP=>{
+  if(!MAP) return;
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',MAP.viewBox);
+  MAP.locations.forEach(l=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',l.path);svg.appendChild(p);gpsPaths[l.id]=p;});
+  const trail=document.createElementNS(ns,'polyline');
+  trail.setAttribute('points',STOPS.map(s=>toMap(s.lat,s.lon).join(',')).join(' '));
+  trail.setAttribute('fill','none');trail.setAttribute('stroke','rgba(255,255,255,.55)');trail.setAttribute('stroke-width','3');trail.setAttribute('stroke-dasharray','6 6');
+  svg.appendChild(trail);
+  gpsDot=document.createElementNS(ns,'circle');gpsDot.setAttribute('r','14');gpsDot.setAttribute('fill','#fff');gpsDot.setAttribute('stroke','#e0293f');gpsDot.setAttribute('stroke-width','6');
+  svg.appendChild(gpsDot);
+  el('gps').prepend(svg);
+});
+
+/* ---------- main loop ---------- */
+let pS=0,last=performance.now(),camPrev=null,tAcc=0,lastStop=-1,lastSt='';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; tAcc+=dt;
+  const pT=progress(); pS+=(pT-pS)*Math.min(1,dt*(reduce?30:6)); if(Math.abs(pT-pS)<1e-4) pS=pT;
+  const cam=camAt(pS);
+  world.style.transform=`translate3d(${-cam.x*W}px,${-cam.y*H}px,0)`;
+
+  // speed from how fast the camera is travelling
+  const moved = camPrev ? Math.hypot(cam.x-camPrev.x,cam.y-camPrev.y) : 0; camPrev=cam;
+  const target=Math.min(199,(moved/Math.max(dt,1e-3))*70);
+  kmh += (target-kmh)*Math.min(1,dt*(target>kmh?3.5:2)); if(kmh<0.5) kmh=0;
+
+  // distance, heading, current stop
+  const km = CUM[cam.k] + STOPS[cam.k+1].km*cam.u;
+  setHeading(cam.dir);
+  needleAng += (needleTarget-needleAng)*Math.min(1,dt*5);
+  needle.setAttribute('transform',`rotate(${needleAng} 60 60)`);
+  const cur = cam.u>0.5 ? cam.k+1 : cam.k;
+  if(cur!==lastStop){ lastStop=cur; const s=STOPS[cur];
+    D.where.textContent=`${s.name} · ${s.state}`;
+    dots.forEach((d,i)=>d.classList.toggle('on',i<=cur));
+    if(gpsPaths[lastSt]) gpsPaths[lastSt].classList.remove('on');
+    lastSt=s.st; if(gpsPaths[lastSt]) gpsPaths[lastSt].classList.add('on');
+  }
+  D.fill.style.width=(pS/(N-1)*100)+'%';
+  if(gpsDot){ const a=STOPS[cam.k], b=STOPS[cam.k+1], pa=toMap(a.lat,a.lon), pb=toMap(b.lat,b.lon);
+    gpsDot.setAttribute('cx',lerp(pa[0],pb[0],cam.u)); gpsDot.setAttribute('cy',lerp(pa[1],pb[1],cam.u)); }
+
+  // play videos only for panels on screen
+  STOPS.forEach((s,i)=>{ if(!s.video) return; const v=panels[i].querySelector('video');
+    const vis=Math.abs(s.c-cam.x)<0.98 && Math.abs(s.r-cam.y)<0.98;
+    if(vis){ if(v.preload==='none'){v.preload='auto';v.load();} if(v.paused) v.play().catch(()=>{}); } else if(!v.paused) v.pause(); });
+
+  // bike: suspension bob + pitch with speed
+  const bob = reduce?0:Math.sin(tAcc*(7+kmh*0.1))*Math.min(2.4,kmh*0.03);
+  const pitch = reduce?0:clamp((target-kmh)*-0.02,-2.5,2.5);
+  bikeEl.style.transform=`${innerWidth<=720?'translateX(50%) ':''}translateY(${bob}px) rotate(${pitch}deg)`;
+
+  updateDash(km,pS);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* =====================================================================
+   INDIA MAP — click a state to see places
+   ===================================================================== */
+const PLACES = {
+ an:['Andaman & Nicobar Islands','Sri Vijaya Puram',['Radhanagar Beach','Cellular Jail','Ross Island (Andaman and Nicobar Islands)|Ross Island','Barren Island (Andaman Islands)|Barren Island']],
+ ap:['Andhra Pradesh','Amaravati',['Tirumala Venkateswara Temple','Araku Valley','Borra Caves','Gandikota']],
+ ar:['Arunachal Pradesh','Itanagar',['Tawang Monastery','Sela Pass','Ziro','Namdapha National Park']],
+ as:['Assam','Dispur',['Kaziranga National Park','Majuli','Kamakhya Temple','Manas National Park']],
+ br:['Bihar','Patna',['Mahabodhi Temple','Nalanda mahavihara|Nalanda','Rajgir','Vikramashila']],
+ ch:['Chandigarh','Chandigarh',['Rock Garden of Chandigarh','Sukhna Lake','Capitol Complex, Chandigarh|Capitol Complex']],
+ ct:['Chhattisgarh','Raipur',['Chitrakote Falls','Barnawapara Wildlife Sanctuary','Kanger Valley National Park','Bhoramdeo Temple']],
+ dn:['Dadra & Nagar Haveli and Daman & Diu','Daman',['Diu Fort','Diu, India|Diu','Silvassa','Daman, Daman and Diu|Daman']],
+ dd:['Dadra & Nagar Haveli and Daman & Diu','Daman',['Diu Fort','Diu, India|Diu','Silvassa','Daman, Daman and Diu|Daman']],
+ dl:['Delhi','New Delhi',['Red Fort','Qutb Minar','India Gate','Humayun\'s Tomb','Lotus Temple']],
+ ga:['Goa','Panaji',['Palolem','Basilica of Bom Jesus','Dudhsagar Falls','Fort Aguada']],
+ gj:['Gujarat','Gandhinagar',['Rann of Kutch','Gir National Park','Statue of Unity','Somnath temple','Dwarkadhish Temple']],
+ hr:['Haryana','Chandigarh',['Kurukshetra','Sultanpur National Park','Pinjore Gardens','Morni Hills']],
+ hp:['Himachal Pradesh','Shimla',['Spiti Valley','Key Monastery','Manali, Himachal Pradesh|Manali','Rohtang Pass','Kinnaur district|Kinnaur','Dharamshala']],
+ jk:['Jammu & Kashmir and Ladakh','Srinagar · Jammu · Leh',['Dal Lake','Gulmarg','Pahalgam','Sonamarg','Pangong Tso','Nubra Valley','Tso Moriri','Khardung La']],
+ jh:['Jharkhand','Ranchi',['Hundru Falls','Betla National Park','Netarhat','Baidyanath Temple']],
+ ka:['Karnataka','Bengaluru',['Hampi','Mysore Palace','Kodagu district|Coorg','Gokarna, Karnataka|Gokarna','Jog Falls']],
+ kl:['Kerala','Thiruvananthapuram',['Munnar','Alappuzha','Varkala','Periyar Tiger Reserve','Fort Kochi']],
+ ld:['Lakshadweep','Kavaratti',['Agatti Island','Minicoy','Kavaratti']],
+ mp:['Madhya Pradesh','Bhopal',['Khajuraho Group of Monuments|Khajuraho','Kanha Tiger Reserve','Sanchi','Pachmarhi','Bandhavgarh National Park']],
+ mh:['Maharashtra','Mumbai',['Ajanta Caves','Kailasa temple, Ellora|Ellora Caves','Gateway of India','Lonavala','Mahabaleshwar']],
+ mn:['Manipur','Imphal',['Loktak Lake','Keibul Lamjao National Park','Kangla Fort']],
+ ml:['Meghalaya','Shillong',['Living root bridge','Sohra|Cherrapunji','Dawki','Mawlynnong']],
+ mz:['Mizoram','Aizawl',['Vantawng Falls','Phawngpui','Reiek']],
+ nl:['Nagaland','Kohima',['Dzükou Valley','Hornbill Festival','Kohima War Cemetery']],
+ or:['Odisha','Bhubaneswar',['Konark Sun Temple','Chilika Lake','Jagannath Temple, Puri|Jagannath Temple','Simlipal National Park']],
+ py:['Puducherry','Puducherry',['Auroville','Promenade Beach','Sri Aurobindo Ashram']],
+ pb:['Punjab','Chandigarh',['Golden Temple','Jallianwala Bagh','Attari–Wagah border ceremony|Wagah Border','Anandpur Sahib']],
+ rj:['Rajasthan','Jaipur',['Jaisalmer Fort','Thar Desert','Hawa Mahal','Mehrangarh','City Palace, Udaipur|Udaipur City Palace','Pushkar']],
+ sk:['Sikkim','Gangtok',['Kangchenjunga','Tsomgo Lake','Nathu La','Yumthang Valley','Rumtek Monastery']],
+ tn:['Tamil Nadu','Chennai',['Kanyakumari|Kanniyakumari','Meenakshi Temple','Ooty','Group of Monuments at Mahabalipuram|Mahabalipuram','Marina Beach','Rameswaram']],
+ tg:['Telangana','Hyderabad',['Charminar','Golconda Fort','Ramappa Temple','Warangal Fort']],
+ tr:['Tripura','Agartala',['Ujjayanta Palace','Neermahal','Unakoti']],
+ up:['Uttar Pradesh','Lucknow',['Taj Mahal','Varanasi','Fatehpur Sikri','Dudhwa National Park']],
+ ut:['Uttarakhand','Dehradun',['Kedarnath Temple','Valley of Flowers National Park','Rishikesh','Nainital','Jim Corbett National Park','Auli, India|Auli']],
+ wb:['West Bengal','Kolkata',['Darjeeling','Sundarbans','Victoria Memorial (India)|Victoria Memorial','Darjeeling Himalayan Railway','Digha']],
+};
+const RIDE_STATES = new Set(STOPS.map(s=>s.st));
+const wikiCache = {};
+function wiki(title){
+  if(!wikiCache[title]) wikiCache[title]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')))
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+  return wikiCache[title];
+}
+const panel=el('statePanel'), tip=el('tip');
+let selPath=null;
+function showState(id,path){
+  const d=PLACES[id]; if(!d) return;
+  if(selPath) selPath.classList.remove('sel'); selPath=path; path.classList.add('sel');
+  const list=d[2].map(x=>{const [t,label]=x.split('|'); return {t,label:label||t};});
+  const onRide=STOPS.filter(s=>s.st===id).map(s=>s.name);
+  panel.innerHTML=`<h4>${d[0]}</h4><div class="capital">Capital: ${d[1]}${onRide.length?` · On our ride: ${onRide.join(', ')}`:''}</div>
+    <div class="places">${list.map((p,i)=>`<a class="place" id="pl${i}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.t.replace(/ /g,'_'))}" target="_blank" rel="noopener">
+      <div class="ph"></div><b>${p.label}</b><span>Loading…</span></a>`).join('')}</div>`;
+  list.forEach((p,i)=>wiki(p.t).then(j=>{
+    const card=document.getElementById('pl'+i); if(!card) return;
+    const sp=card.querySelector('span');
+    if(!j){ sp.textContent='Read more on Wikipedia'; return; }
+    const th=j.thumbnail&&j.thumbnail.source; if(th) card.querySelector('.ph').style.backgroundImage=`url("${th}")`;
+    const ex=(j.extract||'').split(/(?<=\.)\s/)[0]; sp.textContent=ex.length>150?ex.slice(0,147)+'…':ex;
+  }));
+  if(innerWidth<880) panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+mapReady.then(MAP=>{
+  const box=el('indiaMap');
+  if(!MAP){ box.insertAdjacentHTML('beforeend','<p class="hint">The map could not load. Please refresh the page.</p>'); return; }
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',MAP.viewBox); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Map of India by state');
+  MAP.locations.forEach(l=>{
+    const p=document.createElementNS(ns,'path'); p.setAttribute('d',l.path); p.setAttribute('tabindex','0');
+    const name=(PLACES[l.id]||[l.name])[0]; p.setAttribute('aria-label',name);
+    if(RIDE_STATES.has(l.id)) p.classList.add('ride');
+    p.addEventListener('click',()=>showState(l.id,p));
+    p.addEventListener('keydown',e=>{if(e.key==='Enter')showState(l.id,p);});
+    p.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect();tip.style.display='block';tip.textContent=name;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';});
+    p.addEventListener('mouseleave',()=>tip.style.display='none');
+    svg.appendChild(p);
+  });
+  box.prepend(svg);
+});
+
+/* ---------- videos, links, credits ---------- */
+el('yr').textContent=new Date().getFullYear();
+el('ytLink').href=LINKS.youtube; el('igLink').href=LINKS.instagram;
+el('videoGrid').innerHTML=VIDEOS.map(v=>{
+  const href=v.id?`https://www.youtube.com/watch?v=${v.id}`:LINKS.youtube;
+  const s=STOPS[v.stop]||STOPS[0], th=v.id?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:(s.img||s.poster).replace('/1920px-','/960px-').replace('/3840px-','/960px-');
+  return `<a class="vcard" href="${href}" target="_blank" rel="noopener"><div class="vthumb" style="background-image:url('${th}')"></div>
+    <div class="vmeta"><b>${v.title}</b><span>${v.id?'Watch on YouTube':v.note}</span></div></a>`;
+}).join('');
+el('credits').innerHTML=STOPS.flatMap(s=>[s.credit,s.credit2].filter(Boolean)).map(([t,a,l,f])=>
+  `<li>${t} — ${a}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${l}</a> (Wikimedia Commons)</li>`).join('')
+  +'<li>Map of India — <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a>, CC BY 4.0. Place photos and descriptions from Wikipedia.</li>';
 </script>
 </body>
 </html>
