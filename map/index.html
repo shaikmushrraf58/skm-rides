@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of India · SKM GROUP</title>
+<meta name="description" content="Interactive map of India: click any state to see its must-visit places.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:26px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .mapcol{position:sticky;top:86px}
+  @media (max-width:900px){.mapcol{position:static}}
+  .toggle{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer}
+  .toggle input{accent-color:var(--red);width:16px;height:16px}
+  .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}
+  .stats div{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stats b{display:block;font-family:var(--cond);font-size:34px;color:var(--paper);letter-spacing:0}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="hide-sm"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/" class="on">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Interactive map</div>
+  <h1>Map of India</h1>
+  <p class="lead">Tap any state or union territory to see its capital and the places you must visit there. States on our Kashmir-to-Kanniyakumari ride are tinted red.</p>
+  <div class="stats"><div><b>28</b>States</div><div><b>8</b>Union territories</div><div><b>17</b>Stops on our ride</div></div>
+
+  <div class="layout">
+    <div class="mapcol">
+      <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
+      <label class="toggle"><input type="checkbox" id="showRide" checked> Show our Kashmir → Kanniyakumari route</label>
+      <div class="legend"><span><b style="background:#3a2730"></b>On the ride</span><span><b style="background:#1f2533"></b>Other states</span><span><b style="background:#e0293f"></b>Selected</span></div>
+    </div>
+    <div class="panel" id="detail">
+      <div class="state"><h3>Pick a state</h3><p class="hint" style="margin-top:10px">Click a state on the map to see its must-visit places, with photos. Each card links to more on Wikipedia.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0) · Place photos and text: Wikipedia</footer>
+
+<script src="/assets/places.js"></script>
+<script>
+(async () => {
+  const detail = document.getElementById('detail');
+  let sel = null;
+  const pick = (id, path) => {
+    if (sel) sel.classList.remove('sel'); sel = path; path.classList.add('sel');
+    SKM.showState(detail, id); history.replaceState(null, '', '#'+id);
+    if (innerWidth < 900) detail.scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+  const m = await SKM.drawMap(document.getElementById('imap'), { onClick: pick, tip: document.getElementById('tip') });
+  if (!m) return;
+  let route = SKM.drawRoute(m.svg, SKM.RIDE);
+  document.getElementById('showRide').addEventListener('change', e => {
+    if (e.target.checked) route = SKM.drawRoute(m.svg, SKM.RIDE); else { route.remove(); }
+  });
+  const start = location.hash.slice(1);
+  if (m.paths[start]) pick(start, m.paths[start]);
+})();
+</script>
+</body>
+</html>
