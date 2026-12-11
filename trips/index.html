@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Planner · SKM GROUP</title>
+<meta name="description" content="Plan a motorcycle trip across India: ready-made routes with day-by-day plans, a fuel and days calculator, and a packing checklist.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+  .tcard:hover,.tcard.on{border-color:var(--red)}
+  .tcard.on{background:#1b1220}
+  .tcard b{display:block;font-family:var(--cond);font-size:24px;line-height:1.05;text-transform:uppercase;margin:4px 0 8px}
+  .tcard .row{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .kick{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .plan{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr);gap:clamp(18px,4vw,44px);margin-top:26px;align-items:start}
+  @media (max-width:900px){.plan{grid-template-columns:1fr}}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+  @media (max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}}
+  .facts div{background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .facts b{display:block;font-family:var(--cond);font-size:24px;letter-spacing:0;color:var(--paper);text-transform:none}
+  .days{list-style:none;border-left:2px solid #2d3444;margin-left:8px}
+  .days li{position:relative;padding:0 0 14px 20px;color:#d5dae3}
+  .days li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+  .days li em{font-style:normal;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block}
+  .note{background:#0c0f16;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;color:#c4cad6;font-size:14px;margin-top:14px}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .calc label{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .calc input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:600 16px var(--sans)}
+  .calc input:focus{outline:2px solid var(--red);border-color:transparent}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .out div{background:#1b1220;border:1px solid #3a2730;border-radius:12px;padding:14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
+  .out b{display:block;font-family:var(--cond);font-size:34px;color:#fff;letter-spacing:0}
+  .check{columns:2 260px;list-style:none}
+  .check li{break-inside:avoid;margin-bottom:8px}
+  .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:#d5dae3}
+  .check input{accent-color:var(--red);width:18px;height:18px;margin-top:2px;flex:none}
+  .check h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;color:var(--paper);margin:4px 0 8px}
+  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer}
+  .btn:hover{border-color:var(--red)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="hide-sm"><a href="/">Home</a></li>
+    <li><a href="/trips/" class="on">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Plan your ride</div>
+  <h1>Trip planner</h1>
+  <p class="lead">Pick a ready-made route to see it on the map with a day-by-day plan, then work out your days and fuel cost below. Distances are approximate road distances; always check the latest road and weather conditions before you ride.</p>
+
+  <h2 class="sec">1 · Choose a route</h2>
+  <div class="tgrid" id="trips"></div>
+
+  <div class="plan">
+    <div>
+      <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
+      <div class="legend"><span><b style="background:#3ddc84"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#e0293f"></b>Finish</span></div>
+    </div>
+    <div class="panel" id="detail"></div>
+  </div>
+
+  <h2 class="sec">2 · Days &amp; fuel calculator</h2>
+  <div class="panel">
+    <div class="calc">
+      <label>Total distance (km)<input type="number" id="dist" min="0" value="1360"></label>
+      <label>Riding per day (km)<input type="number" id="perday" min="50" value="200"></label>
+      <label>Rest / sightseeing days<input type="number" id="rest" min="0" value="2"></label>
+      <label>Bike mileage (km per litre)<input type="number" id="mileage" min="5" value="35"></label>
+      <label>Fuel price (₹ per litre)<input type="number" id="price" min="0" value="105"></label>
+    </div>
+    <div class="out">
+      <div><b id="oDays">–</b>Riding days</div>
+      <div><b id="oTotal">–</b>Total trip days</div>
+      <div><b id="oFuel">–</b>Fuel needed</div>
+      <div><b id="oCost">–</b>Fuel cost</div>
+    </div>
+    <p class="hint" style="margin-top:12px;font-size:13px">Picking a route above fills in its distance. Fuel prices differ from state to state, so set today’s price where you fill up.</p>
+  </div>
+
+  <h2 class="sec">3 · Packing checklist</h2>
+  <div class="panel">
+    <ul class="check" id="check"></ul>
+    <p style="margin-top:12px"><button class="btn" id="reset">Clear all ticks</button></p>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0)</footer>
+
+<script src="/assets/places.js"></script>
+<script>
+/* =====================================================================
+   EDIT HERE — ready-made trips. stops: [name, latitude, longitude].
+   plan: one line per day. km values are approximate road distances.
+   ===================================================================== */
+const TRIPS = [
+ { id:'k2k', name:'Kashmir to Kanniyakumari', region:'All India', km:10100, days:'45–60', season:'North: Jun–Sep · South: Oct–Mar', level:'Expert',
+   summary:'Our signature ride down the length of India: Himalayan lakes, the Thar, the North-East, the Western Ghats and three seas.',
+   stops: SKM.RIDE.map(r => [r[0], r[1], r[2]]),
+   plan: SKM.RIDE.map((r, i) => i === 0 ? `Start at ${r[0]}` : `Ride to ${r[0]}`),
+   note:'This is a very long route. Most riders split it into a summer leg in the Himalaya and a winter leg in the south.' },
+ { id:'ladakh', name:'Leh–Ladakh circuit', region:'Ladakh', km:1360, days:'11', season:'Jun–Sep', level:'Hard',
+   summary:'Manali to Leh over the high passes, then Nubra, Pangong Tso and out to Srinagar over Zoji La.',
+   stops:[['Manali',32.24,77.19],['Jispa',32.64,77.18],['Sarchu',32.90,77.59],['Leh',34.16,77.58],['Nubra Valley',34.58,77.55],['Pangong Tso',33.92,78.45],['Leh',34.16,77.58],['Kargil',34.56,76.13],['Srinagar',34.08,74.80]],
+   plan:['Manali: arrive, rest and check the bike','Manali → Jispa (~140 km)','Jispa → Sarchu (~90 km)','Sarchu → Leh (~250 km)','Leh: rest day to acclimatise','Leh → Nubra Valley over Khardung La (~150 km)','Nubra → Pangong Tso via Shyok (~160 km)','Pangong → Leh over Chang La (~150 km)','Leh → Kargil (~220 km)','Kargil → Srinagar over Zoji La (~200 km)','Srinagar: Dal Lake and rest'],
+   note:'Very high altitude. Acclimatise in Leh before going higher, and carry extra fuel on the Manali–Leh stretch.' },
+ { id:'spiti', name:'Spiti Valley loop', region:'Himachal Pradesh', km:675, days:'9', season:'Jun–Oct', level:'Hard',
+   summary:'Shimla through Kinnaur into the cold desert of Spiti, then over Kunzum La past Chandratal to Manali.',
+   stops:[['Shimla',31.10,77.17],['Sarahan',31.51,77.79],['Kalpa',31.54,78.25],['Nako',31.88,78.63],['Tabo',32.09,78.38],['Kaza',32.23,78.07],['Chandratal',32.48,77.62],['Manali',32.24,77.19]],
+   plan:['Shimla: arrive and rest','Shimla → Sarahan (~170 km)','Sarahan → Kalpa (~85 km)','Kalpa → Nako (~105 km)','Nako → Tabo (~60 km)','Tabo → Kaza (~50 km)','Kaza: Key Monastery, Kibber and Langza','Kaza → Chandratal over Kunzum La (~85 km)','Chandratal → Manali via Atal Tunnel (~120 km)'],
+   note:'Long rough stretches and stream crossings near Chandratal. Kunzum La is usually open only from about June to October.' },
+ { id:'ne', name:'Meghalaya & Assam', region:'North-East', km:795, days:'7', season:'Oct–Apr', level:'Moderate',
+   summary:'Clouds, waterfalls and living root bridges in Meghalaya, then rhinos at Kaziranga.',
+   stops:[['Guwahati',26.14,91.74],['Shillong',25.58,91.89],['Sohra',25.27,91.73],['Dawki',25.18,92.02],['Shillong',25.58,91.89],['Kaziranga',26.58,93.17],['Guwahati',26.14,91.74]],
+   plan:['Guwahati: arrive','Guwahati → Shillong (~100 km)','Shillong → Sohra and Nohkalikai Falls (~55 km)','Sohra → Dawki and Mawlynnong → Shillong (~170 km)','Shillong → Kaziranga (~270 km)','Kaziranga: morning safari','Kaziranga → Guwahati (~200 km)'],
+   note:'Heavy rain from June to September makes the Meghalaya roads slippery. Winter is the best time to ride.' },
+ { id:'raj', name:'Rajasthan desert', region:'Rajasthan', km:1280, days:'8', season:'Oct–Mar', level:'Easy',
+   summary:'Forts, palaces and the golden dunes of the Thar on wide, fast highways.',
+   stops:[['Jaipur',26.91,75.79],['Pushkar',26.49,74.55],['Jodhpur',26.24,73.02],['Jaisalmer',26.92,70.91],['Bikaner',28.02,73.31],['Jaipur',26.91,75.79]],
+   plan:['Jaipur: Hawa Mahal and Amber Fort','Jaipur → Pushkar (~145 km)','Pushkar → Jodhpur (~190 km)','Jodhpur → Jaisalmer (~285 km)','Jaisalmer: fort and Sam sand dunes','Jaisalmer → Bikaner (~330 km)','Bikaner → Jaipur (~330 km)','Jaipur: rest'],
+   note:'Avoid April to June: daytime temperatures in the desert can pass 45°C.' },
+ { id:'konkan', name:'Konkan & Goa coast', region:'Maharashtra · Goa · Karnataka', km:760, days:'7', season:'Oct–Feb', level:'Easy',
+   summary:'Sea forts, empty beaches and coastal roads from Mumbai down to Gokarna.',
+   stops:[['Mumbai',19.08,72.88],['Ratnagiri',16.99,73.31],['Malvan',16.06,73.47],['Panaji',15.49,73.83],['Gokarna',14.55,74.32]],
+   plan:['Mumbai: start','Mumbai → Ratnagiri on the coastal road (~330 km)','Ratnagiri → Malvan (~170 km)','Malvan: Sindhudurg Fort and Tarkarli beach','Malvan → Goa (~110 km)','Goa → Gokarna (~150 km)','Gokarna: Om and Kudle beaches'],
+   note:'In the monsoon (June to September) the coast is beautiful but roads can flood and some ghats see landslides.' },
+ { id:'south', name:'Nilgiris & Kerala', region:'Karnataka · Tamil Nadu · Kerala', km:950, days:'9', season:'Sep–Mar', level:'Moderate',
+   summary:'Hairpins up to Ooty, tea country in Munnar, the backwaters and the road to Kanniyakumari.',
+   stops:[['Bengaluru',12.97,77.59],['Mysuru',12.30,76.64],['Ooty',11.41,76.70],['Munnar',10.09,77.06],['Alappuzha',9.50,76.34],['Varkala',8.73,76.71],['Kanniyakumari',8.08,77.55]],
+   plan:['Bengaluru → Mysuru (~145 km)','Mysuru → Ooty through Bandipur and Mudumalai (~125 km)','Ooty: tea estates and Doddabetta','Ooty → Munnar (~260 km)','Munnar: tea gardens and Eravikulam','Munnar → Alappuzha (~170 km)','Alappuzha → Varkala (~110 km)','Varkala → Kanniyakumari (~140 km)','Kanniyakumari: sunrise at land’s end'],
+   note:'Forest roads through Bandipur and Mudumalai have night-time traffic restrictions. Plan to cross in daylight.' },
+];
+
+const CHECK = {
+  'Documents':['Driving licence','Registration (RC)','Insurance','Pollution certificate (PUC)','Photocopies of all documents','ID card'],
+  'Riding gear':['Full-face helmet','Riding jacket and pants','Summer and winter gloves','Riding boots','Rain suit','Thermal layers'],
+  'Bike kit':['Puncture repair kit','Tyre inflator','Basic tool roll','Spare clutch and accelerator cables','Chain lube','Spare fuses and bulbs'],
+  'Personal':['First-aid kit and medicines','Sunscreen and lip balm','Sunglasses','Water bottle','Power bank and cables','Cash for remote areas'],
+};
+
+(async () => {
+  const $ = id => document.getElementById(id);
+  const tripsEl = $('trips'), detail = $('detail');
+  let current = null, routeG = null;
+  const m = await SKM.drawMap($('imap'), { tip: $('tip'), ride: false });
+
+  tripsEl.innerHTML = TRIPS.map(t => `<button class="tcard" data-id="${t.id}"><span class="kick">${t.region}</span><b>${t.name}</b>
+    <span class="row"><span>~${t.km.toLocaleString('en-IN')} km</span><span>${t.days} days</span><span>${t.level}</span></span></button>`).join('');
+  tripsEl.querySelectorAll('.tcard').forEach(c => c.onclick = () => select(c.dataset.id, true));
+
+  function select(id, scroll) {
+    const t = TRIPS.find(x => x.id === id); if (!t) return;
+    current = t; history.replaceState(null, '', '#'+id);
+    tripsEl.querySelectorAll('.tcard').forEach(c => c.classList.toggle('on', c.dataset.id === id));
+    if (m) { if (routeG) routeG.remove(); routeG = SKM.drawRoute(m.svg, t.stops); }
+    detail.innerHTML = `<span class="kick">${t.region}</span><h3 style="font-family:var(--cond);font-size:clamp(32px,4vw,46px);text-transform:uppercase;line-height:.95;margin:6px 0 8px">${t.name}</h3>
+      <p style="color:#c4cad6">${t.summary}</p>
+      <div class="facts"><div><b>~${t.km.toLocaleString('en-IN')}</b>km</div><div><b>${t.days}</b>days</div><div><b>${t.season}</b>best season</div><div><b>${t.level}</b>difficulty</div></div>
+      <ol class="days">${planDays(t)}</ol>
+      <div class="note">${t.note}</div>`;
+    $('dist').value = t.km; calc();
+    if (scroll && innerWidth < 900) detail.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  const planDays = t => t.plan.map((d, i) => `<li><em>Day ${i+1}</em>${d}</li>`).join('');
+
+  // calculator
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+  function calc() {
+    const dist = num('dist'), per = Math.max(1, num('perday')), rest = num('rest'), mil = Math.max(1, num('mileage')), price = num('price');
+    const ride = Math.ceil(dist / per), litres = dist / mil;
+    $('oDays').textContent = ride; $('oTotal').textContent = ride + rest;
+    $('oFuel').textContent = Math.round(litres) + ' L'; $('oCost').textContent = '₹' + Math.round(litres * price).toLocaleString('en-IN');
+  }
+  ['dist','perday','rest','mileage','price'].forEach(id => $(id).addEventListener('input', calc));
+
+  // checklist (ticks are remembered on this device)
+  const KEY = 'skm-checklist';
+  let ticks = {}; try { ticks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} };
+  $('check').innerHTML = Object.entries(CHECK).map(([g, items]) => `<li><h4>${g}</h4>${items.map(it =>
+    `<label><input type="checkbox" data-k="${it}" ${ticks[it] ? 'checked' : ''}> ${it}</label>`).join('')}</li>`).join('');
+  $('check').addEventListener('change', e => { ticks[e.target.dataset.k] = e.target.checked; save(); });
+  $('reset').onclick = () => { ticks = {}; save(); $('check').querySelectorAll('input').forEach(i => i.checked = false); };
+
+  select(TRIPS.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : 'ladakh', false);
+})();
+</script>
+</body>
+</html>
