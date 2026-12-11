@@ -56,8 +56,9 @@
   .scene .media::after{content:"";position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 45%,transparent 70%),
                  linear-gradient(0deg,rgba(0,0,0,.45),transparent 35%)}
-  .scene .text{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(60px,14vh,140px);max-width:min(720px,88vw);
-               z-index:2;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+  .scene .text{position:sticky;top:0;height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;z-index:2;
+               display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+               padding:0 clamp(18px,5vw,72px) clamp(60px,14vh,140px);max-width:min(820px,100%);text-shadow:0 2px 24px rgba(0,0,0,.5)}
   .kicker{font:700 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.9}
   .scene h2{font-family:var(--cond);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.88;
             text-transform:uppercase;letter-spacing:.01em;margin:10px 0 14px}
@@ -66,7 +67,7 @@
               padding:6px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.3)}
   .scene.hero h2{font-size:clamp(64px,12vw,170px)}
   .scene.hero h2 b{color:var(--red)}
-  .scene.hero .text{bottom:auto;top:24vh}
+  .scene.hero .text{justify-content:flex-start;padding-top:24vh}
   .scroll-hint{margin-top:26px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
 
   /* ---------- CONTENT ---------- */
