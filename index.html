@@ -189,7 +189,7 @@
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
+  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM Group</a>
   <ul>
     <li class="hide-sm"><a href="#ride">Ride</a></li>
     <li><a href="#map">Map</a></li>
@@ -413,7 +413,7 @@ const panels = STOPS.map((s,i)=>{
     ? `<video muted loop playsinline preload="none" poster="${s.poster}"><source src="${s.video}" type="video/webm"></video>`
     : `<img src="${s.img}" alt="${s.name}, ${s.state}" ${i>1?'loading="lazy"':''}>`;
   const head = i===0
-    ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<b>.</b><br>GROUP</h2>
+    ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<br>Group</h2>
        <p>One ride down the length of India: Himalayan passes, high lakes, desert, farmland and three seas. Starting at Sonamarg, Kashmir. Scroll to ride. The road turns sideways and down.</p>`
     : `<div class="kicker">Stop ${String(i+1).padStart(2,'0')} · ${s.state}</div><h2>${s.name}</h2><p>${s.text}</p>`;
   el.innerHTML = media + `<div class="cap">${head}
