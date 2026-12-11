@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKM Group · Moto Vlogs</title>
-<meta name="description" content="SKM Group — moto vlogs, rides and stories from the road.">
+<meta name="description" content="SKM Group — moto vlogs, rides and stories from the road. Mountains, sea and open land across India.">
 <link rel="icon" type="image/png" href="SKMGROUP%20Mountain%20Rider%20Logo.png">
 <meta property="og:image" content="https://www.skmgroup.dpdns.org/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,112 +23,51 @@
 
   /* ---------- NAV ---------- */
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-       padding:18px clamp(16px,4vw,48px);pointer-events:none}
-  .nav>*{pointer-events:auto}
+       padding:18px clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
   .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;
-        text-shadow:0 2px 12px rgba(0,0,0,.35)}
+        display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .logo b{color:var(--red)}
-  .logo{display:flex;align-items:center;gap:8px}
   .logo img{height:44px;width:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%)}
   .nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;align-items:center}
   .nav ul a{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;
             text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:.9}
   .nav ul a:hover{opacity:1;color:#fff}
-  .sound{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);
-         border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(6px)}
-  .sound[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
   @media (max-width:720px){.nav ul li.hide-sm{display:none}}
 
-  /* ---------- RIDE (scroll-driven scene) ---------- */
-  #ride{position:relative;height:1000vh}
-  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-
-  .bike{position:absolute;left:44%;bottom:3.2vh;width:clamp(250px,42vw,600px);transform-origin:22% 96%;
-        will-change:transform;z-index:3}
-  .bike canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:filter}
-  .bike .tail{position:absolute;left:3%;top:30%;width:14%;aspect-ratio:1;border-radius:50%;
-              background:radial-gradient(circle,rgba(255,40,40,.95),rgba(255,0,0,.35) 35%,transparent 70%);opacity:0;mix-blend-mode:screen}
-  .bike .head{position:absolute;left:67%;top:13%;width:12%;aspect-ratio:1;border-radius:50%;
-              background:radial-gradient(circle,#fff,rgba(255,248,220,.6) 35%,transparent 70%);opacity:0;mix-blend-mode:screen}
-  @media (max-width:720px){.bike{left:50%;bottom:26vh;width:80vw}}
-
-  /* chapter captions */
-  .chapter{position:absolute;left:clamp(18px,5vw,72px);top:16vh;max-width:min(720px,60vw);opacity:0;transform:translateY(24px);
-           transition:none;z-index:4;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-  .chapter .kicker{font:700 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.85}
-  .chapter h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px,8vw,112px);line-height:.88;
-              text-transform:uppercase;letter-spacing:.01em;margin:10px 0 14px}
-  .chapter p{font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:440px;opacity:.92}
-  .chapter.hero h2{font-size:clamp(60px,12vw,170px)}
-  .chapter.hero h2 b{color:var(--red)}
-  .scroll-hint{margin-top:26px;display:inline-flex;gap:10px;align-items:center;font:600 13px var(--sans);
-               letter-spacing:.18em;text-transform:uppercase}
-  .scroll-hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
-  .scroll-hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;
-                        background:#fff;animation:wheel 1.6s infinite}
-  @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-
-  /* route progress */
-  .route{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);top:74px;z-index:4;height:22px}
-  .route .line{position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.28)}
+  /* ---------- ROUTE PROGRESS ---------- */
+  .route{position:fixed;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);top:78px;z-index:40;height:22px;
+         opacity:0;transition:opacity .3s;pointer-events:none}
+  .route.show{opacity:1}
+  .route .line{position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.3)}
   .route .fill{position:absolute;left:0;top:10px;height:2px;background:var(--red);width:0}
   .route .stop{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
-               background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.6)}
+               background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.7)}
   .route .stop.on{background:var(--red);border-color:var(--red)}
   .route .stop span{position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;
-                    font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-  @media (max-width:720px){.route .stop span{display:none}.chapter{max-width:none;right:18px;top:13vh}}
+                    font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85;
+                    text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  @media (max-width:720px){.route .stop span{display:none}}
 
-  /* ---------- DASHBOARD (based on the real TFT) ---------- */
-  .dash{position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,36px);z-index:6;
-        width:clamp(280px,29vw,420px);aspect-ratio:470/250;container-type:inline-size;
-        background:linear-gradient(180deg,#14161b,#07080a 60%);border-radius:5cqw 5cqw 7cqw 7cqw;
-        box-shadow:0 0 0 1.4cqw #1b1d22,0 0 0 1.8cqw #000,0 20px 50px rgba(0,0,0,.6);padding:4cqw 4cqw 3cqw;
-        color:#e9ecf1;font-family:var(--cond);user-select:none}
-  .dash::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-               background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 35%)}
-  @media (max-width:720px){.dash{left:50%;right:auto;transform:translateX(-50%);width:min(84vw,330px)}}
-
-  .rpm{position:relative;height:13cqw;margin-left:5cqw}
-  .rpm .unit{position:absolute;left:-5.5cqw;top:-1cqw;font:600 2cqw/1.1 var(--sans);color:#c6cbd4;text-align:center}
-  .rpm .track{position:absolute;left:0;right:0;top:2cqw;height:7cqw;background:#3a3f48;
-              clip-path:polygon(0 70%,13% 70%,18% 0,100% 0,100% 100%,0 100%)}
-  .rpm .bar{position:absolute;left:0;top:2cqw;height:7cqw;width:0;
-            background:linear-gradient(90deg,#e8ecf2 0 78%,#ff3b3b 82%);
-            clip-path:polygon(0 70%,13% 70%,18% 0,100% 0,100% 100%,0 100%);
-            -webkit-mask:linear-gradient(90deg,#000 0 0);}
-  .rpm .ticks{position:absolute;left:0;right:0;top:9.6cqw;display:flex;justify-content:space-between;
-              font-weight:700;font-size:3.4cqw;line-height:1}
-  .rpm .ticks span:nth-child(n+11){color:#ff3b3b}
-  .rpm .ticks::before{content:"";position:absolute;left:0;right:0;top:-0.8cqw;height:.5cqw;
-                      background:repeating-linear-gradient(90deg,#d9dde3 0 .5cqw,transparent .5cqw 8.27cqw)}
-
-  .dash-body{display:grid;grid-template-columns:4cqw 1fr 4cqw;gap:3cqw;margin-top:4cqw;height:30cqw}
-  .gauge{position:relative;border:.4cqw solid #3a3f48;background:#1a1d23}
-  .gauge .lvl{position:absolute;left:0;right:0;bottom:0;background:#e9ecf1}
-  .gauge.temp .lvl{background:linear-gradient(0deg,#cfd5dd,#e9ecf1)}
-  .gauge .t,.gauge .b{position:absolute;left:50%;transform:translateX(-50%);font:700 2.4cqw var(--sans)}
-  .gauge .t{top:-4cqw}.gauge .b{bottom:-4cqw}
-  .gauge .t.red{color:#ff3b3b}
-  .gauge.fuel .t{top:-4cqw}
-  .center{display:grid;grid-template-columns:30% 1fr;align-items:center}
-  .mode{text-align:center;border-right:.3cqw solid #3a3f48;height:100%;display:flex;flex-direction:column;
-        justify-content:center;gap:1.6cqw}
-  .mode svg{width:9cqw;margin:0 auto}
-  .mode .m{font-weight:700;font-size:3.6cqw;letter-spacing:.08em}
-  .mode .gear{font-weight:700;font-size:9cqw;line-height:1}
-  .mode .gear small{font-size:5cqw;color:#9aa3b2;margin-right:1cqw}
-  .speed{padding-left:3cqw}
-  .speed .num{font-weight:700;font-size:21cqw;line-height:.85;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .speed .num .dim{color:#3b414b}
-  .speed .num small{font-size:4.6cqw;font-weight:600;margin-left:1cqw;letter-spacing:0}
-  .speed .odo{font-family:var(--sans);font-weight:600;font-size:3.2cqw;margin-top:1.6cqw;display:flex;gap:4cqw}
-  .speed .odo em{font-style:normal;color:#c6cbd4;margin-right:1cqw;font-size:2.6cqw}
-  .dash-foot{display:flex;justify-content:space-between;align-items:center;margin-top:2.4cqw;
-             font:600 3cqw var(--sans);color:#c6cbd4}
-  .oil{width:6cqw;height:3.4cqw;opacity:.12;transition:opacity .2s}
-  .oil.on{opacity:1}
+  /* ---------- SCENES: full-screen real photos & videos ---------- */
+  .scene{position:relative;height:160vh}
+  .scene:last-of-type{height:100vh}
+  .scene .media{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+  .scene .media img,.scene .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .scene .media::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 45%,transparent 70%),
+                 linear-gradient(0deg,rgba(0,0,0,.45),transparent 35%)}
+  .scene .text{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(60px,14vh,140px);max-width:min(720px,88vw);
+               z-index:2;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+  .kicker{font:700 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.9}
+  .scene h2{font-family:var(--cond);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.88;
+            text-transform:uppercase;letter-spacing:.01em;margin:10px 0 14px}
+  .scene p{font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:460px;opacity:.95}
+  .scene .tag{display:inline-block;margin-top:16px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;
+              padding:6px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.3)}
+  .scene.hero h2{font-size:clamp(64px,12vw,170px)}
+  .scene.hero h2 b{color:var(--red)}
+  .scene.hero .text{bottom:auto;top:24vh}
+  .scroll-hint{margin-top:26px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
 
   /* ---------- CONTENT ---------- */
   section.block{position:relative;padding:clamp(80px,12vh,140px) clamp(18px,6vw,96px);background:var(--ink)}
@@ -135,9 +75,8 @@
   .block h3{font-family:var(--cond);font-weight:800;font-size:clamp(42px,6vw,84px);line-height:.9;
             text-transform:uppercase;margin:12px 0 36px}
   .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .vcard{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:#151821;
-         border:1px solid #232835;transition:transform .25s,border-color .25s}
-  .vcard:hover{transform:translateY(-4px);border-color:var(--red)}
+  .vcard{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:#151821;border:1px solid #232835}
+  .vcard:hover{border-color:var(--red)}
   .vthumb{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
   .vthumb::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:40px;margin:-20px 0 0 -29px;border-radius:10px;
                  background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat}
@@ -145,9 +84,8 @@
   .vmeta b{display:block;font-family:var(--cond);font-size:24px;letter-spacing:.02em;text-transform:uppercase}
   .vmeta span{font-size:14px;color:var(--muted)}
 
-  .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;
-           background:radial-gradient(1200px 500px at 20% 60%,#1d2230,transparent 70%),var(--ink)}
-  .machine canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+  .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+  .machine img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
   .machine ul{list-style:none;display:grid;gap:14px;margin-top:8px}
   .machine li{border-top:1px solid #232835;padding-top:14px;display:flex;justify-content:space-between;gap:16px;font-size:15px}
   .machine li span{color:var(--muted)}
@@ -159,96 +97,148 @@
   .btn{font:700 15px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border-radius:99px;
        border:1.5px solid #fff}
   .btn.red{background:var(--red);border-color:var(--red)}
-  footer{padding:28px;text-align:center;color:#5c6473;font-size:13px;border-top:1px solid #1a1e28}
-
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint i::after{animation:none}}
+  footer{padding:28px clamp(18px,6vw,96px);color:#5c6473;font-size:13px;border-top:1px solid #1a1e28;text-align:center}
+  footer details{margin-top:14px;text-align:left;max-width:900px;margin-inline:auto}
+  footer summary{cursor:pointer;text-align:center}
+  footer ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:12px;line-height:1.5}
+  footer ul a{color:#8a93a3}
 </style>
 </head>
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
+  <a class="logo" href="#top"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM<b>.</b>GROUP</a>
   <ul>
     <li class="hide-sm"><a href="#ride">Ride</a></li>
     <li><a href="#videos">Videos</a></li>
     <li class="hide-sm"><a href="#machine">Machine</a></li>
     <li class="hide-sm"><a href="#contact">Contact</a></li>
-    <li><button class="sound" id="soundBtn" aria-pressed="false">🔊 Engine</button></li>
   </ul>
 </nav>
 
-<!-- ================= SCROLL RIDE ================= -->
-<section id="ride" aria-label="Scroll-driven ride">
-  <div class="stage">
-    <canvas id="scene"></canvas>
+<div class="route" id="route" aria-hidden="true"><div class="line"></div><div class="fill" id="routeFill"></div></div>
 
-    <div class="route" id="route" aria-hidden="true">
-      <div class="line"></div><div class="fill" id="routeFill"></div>
-    </div>
-
-    <div class="chapter hero" data-in="-1" data-out="0.07">
-      <div class="kicker">Moto vlogs · Rides · Stories</div>
-      <h2>SKM<b>.</b><br>GROUP</h2>
-      <p>Fuel up. Every scroll is throttle — the faster you scroll, the faster we ride.</p>
-      <div class="scroll-hint"><i></i> Scroll to ride</div>
-    </div>
-    <div class="chapter" data-in="0.09" data-out="0.22">
-      <div class="kicker">Chapter 01 · Maharashtra</div><h2>Western<br>Ghats</h2>
-      <p>Misty mornings, green fields and twisting ghat roads. Where every ride starts.</p>
-    </div>
-    <div class="chapter" data-in="0.27" data-out="0.42">
-      <div class="kicker">Chapter 02 · Ladakh</div><h2>Khardung<br>La</h2>
-      <p>One of the highest motorable passes on the planet. Thin air, prayer flags and snow on every peak.</p>
-    </div>
-    <div class="chapter" data-in="0.47" data-out="0.64">
-      <div class="kicker">Chapter 03 · Ladakh</div><h2>Pangong<br>Tso</h2>
-      <p>A high-altitude lake that shifts from turquoise to deep blue, with the Himalaya mirrored in it.</p>
-    </div>
-    <div class="chapter" data-in="0.68" data-out="0.84">
-      <div class="kicker">Chapter 04 · Jaisalmer, Rajasthan</div><h2>Thar<br>Desert</h2>
-      <p>Golden sand, sandstone cliffs and a sunset that sets the whole sky on fire.</p>
-    </div>
-    <div class="chapter" data-in="0.87" data-out="1.2">
-      <div class="kicker">Chapter 05 · Kutch, Gujarat</div><h2>Rann of<br>Kutch</h2>
-      <p>Headlight on. An endless white salt desert under a sky full of stars.</p>
-    </div>
-
-    <div class="bike" id="bike">
-      <canvas class="bikecv" role="img" aria-label="SKM Group adventure motorcycle"></canvas>
-      <div class="head" id="headGlow"></div>
-      <div class="tail" id="tailGlow"></div>
-    </div>
-
-    <!-- Dashboard -->
-    <div class="dash" id="dash" aria-label="Speedometer">
-      <div class="rpm">
-        <div class="unit">x1000<br>RPM</div>
-        <div class="track"></div>
-        <div class="bar" id="rpmBar"></div>
-        <div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
-      </div>
-      <div class="dash-body">
-        <div class="gauge temp"><div class="lvl" id="tempLvl"></div><div class="t red">H</div><div class="b">C</div></div>
-        <div class="center">
-          <div class="mode">
-            <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M14 2h12l12 26H2z" fill="#e9ecf1"/><path d="M19 4h2v5h-2zm0 8h2v6h-2zm0 9h2v7h-2z" fill="#111"/></svg>
-            <div class="m">ROAD</div>
-            <div class="gear"><small>‹</small><span id="gear">N</span></div>
-          </div>
-          <div class="speed">
-            <div class="num" id="speed"><span class="dim">00</span>0<small>km/h</small></div>
-            <div class="odo"><span><em>ODO</em><b id="odo">12345</b> km</span><span><em>TRIP</em><b id="trip">0.0</b></span></div>
-          </div>
-        </div>
-        <div class="gauge fuel"><div class="lvl" id="fuelLvl"></div><div class="t">F</div><div class="b">E</div></div>
-      </div>
-      <div class="dash-foot">
-        <span id="clock">--:-- --</span>
-        <svg class="oil on" id="oil" viewBox="0 0 48 26" aria-hidden="true"><path d="M4 10l8 2h16l6-4 12 4-10 10H12V14l-8-2z" fill="#ff7a1a"/><circle cx="44" cy="20" r="2.6" fill="#ff7a1a"/></svg>
-      </div>
-    </div>
+<!-- ================= THE RIDE: real photos & videos ================= -->
+<main id="top">
+<section class="scene hero">
+  <div class="media">
+    <video autoplay muted loop playsinline preload="auto"
+      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm/1920px-Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm.jpg">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm/Panorama_from_Basgo_monastery%2C_Ladakh%2C_2.webm.1080p.vp9.webm" type="video/webm">
+    </video>
+  </div>
+  <div class="text">
+    <div class="kicker">Moto vlogs · Rides · Stories</div>
+    <h2>SKM<b>.</b><br>GROUP</h2>
+    <p>Mountains, sea and open land — real roads across India, one ride at a time.</p>
+    <div class="scroll-hint">↓ Scroll to ride</div>
   </div>
 </section>
+
+<div id="ride"></div>
+
+<section class="scene" data-stop="Konkan Coast">
+  <div class="media">
+    <img loading="lazy" alt="Deogad beach and cliffs on the Konkan coast"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG/1920px-Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 01 · Sindhudurg, Maharashtra</div><h2>Konkan<br>Coast</h2>
+    <p>Red cliffs, quiet coves and the Arabian Sea on your left the whole way down.</p>
+    <span class="tag">Sea</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Western Ghats">
+  <div class="media">
+    <img loading="lazy" alt="Cliffs and valleys of the Western Ghats near Matheran"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Western-Ghats-Matheran.jpg/1920px-Western-Ghats-Matheran.jpg">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 02 · Matheran, Maharashtra</div><h2>Western<br>Ghats</h2>
+    <p>Misty mornings, green valleys and twisting ghat roads. Where every ride starts.</p>
+    <span class="tag">Land</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Shinku La">
+  <div class="media">
+    <img loading="lazy" alt="Snow-covered mountain road below Shinku La, Lahaul"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg/1920px-Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 03 · Lahaul, Himachal Pradesh</div><h2>Shinku<br>La</h2>
+    <p>Switchbacks climbing through fresh snow on the Darcha–Padum road.</p>
+    <span class="tag">Mountains</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Khardung La">
+  <div class="media">
+    <img loading="lazy" alt="Snow peaks of the Ladakh Range at Khardung La"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg/1920px-Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 04 · Ladakh</div><h2>Khardung<br>La</h2>
+    <p>One of the highest motorable passes on the planet. Thin air, prayer flags and snow on every peak.</p>
+    <span class="tag">Mountains</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Pangong Tso">
+  <div class="media">
+    <video muted loop playsinline preload="none"
+      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/1920px-PANGONG_LAKE_%2C_LEH_LADAKH.webm.jpg">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/PANGONG_LAKE_%2C_LEH_LADAKH.webm.1080p.vp9.webm" type="video/webm">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/PANGONG_LAKE_%2C_LEH_LADAKH.webm/PANGONG_LAKE_%2C_LEH_LADAKH.webm.360p.mpeg4.mov" type="video/mp4">
+    </video>
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 05 · Ladakh</div><h2>Pangong<br>Tso</h2>
+    <p>A high-altitude lake that shifts from turquoise to deep blue, with the Himalaya all around it.</p>
+    <span class="tag">Lake · Video</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Thar Desert">
+  <div class="media">
+    <img loading="lazy" alt="Camel caravan on the sand dunes of Khuri, Thar Desert"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Thar_Khuri.jpg/1920px-Thar_Khuri.jpg">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 06 · Jaisalmer, Rajasthan</div><h2>Thar<br>Desert</h2>
+    <p>Golden sand, long shadows and a sunset that sets the whole sky on fire.</p>
+    <span class="tag">Land</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Rann of Kutch">
+  <div class="media">
+    <img loading="lazy" alt="The white salt desert of the Rann of Kutch"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/White_salt_desert_at_Rann_of_Kutch.jpg/1920px-White_salt_desert_at_Rann_of_Kutch.jpg">
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 07 · Kutch, Gujarat</div><h2>Rann of<br>Kutch</h2>
+    <p>An endless white salt desert that runs all the way to the horizon.</p>
+    <span class="tag">Land</span>
+  </div>
+</section>
+
+<section class="scene" data-stop="Bay of Bengal">
+  <div class="media">
+    <video muted loop playsinline preload="none"
+      poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/1920px-Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.jpg">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.1080p.vp9.webm" type="video/webm">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv/Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv.360p.mpeg4.mov" type="video/mp4">
+    </video>
+  </div>
+  <div class="text">
+    <div class="kicker">Chapter 08 · Tajpur, West Bengal</div><h2>Bay of<br>Bengal</h2>
+    <p>Coast to coast. The ride ends where the waves roll in.</p>
+    <span class="tag">Sea · Video</span>
+  </div>
+</section>
+</main>
 
 <!-- ================= CONTENT ================= -->
 <section class="block" id="videos">
@@ -258,7 +248,7 @@
 </section>
 
 <section class="block machine" id="machine">
-  <canvas class="bikecv" role="img" aria-label="The SKM Group motorcycle"></canvas>
+  <img src="WhatsApp%20Image%202026-12-11%20at%206.48.53%20PM.jpeg" alt="The SKM Group motorcycle" loading="lazy">
   <div>
     <div class="eyebrow">The machine</div>
     <h3>Built for<br>any road</h3>
@@ -267,7 +257,7 @@
       <li><span>Wheels</span><b>Spoked, dual-purpose tyres</b></li>
       <li><span>Setup</span><b>Rally screen · handguards · rear rack</b></li>
       <li><span>Dash</span><b>Full TFT · Road mode</b></li>
-      <li><span>Odometer</span><b><span id="odo2">12,345</span> km and counting</b></li>
+      <li><span>Terrain</span><b>Mountains · sea · desert</b></li>
     </ul>
   </div>
 </section>
@@ -283,7 +273,23 @@
   </div>
 </section>
 
-<footer>© <span id="yr"></span> SKM Group · skmgroup.dpdns.org</footer>
+<footer>
+  © <span id="yr"></span> SKM Group · skmgroup.dpdns.org
+  <details>
+    <summary>Photo &amp; video credits</summary>
+    <ul>
+      <li>Basgo, Ladakh (video) — Yann Forget, <a href="https://commons.wikimedia.org/wiki/File:Panorama_from_Basgo_monastery,_Ladakh,_2.webm">CC BY 3.0</a></li>
+      <li>Deogad Beach, Konkan — Nilesh.shintre, <a href="https://commons.wikimedia.org/wiki/File:Deogad_Beach_in_Sindhudurg_district_,Konkan_region_Maharashtra,_India.JPG">CC BY-SA 3.0</a></li>
+      <li>Western Ghats, Matheran — Nicholas (Nichalp), <a href="https://commons.wikimedia.org/wiki/File:Western-Ghats-Matheran.jpg">CC BY-SA 2.5</a></li>
+      <li>Road below Shinku La, Lahaul — Timothy A. Gonsalves, <a href="https://commons.wikimedia.org/wiki/File:Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg">CC BY-SA 4.0</a></li>
+      <li>Khardung La, Ladakh Range — Vyacheslav Argenberg, <a href="https://commons.wikimedia.org/wiki/File:Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg">CC BY 4.0</a></li>
+      <li>Pangong Lake (video) — Tseringangchuk502, <a href="https://commons.wikimedia.org/wiki/File:PANGONG_LAKE_,_LEH_LADAKH.webm">CC BY-SA 4.0</a></li>
+      <li>Thar Desert, Khuri — Wikimedia Commons contributor, <a href="https://commons.wikimedia.org/wiki/File:Thar_Khuri.jpg">CC BY-SA 3.0</a></li>
+      <li>White Rann of Kutch — Prof Ranga Sai, <a href="https://commons.wikimedia.org/wiki/File:White_salt_desert_at_Rann_of_Kutch.jpg">CC BY-SA 4.0</a></li>
+      <li>Sea waves, Tajpur Beach (video) — gangulybiswarup, <a href="https://commons.wikimedia.org/wiki/File:Sea_Waves_-_Tajpur_Beach_-_East_Midnapore_2015-05-02_9090.ogv">CC BY 3.0</a></li>
+    </ul>
+  </details>
+</footer>
 
 <script>
 /* =====================================================================
@@ -292,496 +298,51 @@
    ===================================================================== */
 const LINKS = { youtube: "#", instagram: "#" };
 const VIDEOS = [
-  { id: "", title: "Sunrise ride through the fields", note: "Coming soon" },
-  { id: "", title: "Mountain hairpins vlog",         note: "Coming soon" },
-  { id: "", title: "Night ride with the crew",        note: "Coming soon" },
+  { id: "", title: "Sunrise ride through the Ghats", note: "Coming soon",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Western-Ghats-Matheran.jpg/960px-Western-Ghats-Matheran.jpg" },
+  { id: "", title: "Mountain hairpins vlog", note: "Coming soon",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg/960px-Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg" },
+  { id: "", title: "Coastal ride down the Konkan", note: "Coming soon",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG/960px-Deogad_Beach_in_Sindhudurg_district_%2CKonkan_region_Maharashtra%2C_India.JPG" },
 ];
 
-/* ---------- content setup ---------- */
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('ytLink').href = LINKS.youtube;
 document.getElementById('igLink').href = LINKS.instagram;
-(() => {
-  const grads = ["linear-gradient(135deg,#f6c27a,#3b82c4)","linear-gradient(135deg,#5d7a6a,#1d2a3a)","linear-gradient(135deg,#1a1d3a,#05070f)"];
-  document.getElementById('videoGrid').innerHTML = VIDEOS.map((v,i)=>{
-    const href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : LINKS.youtube;
-    const bg = v.id ? `url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)` : grads[i%3];
-    return `<a class="vcard" href="${href}" target="_blank" rel="noopener">
-      <div class="vthumb" style="background-image:${bg}"></div>
-      <div class="vmeta"><b>${v.title}</b><span>${v.id ? 'Watch on YouTube' : v.note}</span></div></a>`;
-  }).join('');
-})();
+document.getElementById('videoGrid').innerHTML = VIDEOS.map(v=>{
+  const href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : LINKS.youtube;
+  const img  = v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : v.thumb;
+  return `<a class="vcard" href="${href}" target="_blank" rel="noopener">
+    <div class="vthumb" style="background-image:url('${img}')"></div>
+    <div class="vmeta"><b>${v.title}</b><span>${v.id ? 'Watch on YouTube' : v.note}</span></div></a>`;
+}).join('');
 
-/* =====================================================================
-   SCENE
-   ===================================================================== */
-const cvs = document.getElementById('scene'), ctx = cvs.getContext('2d');
-const up = document.createElement('canvas'), uctx = up.getContext('2d');   // sky + mountains (for reflections)
-let W=0,H=0,DPR=1,HOR=0,ROAD=0;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- play each video only while it's on screen ---------- */
+const vids = document.querySelectorAll('.scene video');
+const vio = new IntersectionObserver(entries=>{
+  for(const e of entries){
+    const v=e.target;
+    if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';v.load();} v.play().catch(()=>{}); }
+    else v.pause();
+  }
+},{threshold:0.25});
+vids.forEach(v=>vio.observe(v));
 
-function resize(){
-  DPR = Math.min(window.devicePixelRatio||1, 1.6);
-  W = cvs.clientWidth; H = cvs.clientHeight;
-  cvs.width = W*DPR; cvs.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-  HOR = Math.round(H*0.6); ROAD = Math.round(H*(W<720?0.66:0.8));
-  up.width = W*DPR; up.height = HOR*DPR; uctx.setTransform(DPR,0,0,DPR,0,0);
+/* ---------- route progress bar ---------- */
+const scenes=[...document.querySelectorAll('.scene[data-stop]')];
+const route=document.getElementById('route'), fill=document.getElementById('routeFill');
+const stops=scenes.map((s,i)=>{const d=document.createElement('div');d.className='stop';
+  d.style.left=(scenes.length>1?i/(scenes.length-1)*100:0)+'%';d.innerHTML=`<span>${s.dataset.stop}</span>`;route.appendChild(d);return d;});
+function onScroll(){
+  const first=scenes[0].offsetTop, last=scenes[scenes.length-1].offsetTop;
+  const y=scrollY+innerHeight*0.5;
+  const p=Math.min(1,Math.max(0,(y-first)/(last-first)));
+  const inRide=y>=first && y<=last+scenes[scenes.length-1].offsetHeight;
+  route.classList.toggle('show',inRide);
+  fill.style.width=(p*100)+'%';
+  stops.forEach((d,i)=>d.classList.toggle('on',y>=scenes[i].offsetTop));
 }
-addEventListener('resize', resize); resize();
-
-/* ---------- math helpers ---------- */
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const lerp=(a,b,t)=>a+(b-a)*t;
-const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
-const band=(p,a,b,c,d)=>sstep(a,b,p)*(1-sstep(c,d,p));
-const mixC=(c1,c2,t)=>[lerp(c1[0],c2[0],t),lerp(c1[1],c2[1],t),lerp(c1[2],c2[2],t)];
-const mulC=(c,k)=>[c[0]*k,c[1]*k,c[2]*k];
-const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
-function hash(i,s){const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)}
-function vnoise(x,s){const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return lerp(hash(i,s),hash(i+1,s),u)}
-function fbm(x,s,o=4){let a=0,amp=.5,f=1,n=0;for(let k=0;k<o;k++){a+=vnoise(x*f,s+k*17)*amp;n+=amp;amp*=.5;f*=2.03}return a/n}
-function ridge(x,s){let a=0,amp=.55,f=1,n=0;for(let k=0;k<5;k++){let r=1-Math.abs(vnoise(x*f,s+k*13)*2-1);a+=r*r*amp;n+=amp;amp*=.5;f*=2.1}return a/n}
-
-/* ---------- time-of-day palette along the route ---------- */
-const KEYS=[
-  {p:0.00, top:[118,165,212], bot:[246,224,196], light:1.00},  // Western Ghats morning
-  {p:0.30, top:[ 32,104,204], bot:[170,212,246], light:1.00},  // Ladakh, high-altitude blue
-  {p:0.58, top:[ 30, 92,192], bot:[184,218,242], light:1.00},  // Pangong
-  {p:0.68, top:[ 96, 82,164], bot:[255,176, 96], light:0.92},  // Thar, golden hour
-  {p:0.78, top:[ 74, 52,136], bot:[255,118, 48], light:0.72},  // Thar sunset
-  {p:0.88, top:[ 14, 18, 48], bot:[ 60, 46, 92], light:0.36},
-  {p:1.00, top:[  4,  6, 18], bot:[ 20, 28, 58], light:0.24},  // Rann night
-];
-function palette(p){
-  let i=0; while(i<KEYS.length-2 && p>KEYS[i+1].p) i++;
-  const a=KEYS[i], b=KEYS[i+1], t=sstep(a.p,b.p,p);
-  return {top:mixC(a.top,b.top,t), bot:mixC(a.bot,b.bot,t), light:lerp(a.light,b.light,t)};
-}
-
-/* ---------- pre-made sprites ---------- */
-const cloud = (()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');
-  for(let k=0;k<14;k++){const x=40+Math.random()*176,y=50+Math.random()*40,r=22+Math.random()*30;
-    const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');
-    g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();} return c;})();
-const stars = Array.from({length:220},()=>({x:Math.random(),y:Math.random()*0.6,r:Math.random()*1.3+.2,tw:Math.random()*6}));
-
-/* ---------- terrain layers ---------- */
-function mountainY(u,amp,freq,seed,isRidge){
-  const n = isRidge ? ridge(u*freq,seed) : fbm(u*freq,seed);
-  return HOR - amp*n;
-}
-function drawRange(g,cam,par,amp,freq,seed,isRidge,col,hazeCol,haze,snow){
-  const off=cam*par, step=4, ys=[];
-  for(let x=-step;x<=W+step;x+=step) ys.push(mountainY(x+off,amp,freq,seed,isRidge));
-  const top=HOR-amp;
-  const gr=g.createLinearGradient(0,top,0,HOR);
-  gr.addColorStop(0,rgb(mixC(col,hazeCol,haze*0.6)));
-  gr.addColorStop(1,rgb(mixC(mulC(col,0.85),hazeCol,haze)));
-  g.fillStyle=gr; g.beginPath(); g.moveTo(-step,HOR+2);
-  ys.forEach((y,i)=>g.lineTo(i*step-step,y)); g.lineTo(W+step,HOR+2); g.closePath(); g.fill();
-  if(snow>0.02){
-    g.save(); g.beginPath(); g.moveTo(-step,HOR+2);
-    ys.forEach((y,i)=>g.lineTo(i*step-step,y)); g.lineTo(W+step,HOR+2); g.closePath(); g.clip();
-    const base=HOR-amp*0.62, sg=g.createLinearGradient(0,top,0,base);
-    sg.addColorStop(0,`rgba(250,252,255,${0.95*snow})`); sg.addColorStop(1,`rgba(225,234,248,${0.8*snow})`);
-    g.fillStyle=sg; g.beginPath(); g.moveTo(-step,top-5);
-    for(let x=-step;x<=W+step;x+=step) g.lineTo(x, base+(vnoise((x+off)*0.03,seed+5)-0.5)*amp*0.12);
-    g.lineTo(W+step,top-5); g.closePath(); g.fill(); g.restore();
-  }
-  return ys;
-}
-
-/* ---------- state ---------- */
-const ride=document.getElementById('ride');
-const WORLD=60000;               // world length in px for the whole route
-let pT=0,pS=0,camPrev=0,kmh=0,kmhPrev=0,accel=0,last=performance.now(),tAcc=0;
-const dust=[];
-
-function targetProgress(){
-  const r=ride.getBoundingClientRect();
-  const total=ride.offsetHeight-innerHeight;
-  return clamp(-r.top/total);
-}
-
-/* =====================================================================
-   RENDER
-   ===================================================================== */
-function render(p,cam,t){
-  const pal=palette(p), L=pal.light;
-  // where are we on the route?
-  const ghats =band(p,-1,-0.5,0.17,0.27);     // Western Ghats: green fields, misty hills
-  const ladakh=band(p,0.15,0.27,0.64,0.72);   // Khardung La + Pangong: barren peaks, snow
-  const lake  =band(p,0.42,0.48,0.62,0.67);   // Pangong Tso
-  const desert=band(p,0.62,0.70,0.84,0.90);   // Thar: dunes + sandstone mesas
-  const rann  =sstep(0.84,0.92,p);            // Rann of Kutch: white salt flat
-  const flags =band(p,0.22,0.27,0.42,0.47);   // prayer flags on Khardung La
-  const night =sstep(0.8,0.95,p);
-  const fields=ghats, water=lake;
-
-  /* ---- upper scene into offscreen (sky, sun, clouds, mountains) ---- */
-  const g=uctx;
-  const sky=g.createLinearGradient(0,0,0,HOR);
-  sky.addColorStop(0,rgb(pal.top)); sky.addColorStop(1,rgb(pal.bot));
-  g.fillStyle=sky; g.fillRect(0,0,W,HOR);
-
-  if(night>0){ // stars + milky band + moon
-    for(const s of stars){const a=night*(0.5+0.5*Math.sin(t*1.5+s.tw)); g.fillStyle=`rgba(255,255,255,${a})`;
-      g.fillRect(((s.x*W - cam*0.002)%W+W)%W, s.y*HOR, s.r, s.r);}
-    const mw=g.createLinearGradient(0,HOR*0.05,W,HOR*0.6);
-    mw.addColorStop(0,'rgba(200,190,255,0)'); mw.addColorStop(.5,`rgba(200,190,255,${.10*rann})`); mw.addColorStop(1,'rgba(200,190,255,0)');
-    g.fillStyle=mw; g.fillRect(0,0,W,HOR);
-    const mx=W*0.78,my=HOR*0.22; const mg=g.createRadialGradient(mx,my,0,mx,my,120);
-    mg.addColorStop(0,`rgba(230,236,255,${.4*night})`);mg.addColorStop(1,'rgba(230,236,255,0)');
-    g.fillStyle=mg; g.fillRect(mx-120,my-120,240,240);
-    g.fillStyle=`rgba(244,246,255,${night})`; g.beginPath(); g.arc(mx,my,22,0,7); g.fill();
-    g.fillStyle=`rgba(200,205,225,${night*.5})`;
-    [[-7,-5,5],[6,4,4],[-2,9,3],[8,-8,2.5]].forEach(([a,b,r])=>{g.beginPath();g.arc(mx+a,my+b,r,0,7);g.fill();});
-  }
-  // sun
-  const sunE=Math.sin(Math.PI*clamp((p+0.15)/0.97));
-  const sx=W*(0.22+0.56*p), sy=HOR-HOR*0.75*sunE+10;
-  if(p<0.86){
-    const sr=Math.max(W,H)*0.45; const sg=g.createRadialGradient(sx,sy,0,sx,sy,sr);
-    const warm=mixC([255,246,220],[255,120,50],sstep(0.6,0.8,p));
-    sg.addColorStop(0,rgb(warm,.75)); sg.addColorStop(.06,rgb(warm,.45)); sg.addColorStop(1,rgb(warm,0));
-    g.fillStyle=sg; g.fillRect(0,0,W,HOR);
-    g.fillStyle=rgb(mixC([255,252,240],warm,.5),1-sstep(0.8,0.86,p)); g.beginPath(); g.arc(sx,sy,Math.max(14,W*0.018),0,7); g.fill();
-  }
-  // clouds (streaky at sunset, puffy in the Ghats, few in Ladakh)
-  g.globalAlpha=(0.9-0.5*ladakh)*(1-night*0.85);
-  for(let i=0;i<9;i++){const sp=W*0.55, cx=((i*sp*0.83 - cam*0.03)%(sp*9)+sp*9)%(sp*9)-sp*0.6;
-    const cy=HOR*(0.10+hash(i,3)*0.34), cw=180+hash(i,4)*260, flat=lerp(0.42,0.16,desert);
-    g.drawImage(cloud,cx,cy,cw*(1+desert*0.8),cw*flat);}
-  if(desert>0.05){ // sunset tints clouds
-    g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(255,120,60,${0.35*desert})`; g.fillRect(0,0,W,HOR*0.7);
-    g.globalCompositeOperation='source-over';
-  }
-  g.globalAlpha=1;
-
-  // mountain ranges (far → near)
-  const haze=pal.bot, flat=1-rann*0.97;
-  const farCol=mixC(mixC([118,140,168],[178,150,126],ladakh),[190,120,90],desert);
-  const midCol=mixC(mixC([ 70, 98,104],[138,104, 82],ladakh),[160, 92,62],desert);
-  drawRange(g,cam,0.035,H*(0.06+0.10*ghats+0.30*ladakh+0.03*desert)*flat,1/380,11,true, mulC(farCol,L),haze,0.5,ladakh*(1-night*0.5));
-  drawRange(g,cam,0.09, H*(0.05+0.07*ghats+0.20*ladakh)*flat*(1-desert*0.7),1/260,23,true, mulC(midCol,L),haze,0.32,ladakh*0.55);
-
-  // Thar: flat-topped sandstone mesas
-  if(desert>0.02){
-    const off=cam*0.14, step=3, amp=H*0.2*desert;
-    const ys=[]; for(let x=-step;x<=W+step;x+=step){const n=fbm((x+off)/300,61,3); ys.push(HOR-amp*sstep(0.40,0.44,n)*(0.7+0.3*sstep(0.3,0.7,vnoise((x+off)/160,62))));}
-    const mg=g.createLinearGradient(0,HOR-amp,0,HOR);
-    mg.addColorStop(0,rgb(mulC([226,128,70],L))); mg.addColorStop(1,rgb(mixC(mulC([150,70,44],L),haze,.25)));
-    g.save(); g.fillStyle=mg; g.beginPath(); g.moveTo(-step,HOR+2); ys.forEach((y,i)=>g.lineTo(i*step-step,y)); g.lineTo(W+step,HOR+2); g.closePath(); g.fill();
-    g.clip(); g.strokeStyle=rgb(mulC([120,50,30],L),.35); g.lineWidth=1;      // rock strata
-    for(let k=1;k<6;k++){const yy=HOR-amp*k*0.15; g.beginPath(); g.moveTo(0,yy); g.lineTo(W,yy); g.stroke();}
-    g.fillStyle=rgb(mulC([110,46,30],L),.28);                                 // shaded cliff faces
-    ys.forEach((y,i)=>{ if(i&&y<ys[i-1]-2) g.fillRect(i*step-step,y,10,HOR-y); }); g.restore();
-  }
-  // near hills: green in the Ghats, brown scree in Ladakh, dunes in the Thar
-  const hillCol=mixC(mixC([72,112,54],[150,120,92],ladakh),[222,160,96],desert);
-  drawRange(g,cam,0.22, H*(0.04+0.08*ghats+0.05*ladakh+0.05*desert)*(1-lake*0.8)*flat,1/520,37,false,mulC(hillCol,L),haze,0.15,0);
-  // tree line on the Ghats hills
-  if(ghats>0.02){
-    g.fillStyle=rgb(mulC([40,72,40],L),ghats);
-    const off=cam*0.22, amp=H*(0.04+0.08*ghats+0.05*ladakh+0.05*desert)*(1-lake*0.8)*flat;
-    for(let i=Math.floor(off/12)-1;i<(off+W)/12+1;i++){
-      if(hash(i,9)>0.6) continue;
-      const x=i*12-off, base=mountainY(x+off,amp,1/520,37,false)+4, r=4+hash(i,8)*5;
-      g.beginPath(); g.arc(x,base-r,r,0,7); g.fill();
-    }
-  }
-  // horizon haze
-  const hz=g.createLinearGradient(0,HOR-H*0.12,0,HOR);
-  hz.addColorStop(0,rgb(haze,0)); hz.addColorStop(1,rgb(haze,0.35*(1-night*0.6)));
-  g.fillStyle=hz; g.fillRect(0,HOR-H*0.12,W,H*0.12);
-
-  /* ---- compose to main ---- */
-  ctx.drawImage(up,0,0,W,HOR);
-
-  /* ---- ground between horizon and road ---- */
-  const gH=ROAD-HOR;
-  let g1=mixC(mixC([96,138,62],[166,140,108],ladakh),[230,170,104],desert);
-  let g2=mixC(mixC([60,96,40],[118,96,72],ladakh),[196,126,70],desert);
-  g1=mulC(g1,L); g2=mulC(g2,L);
-  // salt flat stays bright under the moon
-  g1=mixC(g1,mixC([236,234,226],[150,160,196],night),rann); g2=mixC(g2,mixC([220,216,206],[110,118,156],night),rann);
-  const gg=ctx.createLinearGradient(0,HOR,0,ROAD); gg.addColorStop(0,rgb(mixC(g1,haze,.3*(1-rann)))); gg.addColorStop(1,rgb(g2));
-  ctx.fillStyle=gg; ctx.fillRect(0,HOR,W,gH);
-  // Ghats crop rows (perspective)
-  if(ghats>0.02){
-    const sp=46, vp=W*0.5;
-    ctx.globalAlpha=ghats;
-    for(let i=Math.floor((cam-W)/sp);i<(cam+W*2)/sp;i++){
-      const xb=i*sp-cam, xb2=xb+sp*0.5;
-      const xt=vp+(xb-vp)*0.18, xt2=vp+(xb2-vp)*0.18;
-      if(xb2<-W||xb>W*2) continue;
-      ctx.fillStyle=rgb(mulC([150,186,118],L),.35);
-      ctx.beginPath(); ctx.moveTo(xt,HOR); ctx.lineTo(xt2,HOR); ctx.lineTo(xb2,ROAD); ctx.lineTo(xb,ROAD); ctx.fill();
-    }
-    const fg=ctx.createLinearGradient(0,HOR,0,HOR+gH*0.45); fg.addColorStop(0,rgb(mixC(pal.bot,[255,255,255],.3),.6)); fg.addColorStop(1,rgb(pal.bot,0));
-    ctx.fillStyle=fg; ctx.fillRect(0,HOR,W,gH*0.45); // morning mist
-    ctx.globalAlpha=1;
-  }
-  // Thar dune ripples
-  if(desert>0.02){
-    ctx.strokeStyle=rgb(mulC([160,90,50],L),.35*desert); ctx.lineWidth=1.2;
-    for(let k=0;k<16;k++){const yy=HOR+gH*(0.06+k*0.06), sp=(0.4+k*0.08), ph=cam*sp*0.35;
-      ctx.beginPath(); for(let x=0;x<=W;x+=12) ctx.lineTo(x, yy+Math.sin((x+ph)/(40+k*6))*(2+k*0.4)); ctx.stroke();}
-  }
-  // Rann: hexagonal salt crust cracks
-  if(rann>0.02){
-    ctx.strokeStyle=`rgba(120,120,135,${0.22*rann})`; ctx.lineWidth=1;
-    for(let r=0;r<9;r++){const k=r/9, yy=HOR+gH*Math.pow(k,1.6), cell=14+k*70, off=cam*(0.2+k*0.8);
-      for(let x=-((off)%cell);x<W;x+=cell){ctx.beginPath(); ctx.moveTo(x,yy); ctx.lineTo(x+cell*0.5,yy+cell*0.12); ctx.lineTo(x+cell,yy); ctx.stroke();}}
-  }
-  // Pangong Tso with mirrored reflections
-  if(water>0.01){
-    ctx.save(); ctx.globalAlpha=water;
-    const wTop=HOR, wBot=ROAD-Math.max(8,gH*0.08), wH=wBot-wTop;
-    for(let y=0;y<wH;y+=2){
-      const k=y/wH, src=HOR-1-y*1.15; if(src<0) break;
-      const dx=Math.sin(y*0.22+t*2.2)*(1+k*6)+Math.sin(y*0.05-t*1.3)*k*4;
-      ctx.drawImage(up,0,src*DPR,W*DPR,2*DPR,dx,wTop+y,W,2.2);
-    }
-    // Pangong's colour bands: turquoise near shore, deep blue further out
-    const wg=ctx.createLinearGradient(0,wTop,0,wBot);
-    wg.addColorStop(0,rgb(mulC([22,70,160],L),.55)); wg.addColorStop(.55,rgb(mulC([20,120,170],L),.55)); wg.addColorStop(1,rgb(mulC([40,180,180],L),.7));
-    ctx.fillStyle=wg; ctx.fillRect(0,wTop,W,wH);
-    ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1;
-    for(let i=0;i<46;i++){const yy=wTop+wH*Math.pow(hash(i,21),0.7), len=20+hash(i,22)*90*(yy-wTop)/wH;
-      const xx=((hash(i,23)*W*1.4 - cam*0.35*((yy-wTop)/wH+0.2) + t*12)%(W*1.4)+W*1.4)%(W*1.4)-W*0.2;
-      ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+len,yy); ctx.stroke();}
-    for(let i=0;i<70;i++){const k=hash(i,31), yy=wTop+wH*k, spread=8+k*70;
-      const a=(0.3+0.7*Math.abs(Math.sin(t*3+i)))*0.7;
-      ctx.fillStyle=rgb([255,245,220],a); ctx.fillRect(sx+(hash(i,32)-0.5)*spread*2,yy,4+k*16,1.5);}
-    ctx.fillStyle=rgb(mulC([150,128,104],L)); ctx.fillRect(0,wBot,W,ROAD-wBot);   // pebble shore
-    ctx.fillStyle=rgb(mulC([108,92,76],L));
-    for(let i=Math.floor(cam*0.9/18)-1;i<(cam*0.9+W)/18+1;i++){const x=i*18-cam*0.9, r=3+hash(i,41)*6;
-      ctx.beginPath(); ctx.ellipse(x,wBot+2,r*1.4,r*0.7,0,0,7); ctx.fill();}
-    ctx.restore();
-  }
-
-  // Ghats roadside trees (round canopies)
-  if(ghats>0.02){
-    const off=cam*0.6, sp=70;
-    for(let i=Math.floor(off/sp)-2;i<(off+W)/sp+2;i++){
-      if(hash(i,51)>0.45) continue;
-      const x=i*sp-off+hash(i,52)*30, h=(70+hash(i,53)*90)*(H/900), base=ROAD-4;
-      ctx.fillStyle=rgb(mulC([70,50,34],L)); ctx.fillRect(x-3,base-h*0.55,6,h*0.55);
-      ctx.fillStyle=rgb(mulC([38+hash(i,54)*20,78+hash(i,55)*24,40],L),ghats);
-      for(let k=0;k<5;k++){ctx.beginPath(); ctx.arc(x+(hash(i*5+k,56)-0.5)*h*0.5, base-h*0.6-hash(i*5+k,57)*h*0.35, h*(0.18+hash(i*5+k,58)*0.12),0,7); ctx.fill();}
-    }
-  }
-  // Khardung La prayer flags (lung ta) strung across the pass
-  if(flags>0.02){
-    const FL=[[40,90,200],[245,245,245],[210,40,40],[40,150,70],[240,200,40]];
-    const off=cam*0.75, span=420;
-    for(let i=Math.floor(off/span)-1;i<(off+W)/span+1;i++){
-      const x0=i*span-off, x1=x0+span*0.8, y0=ROAD-140*(H/900)-hash(i,81)*30, y1=y0+20*(hash(i,82)-0.5);
-      ctx.globalAlpha=flags;
-      ctx.fillStyle=rgb(mulC([90,70,50],L)); ctx.fillRect(x0-2,y0,4,ROAD-y0); ctx.fillRect(x1-2,y1,4,ROAD-y1);
-      ctx.strokeStyle=rgb(mulC([60,50,40],L)); ctx.lineWidth=1; ctx.beginPath();
-      for(let k=0;k<=24;k++){const u=k/24, x=lerp(x0,x1,u), y=lerp(y0,y1,u)+Math.sin(u*Math.PI)*34; k?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke();
-      for(let k=1;k<24;k++){const u=k/24, x=lerp(x0,x1,u), y=lerp(y0,y1,u)+Math.sin(u*Math.PI)*34, sw=Math.sin(t*6+k*0.9+i)*3;
-        ctx.fillStyle=rgb(mulC(FL[k%5],L)); ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+6,y); ctx.lineTo(x+6+sw,y+16); ctx.lineTo(x-6+sw,y+16); ctx.fill();}
-      ctx.globalAlpha=1;
-    }
-  }
-
-  /* ---- road ---- */
-  let asphalt=mixC(mulC([58,60,66],L),mulC([150,112,76],L),ghats*0.85);
-  asphalt=mixC(asphalt,mulC([86,74,66],L),desert*0.4);
-  const rg=ctx.createLinearGradient(0,ROAD,0,H); rg.addColorStop(0,rgb(mulC(asphalt,1.08))); rg.addColorStop(1,rgb(mulC(asphalt,.7)));
-  const shoulder=mixC(mixC([120,110,96],[170,130,90],ghats),[226,170,110],desert);
-  ctx.fillStyle=rgb(mulC(mixC(shoulder,[230,228,220],rann),Math.max(L,rann*0.6))); ctx.fillRect(0,ROAD-5,W,6);
-  ctx.fillStyle=rg; ctx.fillRect(0,ROAD,W,H-ROAD);
-  ctx.fillStyle=rgb(mulC(asphalt,1.25),.25);
-  for(let i=0;i<60;i++){const yy=ROAD+(H-ROAD)*hash(i,61), xx=((hash(i,62)*W*2 - cam)%(W*2)+W*2)%(W*2)-W*0.5;
-    ctx.fillRect(xx,yy,10+hash(i,63)*40,1);}
-  if(desert>0.05){ // drifting sand on the tarmac
-    ctx.fillStyle=rgb(mulC([220,160,96],L),.35*desert);
-    for(let i=0;i<18;i++){const xx=((hash(i,91)*W*2 - cam)%(W*2)+W*2)%(W*2)-W*0.5, yy=ROAD+(H-ROAD)*hash(i,92);
-      ctx.beginPath(); ctx.ellipse(xx,yy,40+hash(i,93)*80,3+hash(i,94)*4,0,0,7); ctx.fill();}
-  }
-  const tar=1-ghats*0.9;
-  ctx.fillStyle=`rgba(240,240,235,${0.85*tar*Math.max(L,0.45)})`;
-  ctx.fillRect(0,ROAD+6,W,3);
-  const cy=ROAD+(H-ROAD)*0.5, dl=70, gap=60;
-  ctx.fillStyle=`rgba(245,205,70,${0.9*tar*Math.max(L,0.5)})`;
-  for(let x=-((cam)%(dl+gap));x<W;x+=dl+gap) ctx.fillRect(x,cy,dl,5);
-  // BRO-style yellow/black milestones on the Ladakh roads
-  if(ladakh>0.3){
-    const sp=520;
-    for(let x=-(cam%sp)+120;x<W;x+=sp){
-      ctx.fillStyle=rgb(mulC([240,240,235],L)); ctx.beginPath(); ctx.moveTo(x,ROAD); ctx.lineTo(x,ROAD-34); ctx.arc(x+11,ROAD-34,11,Math.PI,0); ctx.lineTo(x+22,ROAD); ctx.fill();
-      ctx.fillStyle=rgb(mulC([245,200,30],L)); ctx.beginPath(); ctx.moveTo(x,ROAD-34); ctx.arc(x+11,ROAD-34,11,Math.PI,0); ctx.fill();
-    }
-  }
-
-  /* ---- headlight beam (night) ---- */
-  const br=bikeEl.getBoundingClientRect(), sr=cvs.getBoundingClientRect();
-  const bx=br.left-sr.left, by=br.top-sr.top, bw=br.width, bh=br.height;
-  if(night>0.05){
-    const hx=bx+bw*0.73, hy=by+bh*0.2, far=W*1.1;
-    ctx.save(); ctx.globalCompositeOperation='lighter';
-    const beam=ctx.createLinearGradient(hx,0,hx+far*0.8,0);
-    beam.addColorStop(0,`rgba(255,246,210,${0.45*night})`); beam.addColorStop(1,'rgba(255,246,210,0)');
-    ctx.fillStyle=beam; ctx.beginPath(); ctx.moveTo(hx,hy-6); ctx.lineTo(hx+far,ROAD-40); ctx.lineTo(hx+far,H); ctx.lineTo(hx,hy+12); ctx.fill();
-    const pool=ctx.createRadialGradient(hx+bw*0.9,H*0.93,0,hx+bw*0.9,H*0.93,bw*1.2);
-    pool.addColorStop(0,`rgba(255,240,200,${0.35*night})`); pool.addColorStop(1,'rgba(255,240,200,0)');
-    ctx.fillStyle=pool; ctx.fillRect(hx,ROAD,bw*2.4,H-ROAD);
-    ctx.restore();
-  }
-
-  /* ---- shadow under the bike ---- */
-  const shy=by+bh*0.985;
-  const sh=ctx.createRadialGradient(bx+bw*0.5,shy,0,bx+bw*0.5,shy,bw*0.55);
-  sh.addColorStop(0,'rgba(0,0,0,.45)'); sh.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save(); ctx.translate(0,shy); ctx.scale(1,0.09); ctx.translate(0,-shy);
-  ctx.fillStyle=sh; ctx.fillRect(bx-bw*0.1,shy-bw*0.6,bw*1.2,bw*1.2); ctx.restore();
-
-  /* ---- dust / sand from rear wheel ---- */
-  if(kmh>4 && !reduce){
-    const n=Math.min(4,kmh/30), dusty=Math.max(ghats,desert);
-    for(let i=0;i<n;i++) dust.push({x:bx+bw*0.2,y:shy-4,vx:-(80+kmh*4)*(0.6+Math.random()*0.6),vy:-(10+Math.random()*50),life:1,
-      r:4+Math.random()*8,c:desert>0.3?[226,160,96]:(ghats>0.3?[190,150,105]:(rann>0.5?[235,235,240]:[150,150,150])),d:dusty});
-  }
-  for(let i=dust.length-1;i>=0;i--){const d=dust[i]; d.life-=0.03; if(d.life<=0){dust.splice(i,1);continue;}
-    d.x+=d.vx*0.016; d.y+=d.vy*0.016; d.vy+=40*0.016; d.r+=0.6;
-    ctx.fillStyle=rgb(mulC(d.c,Math.max(L,.4)),d.life*0.22*(d.d>0.3?1.4:0.6)); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,7); ctx.fill();}
-
-  /* ---- speed lines ---- */
-  if(kmh>60 && !reduce){
-    ctx.strokeStyle=`rgba(255,255,255,${clamp((kmh-60)/140)*0.25})`; ctx.lineWidth=1.2;
-    for(let i=0;i<14;i++){const y=H*0.25+hash(i,71)*H*0.7, x=((hash(i,72)*W*3 - t*kmh*25)%(W*1.5)+W*1.5)%(W*1.5)-W*0.2;
-      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+60+kmh,y); ctx.stroke();}
-  }
-
-  return {L,night,fields,water,desert};
-}
-
-/* =====================================================================
-   DASHBOARD
-   ===================================================================== */
-const el=id=>document.getElementById(id);
-const bikeEl=el('bike'), bikeImg=bikeEl.querySelector('canvas');
-
-/* ---------- the bike: your photo (bike.jpg) cut out with a transparency mask ---------- */
-const BIKE_SRC='WhatsApp%20Image%202026-12-11%20at%206.48.53%20PM.jpeg', BIKE_CROP=[26,711,640,424];   // x, y, width, height of the bike inside the photo
-const BIKE_MASK='data:image/png;base64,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';
-(()=>{
-  const photo=new Image(), mask=new Image(); let n=0;
-  const done=()=>{ if(++n<2) return;
-    const [x,y,w,h]=BIKE_CROP;
-    document.querySelectorAll('canvas.bikecv').forEach(c=>{
-      c.width=w; c.height=h; const g=c.getContext('2d');
-      g.drawImage(photo,x,y,w,h,0,0,w,h);
-      g.globalCompositeOperation='destination-in'; g.drawImage(mask,0,0,w,h);
-    });
-  };
-  photo.onload=done; mask.onload=done; photo.src=BIKE_SRC; mask.src=BIKE_MASK;
-  document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=BIKE_CROP[2];c.height=BIKE_CROP[3];});
-})();
-const D={rpm:el('rpmBar'),gear:el('gear'),speed:el('speed'),odo:el('odo'),odo2:el('odo2'),trip:el('trip'),
-         temp:el('tempLvl'),fuel:el('fuelLvl'),clock:el('clock'),oil:el('oil'),fill:el('routeFill')};
-const GEARS=[[0,0],[1,22],[18,40],[35,60],[55,85],[78,112],[100,200]]; // km/h ranges per gear
-let gear=0, rpm=1200, lastTxt={};
-function setTxt(k,node,v){if(lastTxt[k]!==v){node.innerHTML=v;lastTxt[k]=v;}}
-
-function updateDash(p){
-  const s=Math.round(kmh);
-  // gear with hysteresis
-  if(s<1) gear=0; else {
-    if(gear===0) gear=1;
-    while(gear<6 && s>GEARS[gear][1]) gear++;
-    while(gear>1 && s<GEARS[gear][0]) gear--;
-  }
-  const target = gear===0 ? 1250 : 2200 + clamp((s-GEARS[gear][0])/(GEARS[gear][1]-GEARS[gear][0]))*7800;
-  rpm += (target-rpm)*0.18;
-  D.rpm.style.width=(rpm/12000*100)+'%';
-  setTxt('g',D.gear,gear===0?'N':String(gear));
-  const str=String(Math.min(s,199)).padStart(3,'0'), lead=str.match(/^0*/)[0].slice(0,2);
-  setTxt('s',D.speed,`<span class="dim">${lead}</span>${str.slice(lead.length)}<small>km/h</small>`);
-  const dist=p*2950;  // Ghats → Ladakh → Thar → Kutch, roughly 2,950 km
-  setTxt('o',D.odo,String(12345+Math.floor(dist)));
-  setTxt('o2',D.odo2,(12345+Math.floor(dist)).toLocaleString('en-IN'));
-  setTxt('t',D.trip,dist.toFixed(0));
-  D.temp.style.height=(28+40*clamp(p*3))+'%';
-  D.fuel.style.height=(88-50*p)+'%';
-  D.oil.classList.toggle('on',p<0.003 && s===0);
-  D.fill.style.width=(p*100)+'%';
-  stops.forEach(s=>s.el.classList.toggle('on',p>=s.p-0.005));
-}
-function tickClock(){const d=new Date();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;
-  D.clock.textContent=`${String(h).padStart(2,'0')}:${m} ${ap}`}
-tickClock(); setInterval(tickClock,15000);
-
-// route stops
-const STOPS=[[0,'Start'],[0.12,'Western Ghats'],[0.32,'Khardung La'],[0.53,'Pangong Tso'],[0.74,'Thar Desert'],[0.92,'Rann of Kutch']];
-const stops=STOPS.map(([p,n])=>{const d=document.createElement('div');d.className='stop';d.style.left=(p*100)+'%';
-  d.innerHTML=`<span>${n}</span>`;el('route').appendChild(d);return {p,el:d}});
-
-// chapters
-const chapters=[...document.querySelectorAll('.chapter')].map(c=>({el:c,a:+c.dataset.in,b:+c.dataset.out}));
-function updateChapters(p){
-  for(const c of chapters){
-    const o=sstep(c.a,c.a+0.025,p)*(1-sstep(c.b-0.025,c.b,p));
-    c.el.style.opacity=o; c.el.style.transform=`translateY(${(1-o)*24}px)`;
-  }
-}
-
-/* =====================================================================
-   ENGINE SOUND (optional, WebAudio)
-   ===================================================================== */
-let audio=null;
-el('soundBtn').addEventListener('click',e=>{
-  const b=e.currentTarget, on=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',on);
-  if(on && !audio){
-    const ac=new (window.AudioContext||window.webkitAudioContext)();
-    const o1=ac.createOscillator(), o2=ac.createOscillator(), lp=ac.createBiquadFilter(), gn=ac.createGain();
-    o1.type='sawtooth'; o2.type='square'; lp.type='lowpass'; lp.frequency.value=420; lp.Q.value=6; gn.gain.value=0;
-    o1.connect(lp); o2.connect(lp); lp.connect(gn); gn.connect(ac.destination); o1.start(); o2.start();
-    audio={ac,o1,o2,lp,gn};
-  }
-  if(audio){ on ? audio.ac.resume() : audio.ac.suspend(); }
-});
-function updateAudio(){
-  if(!audio || audio.ac.state!=='running') return;
-  const f=rpm/120*2, now=audio.ac.currentTime; // firing frequency (x2 for a fuller tone)
-  audio.o1.frequency.setTargetAtTime(f,now,0.05); audio.o2.frequency.setTargetAtTime(f*0.5,now,0.05);
-  audio.lp.frequency.setTargetAtTime(300+rpm*0.08,now,0.05);
-  audio.gn.gain.setTargetAtTime(0.05+0.07*(rpm/12000),now,0.05);
-}
-
-/* =====================================================================
-   LOOP
-   ===================================================================== */
-function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000); last=now; tAcc+=dt;
-  pT=targetProgress();
-  pS += (pT-pS)*Math.min(1,dt*(reduce?20:4.5));
-  if(Math.abs(pT-pS)<1e-5) pS=pT;
-  const cam=pS*WORLD;
-  const v=Math.abs(cam-camPrev)/Math.max(dt,1e-3); camPrev=cam;
-  const k=Math.min(199,v*0.011);
-  kmh += (k-kmh)*Math.min(1,dt*3); if(kmh<0.4) kmh=0;
-  accel = lerp(accel,(kmh-kmhPrev)/Math.max(dt,1e-3),0.1); kmhPrev=kmh;
-
-  const st=render(pS,cam,tAcc);
-
-  // bike motion: suspension bob, wheelie-ish pitch under acceleration, lighting
-  const bob = reduce?0:(Math.sin(tAcc*(6+kmh*0.12))*Math.min(2.2,kmh*0.03) + (st.fields>0.3?Math.sin(tAcc*23)*Math.min(1.6,kmh*0.02):0));
-  const pitch = reduce?0:clamp(-accel*0.012,-3.5,2);
-  bikeEl.style.transform=`translateX(${innerWidth<720?'-50%':'0'}) translateY(${bob}px) rotate(${pitch}deg)`;
-  const warm=sstep(0.62,0.8,pS)*(1-st.night);
-  bikeImg.style.filter=`brightness(${0.4+0.65*st.L}) saturate(${0.82+warm*0.3}) hue-rotate(${-6*(1-warm)*(1-st.night)}deg) drop-shadow(0 6px 6px rgba(0,0,0,.35))`;
-  el('tailGlow').style.opacity=st.night; el('headGlow').style.opacity=st.night;
-
-  updateDash(pS); updateChapters(pS); updateAudio();
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
 </script>
 </body>
 </html>
