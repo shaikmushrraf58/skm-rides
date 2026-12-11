@@ -81,13 +81,19 @@
     .tags span{font-size:9.5px;padding:4px 8px}.next{font-size:10.5px;margin-top:10px}
     .hero .cap h2{font-size:58px}}
 
-  /* the bike */
-  .bike{position:absolute;right:clamp(10px,6vw,110px);bottom:clamp(6px,2vh,26px);width:clamp(240px,36vw,560px);z-index:5;
-        transform-origin:30% 92%;will-change:transform}
-  .bike canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
-  .bike .shadow{position:absolute;left:12%;right:10%;bottom:4.5%;height:7%;border-radius:50%;
-                background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
-  @media (max-width:720px){.bike{right:50%;transform:translateX(50%);bottom:calc(min(76vw,290px)*0.53 + 22px);width:60vw}}
+  /* the bike: your XPulse photo, wheels split into their own layers so they really spin */
+  .bike{position:absolute;right:clamp(10px,6vw,110px);bottom:clamp(6px,2vh,26px);width:clamp(260px,38vw,600px);z-index:5;
+        aspect-ratio:1056/594;will-change:transform}
+  .bike .flip{position:absolute;inset:0;transition:transform .55s cubic-bezier(.6,0,.3,1)}
+  .bike .flip.left{transform:scaleX(-1)}
+  .bike .rig{position:absolute;inset:0;transform-origin:50% 90%;will-change:transform}
+  .bike canvas{position:absolute;display:block}
+  .bike canvas.body{left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.4))}
+  .bike canvas.wheel,.bike canvas.ghost{will-change:transform}
+  .bike canvas.ghost{opacity:0}
+  .bike .shadow{position:absolute;left:9%;right:7%;bottom:3.2%;height:6%;border-radius:50%;
+                background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,.25) 60%,transparent)}
+  @media (max-width:720px){.bike{right:50%;margin-right:-30vw;bottom:calc(min(76vw,290px)*0.53 + 22px);width:60vw}}
 
   /* ---------- DASHBOARD (modelled on the real TFT) ---------- */
   .dash{--dw:clamp(270px,26vw,380px);position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,36px);z-index:7;
@@ -170,7 +176,7 @@
 
   .machine{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;
            background:radial-gradient(1100px 480px at 25% 60%,#1d2230,transparent 70%),var(--ink)}
-  .machine canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+  .machine img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
   .machine ul{list-style:none;display:grid;gap:14px;margin-top:8px}
   .machine li{border-top:1px solid #232835;padding-top:14px;display:flex;justify-content:space-between;gap:16px;font-size:15px}
   .machine li span{color:var(--muted)}
@@ -234,7 +240,7 @@
 
     <div class="gps" id="gps" aria-label="Live position on the map of India"><div class="lbl">GPS · India</div></div>
 
-    <div class="bike" id="bike"><div class="shadow"></div><canvas class="bikecv" role="img" aria-label="Hero XPulse adventure motorcycle"></canvas></div>
+    <div class="bike" id="bike" role="img" aria-label="Hero XPulse adventure motorcycle"><div class="shadow"></div><div class="flip" id="bikeFlip"><div class="rig" id="bikeRig"></div></div></div>
 
     <div class="dash" id="dash" aria-label="Speedometer">
       <div class="rpm">
@@ -290,7 +296,7 @@
 </section>
 
 <section class="block machine" id="machine">
-  <canvas class="bikecv" role="img" aria-label="Hero XPulse adventure motorcycle"></canvas>
+  <img src="m4500fb_1809023%201.png" alt="Hero XPulse adventure motorcycle" loading="lazy">
   <div>
     <div class="eyebrow">The machine</div>
     <h3>Built for<br>any road</h3>
@@ -329,82 +335,91 @@
    ===================================================================== */
 const LINKS = { youtube: "#", instagram: "#" };
 const VIDEOS = [
-  { id: "", title: "Kashmir to Ladakh", note: "Coming soon", stop: 0 },
-  { id: "", title: "Thar desert sunset ride", note: "Coming soon", stop: 4 },
-  { id: "", title: "Down to Kanniyakumari", note: "Coming soon", stop: 14 },
+  { id: "", title: "Kashmir to Ladakh", note: "Coming soon", stop: 1 },
+  { id: "", title: "Spiti and the Moon Lake", note: "Coming soon", stop: 2 },
+  { id: "", title: "Down to Kanniyakumari", note: "Coming soon", stop: 16 },
 ];
 
-/* ---------- media ---------- */
+/* ---------- media (Wikimedia Commons, no people in any shot) ---------- */
 const C = 'https://upload.wikimedia.org/wikipedia/commons/';
-const img = (h, f, w = 1920) => `${C}thumb/${h}/${f}/${w}px-${f}`;
-const vid = (h, f, q) => `${C}transcoded/${h}/${f}/${f}.${q}`;
+const enc = f => encodeURIComponent(f).replace(/%2F/g,'/');
+const img = (h, f, w = 1920) => `${C}thumb/${h}/${enc(f)}/${w}px-${enc(f)}`;
+const vid = (h, f, q='1080p.vp9.webm') => `${C}transcoded/${h}/${enc(f)}/${enc(f)}.${q}`;
+const poster = (h, f) => img(h, f) + '.jpg';
 
 /* ---------- the ride: grid position (col,row) — each step moves one screen sideways or down ---------- */
 const STOPS = [
- { c:1,r:0, lat:34.11,lon:74.87, km:0,   st:'jk', state:'Jammu & Kashmir', name:'Dal Lake', place:'Srinagar',
-   text:'Shikaras glide across the lake with snow on the Zabarwan range behind. Mile zero of the ride.',
-   tags:['Lake','Himalaya'], img:img('e/e1','Dal_Lake_Hazratbal_Srinagar.jpg'),
-   credit:['Dal Lake Hazratbal Srinagar','Suhail Skindar Sofi','CC BY-SA 4.0','Dal_Lake_Hazratbal_Srinagar.jpg'] },
- { c:2,r:0, lat:32.90,lon:78.31, km:640, st:'jk', state:'Ladakh', name:'Tso Moriri', place:'Changthang plateau',
-   text:'A high-altitude Himalayan lake at about 4,500 m, ringed by bare brown peaks.',
-   tags:['Himalaya','Lake'], img:img('a/aa','Tso_Moriri_-_3.jpg',3840),
-   credit:['Tso Moriri','Ingo Mehling','CC BY-SA 3.0','Tso_Moriri_-_3.jpg'] },
- { c:2,r:1, lat:31.54,lon:78.25, km:420, st:'hp', state:'Himachal Pradesh', name:'Kinnaur', place:'Monsoon clouds',
-   text:'Clouds pour over the ridges of Kinnaur, where the road is cut into the cliff above the Sutlej.',
-   tags:['Himalaya','Video'], video:vid('3/3d','Timelapse_2025_Kinnaur_Monsoon.webm','1080p.vp9.webm'),
-   poster:img('3/3d','Timelapse_2025_Kinnaur_Monsoon.webm')+'.jpg',
-   credit:['Timelapse 2025 Kinnaur Monsoon (video)','Dfromhimalayas','CC BY 4.0','Timelapse_2025_Kinnaur_Monsoon.webm'] },
- { c:1,r:1, lat:30.90,lon:75.85, km:560, st:'pb', state:'Punjab', name:'Golden Fields', place:'Punjab farmland',
-   text:'Wheat and paddy to the horizon. The granary of India, flat roads and endless green.',
-   tags:['Agriculture','Land'], img:img('2/2a','Agriculture_in_Punjab_India.jpg'),
-   credit:['Agriculture in Punjab India','deepay','CC BY 2.0','Agriculture_in_Punjab_India.jpg'] },
- { c:1,r:2, lat:26.85,lon:70.55, km:700, st:'rj', state:'Rajasthan', name:'Thar Desert', place:'Sam sand dunes, Jaisalmer',
-   text:'Camel caravans, golden dunes and a sunset that turns the whole sky orange.',
-   tags:['Desert','Land'], img:img('f/fc','Sam_Sand_dunes.jpg'),
-   credit:['Sam Sand dunes','Rohanguj2','CC BY-SA 4.0','Sam_Sand_dunes.jpg'] },
- { c:2,r:2, lat:25.31,lon:83.01, km:1300, st:'up', state:'Uttar Pradesh', name:'Varanasi', place:'Ghats of the Ganga',
-   text:'Stone steps, temples and boats on the holy Ganga. One of the oldest living cities on earth.',
-   tags:['River','Culture'], img:img('3/3a','Varanasi_Munshi_Ghat3.jpg'),
-   credit:['Varanasi Munshi Ghat','Marcin Białek','CC BY-SA 3.0','Varanasi_Munshi_Ghat3.jpg'] },
- { c:3,r:2, lat:27.04,lon:88.26, km:750, st:'wb', state:'West Bengal', name:'Darjeeling', place:'Tea gardens & Kanchenjunga',
-   text:'Rows of tea bushes roll down the hills, and Kanchenjunga, the third-highest peak on earth, fills the sky.',
-   tags:['Himalaya','Agriculture'], img:img('d/d6','Kanchenjunga_range_from_tea_gardens_of_darjeeling.jpg'),
-   credit:['Kanchenjunga range from tea gardens of Darjeeling','Souviknshm','CC BY-SA 4.0','Kanchenjunga_range_from_tea_gardens_of_darjeeling.jpg'] },
- { c:3,r:3, lat:19.72,lon:85.32, km:1000, st:'or', state:'Odisha', name:'Chilika Lake', place:'Asia’s largest brackish lagoon',
-   text:'Flamingos, fishing boats and Irrawaddy dolphins where the lagoon meets the Bay of Bengal.',
-   tags:['Lake','Sea'], img:img('9/90','Chilika_Bhubaneswar.me.jpg'),
-   credit:['Chilika (Bhubaneswar.me)','Government of Odisha','CC BY 4.0','Chilika_Bhubaneswar.me.jpg'] },
- { c:2,r:3, lat:18.50,lon:73.60, km:1400, st:'mh', state:'Maharashtra', name:'Sahyadri', place:'Monsoon villages near Pune',
-   text:'Paddy fields, mist on the hills and waterfalls on every turn of the Western Ghats.',
-   tags:['Mountains','Agriculture'], img:img('e/ee','Village_from_the_dreams_-_'+encodeURIComponent('स्वप्नामधील_गावा')+'_(6021136517).jpg'),
-   credit:['Village from the dreams','UrbanWanderer from Pune','CC BY-SA 2.0','Village_from_the_dreams_-_स्वप्नामधील_गावा_(6021136517).jpg'] },
- { c:2,r:4, lat:15.01,lon:74.02, km:450, st:'ga', state:'Goa', name:'Palolem', place:'Arabian Sea',
-   text:'A crescent of sand, coconut palms and fishing boats on the blue Arabian Sea.',
-   tags:['Sea','Beach'], img:img('b/b6','Palolem_beach%2C_Goa_-_panoramio.jpg'),
-   credit:['Palolem beach, Goa','Biswajit Majumdar','CC BY-SA 3.0','Palolem_beach,_Goa_-_panoramio.jpg'] },
- { c:2,r:5, lat:15.33,lon:76.46, km:320, st:'ka', state:'Karnataka', name:'Hampi', place:'Boulder country',
-   text:'Giant granite boulders and the ruins of the Vijayanagara empire beside the Tungabhadra.',
-   tags:['Land','Heritage'], img:C+'d/dc/Hampi_bouldering_-_03.jpg',
-   credit:['Hampi bouldering','ryguywy','CC BY 2.0','Hampi_bouldering_-_03.jpg'] },
- { c:2,r:6, lat:10.09,lon:77.06, km:900, st:'kl', state:'Kerala', name:'Munnar', place:'Roads through the tea estates',
-   text:'Hairpin roads wind through tea estates in the clouds of the Western Ghats.',
-   tags:['Agriculture','Mountains','Video'], video:vid('5/56','Munnar_road_and_tea_gardens_02.webm','1080p.vp9.webm')+'#t=20',
-   poster:img('0/01','Munnar_-_Lockhart_tea_plantation.jpg'),
-   credit:['Munnar road and tea gardens 02 (video)','Vinayaraj','CC BY-SA 4.0','Munnar_road_and_tea_gardens_02.webm'],
-   credit2:['Munnar - Lockhart tea plantation','Ingo Mehling','CC BY-SA 4.0','Munnar_-_Lockhart_tea_plantation.jpg'] },
- { c:1,r:6, lat:9.50,lon:76.34, km:170, st:'kl', state:'Kerala', name:'Backwaters', place:'Alappuzha',
-   text:'Houseboats drift along palm-lined canals, past paddy fields that sit below the level of the water.',
-   tags:['Lake','Agriculture'], img:img('8/80','Kerala_backwaters%2C_Houseboat%2C_India.jpg'),
-   credit:['Kerala backwaters, Houseboat','Vyacheslav Argenberg','CC BY 4.0','Kerala_backwaters,_Houseboat,_India.jpg'] },
- { c:1,r:7, lat:8.73,lon:76.71, km:110, st:'kl', state:'Kerala', name:'Varkala', place:'Cliffs over the Arabian Sea',
-   text:'Red laterite cliffs drop straight down to the surf. Almost at the end of the road.',
-   tags:['Sea','Video'], video:vid('4/4f','Varkala_Beach.webm','1080p.vp9.webm'),
-   poster:img('4/4f','Varkala_Beach.webm')+'.jpg',
-   credit:['Varkala Beach (video)','Shishirdasika','CC BY-SA 4.0','Varkala_Beach.webm'] },
- { c:2,r:7, lat:8.08,lon:77.55, km:140, st:'tn', state:'Tamil Nadu', name:'Kanniyakumari', place:'Land’s end of India',
-   text:'Where the Arabian Sea, the Indian Ocean and the Bay of Bengal meet, with the Vivekananda Rock offshore. Ride complete.',
-   tags:['Sea','The end'], img:img('a/a5','Vivekananda_Rock%2C_Kanyakumari%2C_India.jpg'),
-   credit:['Vivekananda Rock, Kanyakumari','Adityan Ramkumar Budhisigamani','CC BY-SA 4.0','Vivekananda_Rock,_Kanyakumari,_India.jpg'] },
+ { c:1,r:0, lat:34.30,lon:75.29, km:0, st:'jk', state:'Jammu & Kashmir', name:'Sonamarg',
+   text:'The Sindh river winds through a glacier-carved valley of pine forest and snow peaks. Mile zero of the ride.',
+   tags:['Himalaya','River'], img:img('e/e2','Sonmarg.JPG'),
+   credit:['Sonmarg','Revoshots','CC BY-SA 4.0','Sonmarg.JPG'] },
+ { c:2,r:0, lat:33.76,lon:78.67, km:580, st:'jk', state:'Ladakh', name:'Pangong Tso',
+   text:'A 134 km long lake at 4,225 m, blue against bare brown Himalayan ridges.',
+   tags:['Himalaya','Lake','Video'], video:vid('a/a8','Panorama_of_Pangong_lake,_Ladakh,_3.webm'),
+   poster:poster('a/a8','Panorama_of_Pangong_lake,_Ladakh,_3.webm'),
+   credit:['Panorama of Pangong lake, Ladakh, 3 (video)','Yann Forget','CC BY 3.0','Panorama_of_Pangong_lake,_Ladakh,_3.webm'] },
+ { c:2,r:1, lat:32.48,lon:77.62, km:560, st:'hp', state:'Himachal Pradesh', name:'Chandratal',
+   text:'The Moon Lake of Spiti: turquoise water under snow-capped peaks at 4,300 m.',
+   tags:['Himalaya','Lake'], img:img('7/70','Chandratal_Lake,_Himachal_Pradesh.jpg'),
+   credit:['Chandratal Lake, Himachal Pradesh','Vivek Kumar Srivastava','CC BY-SA 4.0','Chandratal_Lake,_Himachal_Pradesh.jpg'] },
+ { c:1,r:1, lat:30.68,lon:76.08, km:420, st:'pb', state:'Punjab', name:'Mustard Fields',
+   text:'Yellow mustard flowering through green wheat in Ludhiana district. The granary of India.',
+   tags:['Agriculture','Land'], img:img('c/c2','Aloona_Tola_(mustard_in_wheat_field_).JPG'),
+   credit:['Aloona Tola (mustard in wheat field)','D.aspis9394','CC BY-SA 3.0','Aloona_Tola_(mustard_in_wheat_field_).JPG'] },
+ { c:1,r:2, lat:26.90,lon:70.90, km:700, st:'rj', state:'Rajasthan', name:'Thar Desert',
+   text:'Wind-rippled golden dunes under a hard blue sky in the Great Indian Desert.',
+   tags:['Desert','Land'], img:img('d/db','The_Great_Indian_Thar_Desert.jpg'),
+   credit:['The Great Indian Thar Desert','Kanthi Kiran','CC BY-SA 4.0','The_Great_Indian_Thar_Desert.jpg'] },
+ { c:2,r:2, lat:30.37,lon:79.97, km:1050, st:'ut', state:'Uttarakhand', name:'Nanda Devi',
+   text:'India\u2019s second-highest mountain, 7,816 m, catching the last light of the day.',
+   tags:['Himalaya','Mountains'], img:img('d/d2','Mt._Nanda_Devi.jpg'),
+   credit:['Mt. Nanda Devi','Sumod K Mohan','CC BY-SA 4.0','Mt._Nanda_Devi.jpg'] },
+ { c:3,r:2, lat:28.02,lon:88.71, km:1250, st:'sk', state:'Sikkim', name:'Gurudongmar Lake',
+   text:'One of the highest lakes in the world at 5,430 m, fed by the glaciers around it.',
+   tags:['Himalaya','Lake'], img:img('e/e5','Gurudongmar_lake_North_Sikkim.jpg'),
+   credit:['Gurudongmar lake North Sikkim','Ajain0729','CC BY-SA 4.0','Gurudongmar_lake_North_Sikkim.jpg'] },
+ { c:4,r:2, lat:26.75,lon:94.20, km:700, st:'as', state:'Assam', name:'Tea Gardens',
+   text:'Endless rows of Assam tea under shade trees on the Brahmaputra plains.',
+   tags:['Agriculture','Video'], video:vid('a/a3','Tea_garden_Assam_India.webm'),
+   poster:poster('a/a3','Tea_garden_Assam_India.webm'),
+   credit:['Tea garden Assam India (video)','Joy sagar Murmu','CC BY-SA 4.0','Tea_garden_Assam_India.webm'] },
+ { c:4,r:3, lat:25.27,lon:91.69, km:430, st:'ml', state:'Meghalaya', name:'Nohkalikai Falls',
+   text:'India\u2019s tallest plunge waterfall drops 340 m off the cliffs of Sohra into a green pool.',
+   tags:['Waterfall','Mountains'], img:img('d/d5','Nohkalikai_Falls_of_Cherrapunji_in_summer.jpg'),
+   credit:['Nohkalikai Falls of Cherrapunji in summer','Jyotishkardey','CC BY-SA 4.0','Nohkalikai_Falls_of_Cherrapunji_in_summer.jpg'] },
+ { c:3,r:3, lat:19.21,lon:81.70, km:1700, st:'ct', state:'Chhattisgarh', name:'Chitrakote Falls',
+   text:'The Indravati river spills over a horseshoe of rock nearly 300 m wide.',
+   tags:['River','Waterfall'], img:img('4/4b','The_ravishing_beauty_of_Chitrakote_falls.jpg'),
+   credit:['The ravishing beauty of Chitrakote falls','Moulina kumar','CC BY-SA 4.0','The_ravishing_beauty_of_Chitrakote_falls.jpg'] },
+ { c:2,r:3, lat:19.33,lon:73.78, km:900, st:'mh', state:'Maharashtra', name:'Malshej Ghat',
+   text:'Monsoon clouds roll over the basalt peaks of the Sahyadri above emerald fields.',
+   tags:['Mountains','Agriculture'], img:img('2/2b','Malshej_Hills.jpg'),
+   credit:['Malshej Hills','An@vrin','CC BY-SA 3.0','Malshej_Hills.jpg'] },
+ { c:2,r:4, lat:15.05,lon:73.95, km:560, st:'ga', state:'Goa', name:'Cola Bay',
+   text:'Red laterite cliffs and leaning coconut palms on the Arabian Sea.',
+   tags:['Sea','Coast'], img:img('3/39','Laterite_Cliffs_Cola_Bay_Goa_Jan19_DSC06161.jpg'),
+   credit:['Laterite Cliffs Cola Bay Goa','Timothy A. Gonsalves','CC BY-SA 4.0','Laterite_Cliffs_Cola_Bay_Goa_Jan19_DSC06161.jpg'] },
+ { c:2,r:5, lat:14.23,lon:74.81, km:260, st:'ka', state:'Karnataka', name:'Jog Falls',
+   text:'The Sharavathi river thunders 253 m down four separate falls in the monsoon.',
+   tags:['Waterfall','Western Ghats'], img:img('c/cd','Jog_Falls_-_September_2024_14.jpg'),
+   credit:['Jog Falls - September 2024','Blazing Fiery','CC0','Jog_Falls_-_September_2024_14.jpg'] },
+ { c:2,r:6, lat:11.35,lon:76.80, km:480, st:'tn', state:'Tamil Nadu', name:'Nilgiri Hills',
+   text:'Tea estates climb the Blue Mountains, shaded by silver oaks and jacaranda.',
+   tags:['Agriculture','Mountains'], img:img('2/2e','Nilgiri_Biosphere_Reserve-Nilgiri_Mountain_Railway-WUS05852.jpg'),
+   credit:['Nilgiri Biosphere Reserve tea plantations','Rainer Halama','CC BY-SA 4.0','Nilgiri_Biosphere_Reserve-Nilgiri_Mountain_Railway-WUS05852.jpg'] },
+ { c:1,r:6, lat:10.29,lon:76.57, km:200, st:'kl', state:'Kerala', name:'Athirappilly Falls',
+   text:'The Chalakudy river pours over a wide rock face in the rainforest of the Western Ghats.',
+   tags:['Waterfall','Video'], video:vid('c/c9','Athirappilly_Waterfalls_video_2025.webm'),
+   poster:poster('c/c9','Athirappilly_Waterfalls_video_2025.webm'),
+   credit:['Athirappilly Waterfalls video 2025','Vis M','CC BY-SA 4.0','Athirappilly_Waterfalls_video_2025.webm'] },
+ { c:1,r:7, lat:9.50,lon:76.34, km:120, st:'kl', state:'Kerala', name:'Backwaters',
+   text:'Coconut palms mirrored in still water along the backwaters of Alappuzha.',
+   tags:['Lake','Agriculture'], img:img('1/16',"Nature's_reflection.jpg"),
+   credit:["Nature's reflection",'Avijit C','CC BY-SA 4.0',"Nature's_reflection.jpg"] },
+ { c:2,r:7, lat:8.08,lon:77.55, km:230, st:'tn', state:'Tamil Nadu', name:'Kanniyakumari',
+   text:'Land\u2019s end of India, where the Arabian Sea, the Indian Ocean and the Bay of Bengal meet. Ride complete.',
+   tags:['Sea','The end'], img:img('3/39','Kanyakumari_Sea_before_sunset.jpg'),
+   credit:['Kanyakumari Sea before sunset','Mujeebcpy','CC BY-SA 4.0','Kanyakumari_Sea_before_sunset.jpg'] },
 ];
 const N = STOPS.length;
 const DIRS = {E:90,S:180,W:270,N:0};
@@ -422,10 +437,10 @@ const panels = STOPS.map((s,i)=>{
     : `<img src="${s.img}" alt="${s.name}, ${s.state}" ${i>1?'loading="lazy"':''}>`;
   const head = i===0
     ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<b>.</b><br>GROUP</h2>
-       <p>One ride down the length of India: Himalayan passes, high lakes, desert, farmland and three seas. Starting at Dal Lake, Srinagar. Scroll to ride. The road turns sideways and down.</p>`
+       <p>One ride down the length of India: Himalayan passes, high lakes, desert, farmland and three seas. Starting at Sonamarg, Kashmir. Scroll to ride. The road turns sideways and down.</p>`
     : `<div class="kicker">Stop ${String(i+1).padStart(2,'0')} · ${s.state}</div><h2>${s.name}</h2><p>${s.text}</p>`;
   el.innerHTML = media + `<div class="cap">${head}
-      <div class="tags">${(i===0?['Start','Lake','Himalaya']:s.tags).map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="tags">${(i===0?['Start','Himalaya','River']:s.tags).map(t=>`<span>${t}</span>`).join('')}</div>
       ${nx?`<div class="next">Next ${ARROW[d]} ${DIRNAME[d]} to ${nx.name}, ${nx.state}</div>`:''}</div>`;
   world.appendChild(el); return el;
 });
@@ -493,37 +508,55 @@ function updateDash(km,p){
 function tickClock(){const d=new Date();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;D.clock.textContent=`${String(h).padStart(2,'0')}:${m} ${ap}`}
 tickClock(); setInterval(tickClock,15000);
 
-/* ---------- the bike: your XPulse photo, white studio background removed in the browser ---------- */
-const BIKE_SRC='m4500fb_1809023%201.avif';
-function cutout(photo){
-  const w=photo.naturalWidth, h=photo.naturalHeight, sx=w/1056, sy=h/594;
-  const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
-  g.drawImage(photo,0,0); const im=g.getImageData(0,0,w,h), d=im.data, n=w*h;
-  const mn=new Uint8Array(n), sat=new Uint8Array(n);
-  for(let i=0;i<n;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2],lo=Math.min(r,gg,b),hi=Math.max(r,gg,b);mn[i]=lo;sat[i]=hi-lo;}
-  const W1=[[275*sx,432*sy,121*sx],[812*sx,432*sy,127*sx]], in2=(x,y,c,r)=>(x-c[0])**2+(y-c[1])**2<r*r;
-  const cand=new Uint8Array(n);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;
-    cand[i]=(mn[i]>232&&sat[i]<14)||(y>500*sy&&mn[i]>110&&sat[i]<22&&!in2(x,y,W1[0],W1[0][2])&&!in2(x,y,W1[1],W1[1][2]))?1:0;}
-  const bg=new Uint8Array(n), q=new Int32Array(n); let qh=0,qt=0;
-  const push=i=>{if(cand[i]&&!bg[i]){bg[i]=1;q[qt++]=i;}};
-  for(let x=0;x<w;x++){push(x);push((h-1)*w+x);} for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
-  while(qh<qt){const i=q[qh++],x=i%w; if(x>0)push(i-1); if(x<w-1)push(i+1); if(i>=w)push(i-w); if(i<n-w)push(i+w);}
-  for(const c of W1){const r=c[2]*100/121;
-    for(let y=Math.max(0,c[1]-r|0);y<Math.min(h,c[1]+r+1);y++)for(let x=Math.max(0,c[0]-r|0);x<Math.min(w,c[0]+r+1);x++){
-      const i=y*w+x; if(in2(x,y,c,r)&&mn[i]>238&&sat[i]<12) bg[i]=1;}}
-  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;            // soft 3x3 edge
-    let s=0; for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++) s+=bg[i+dy*w+dx]; d[i*4+3]=Math.round(255*(1-s/9));}
-  for(let x=0;x<w;x++){d[x*4+3]=bg[x]?0:255;d[((h-1)*w+x)*4+3]=bg[(h-1)*w+x]?0:255;}
-  for(let y=0;y<h;y++){d[y*w*4+3]=bg[y*w]?0:255;d[(y*w+w-1)*4+3]=bg[y*w+w-1]?0:255;}
-  g.putImageData(im,0,0); return cv;
-}
+/* ---------- the bike: your XPulse photo, split into a still body + two spinning wheels ---------- */
+const BIKE_SRC='m4500fb_1809023%201.png', BW=1056, BH=594;
+// wheel centre, radius, and the parts in front of each wheel that must NOT spin (fork, swingarm, calipers)
+const WHEELS=[
+  {c:[273,435], r:116, still:[[[232,404],[412,368],[412,428],[248,468]]]},
+  {c:[806,429], r:128, still:[[[704,284],[754,284],[828,470],[788,482]],[[664,296],[701,296],[701,425],[664,425]],[[738,404],[787,404],[787,456],[738,456]]]},
+];
+const bikeRig=el('bikeRig'), bikeFlip=el('bikeFlip');
+let wheelEls=[];
 (()=>{ const photo=new Image();
-  photo.onload=()=>{ const cut=cutout(photo);
-    document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=cut.width;c.height=cut.height;c.getContext('2d').drawImage(cut,0,0);}); };
+  photo.onload=()=>{
+    const cv=document.createElement('canvas'); cv.width=BW; cv.height=BH; const g=cv.getContext('2d');
+    g.drawImage(photo,0,0,BW,BH); const src=g.getImageData(0,0,BW,BH), S=src.data;
+    const mk=document.createElement('canvas'); mk.width=BW; mk.height=BH; const mg=mk.getContext('2d'); mg.fillStyle='#000';
+    WHEELS.forEach(w=>w.still.forEach(p=>{mg.beginPath();p.forEach(([x,y],i)=>i?mg.lineTo(x,y):mg.moveTo(x,y));mg.closePath();mg.fill();}));
+    const still=mg.getImageData(0,0,BW,BH).data;
+    const body=g.getImageData(0,0,BW,BH), B=body.data;
+    const wheelLayers=WHEELS.map(w=>{
+      const [cx,cy]=w.c, R=w.r, D=2*R+2, wc=document.createElement('canvas'); wc.width=wc.height=D;
+      const wg=wc.getContext('2d'), out=wg.createImageData(D,D), O=out.data;
+      const spins=(x,y)=>{ if(x<0||y<0||x>=BW||y>=BH) return false; const dx=x-cx,dy=y-cy; return dx*dx+dy*dy<=R*R && !still[(y*BW+x)*4+3]; };
+      for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){
+        const dx=x-cx, dy=y-cy, rr=Math.hypot(dx,dy); if(rr>R||x<0||y<0||x>=BW||y>=BH) continue;
+        const o=((y-cy+R+1)*D+(x-cx+R+1))*4; let si=(y*BW+x)*4;
+        if(!spins(x,y)){                          // hidden behind a still part: borrow the same radius from another angle
+          const a0=Math.atan2(dy,dx); let found=false;
+          for(const deg of [40,-40,80,-80,120,-120,160,-160,200,20,-20,60,-60,100,-100,140,-140,180]){
+            const t=a0+deg*Math.PI/180, sx=Math.round(cx+rr*Math.cos(t)), sy=Math.round(cy+rr*Math.sin(t));
+            if(spins(sx,sy)){ si=(sy*BW+sx)*4; found=true; break; } }
+          if(!found) continue;
+        } else B[si+3]=0;                         // cut the spinning part out of the body layer
+        O[o]=S[si];O[o+1]=S[si+1];O[o+2]=S[si+2];O[o+3]=S[si+3];
+      }
+      wg.putImageData(out,0,0); return {cv:wc,D,w};
+    });
+    g.putImageData(body,0,0);
+    // assemble: ghost (motion blur) + wheel under the still body
+    wheelLayers.forEach(L=>{
+      const pos=c=>{c.style.left=((L.w.c[0]-L.w.r-1)/BW*100)+'%'; c.style.top=((L.w.c[1]-L.w.r-1)/BH*100)+'%';
+                    c.style.width=(L.D/BW*100)+'%'; c.style.height=(L.D/BH*100)+'%';};
+      const gh=[1,2].map(()=>{const c=document.createElement('canvas');c.width=c.height=L.D;c.getContext('2d').drawImage(L.cv,0,0);c.className='ghost';pos(c);bikeRig.appendChild(c);return c;});
+      L.cv.className='wheel'; pos(L.cv); bikeRig.appendChild(L.cv);
+      wheelEls.push({el:L.cv,ghosts:gh,r:L.w.r});
+    });
+    cv.className='body'; bikeRig.appendChild(cv);
+  };
   photo.src=BIKE_SRC;
-  document.querySelectorAll('canvas.bikecv').forEach(c=>{c.width=1056;c.height=594;});
 })();
+let wheelAngle=0, facing='right';
 const bikeEl=el('bike');
 
 /* ---------- map data (CC BY 4.0, @svg-maps/india) + mini GPS ---------- */
@@ -581,10 +614,16 @@ function frame(now){
     const vis=Math.abs(s.c-cam.x)<0.98 && Math.abs(s.r-cam.y)<0.98;
     if(vis){ if(v.preload==='none'){v.preload='auto';v.load();} if(v.paused) v.play().catch(()=>{}); } else if(!v.paused) v.pause(); });
 
-  // bike: suspension bob + pitch with speed
-  const bob = reduce?0:Math.sin(tAcc*(7+kmh*0.1))*Math.min(2.4,kmh*0.03);
-  const pitch = reduce?0:clamp((target-kmh)*-0.02,-2.5,2.5);
-  bikeEl.style.transform=`${innerWidth<=720?'translateX(50%) ':''}translateY(${bob}px) rotate(${pitch}deg)`;
+  // bike: wheels roll with the distance travelled, suspension bobs, nose lifts/dips with throttle
+  wheelAngle += moved*2600;                                   // px of road rolled this frame
+  const blur=clamp((kmh-25)/90);
+  wheelEls.forEach(w=>{ const a=(wheelAngle/w.r)*180/Math.PI;
+    w.el.style.transform=`rotate(${a}deg)`;
+    w.ghosts.forEach((g,j)=>{ g.style.transform=`rotate(${a-(j+1)*7*blur}deg)`; g.style.opacity=(blur*(j?0.3:0.5)).toFixed(2); }); });
+  if(cam.dir==='W'||cam.dir==='E'){ const f=cam.dir==='W'?'left':'right'; if(f!==facing&&cam.u>0.02){facing=f;bikeFlip.classList.toggle('left',f==='left');} }
+  const bob = reduce?0:Math.sin(tAcc*(9+kmh*0.12))*Math.min(2.2,kmh*0.028);
+  const pitch = reduce?0:clamp((target-kmh)*-0.025,-2.6,2.6);
+  bikeRig.style.transform=`translateY(${bob}px) rotate(${pitch}deg)`;
 
   updateDash(km,pS);
   requestAnimationFrame(frame);
