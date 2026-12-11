@@ -90,14 +90,14 @@
   @media (max-width:720px){.bike{right:50%;transform:translateX(50%);bottom:calc(min(76vw,290px)*0.53 + 22px);width:60vw}}
 
   /* ---------- DASHBOARD (modelled on the real TFT) ---------- */
-  .dash{position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,36px);z-index:7;
-        width:clamp(270px,26vw,380px);aspect-ratio:470/250;container-type:inline-size;
-        background:linear-gradient(180deg,#14161b,#07080a 60%);border-radius:5cqw 5cqw 7cqw 7cqw;
-        box-shadow:0 0 0 1.4cqw #1b1d22,0 0 0 1.8cqw #000,0 20px 50px rgba(0,0,0,.6);padding:4cqw 4cqw 3cqw;
+  .dash{--dw:clamp(270px,26vw,380px);position:absolute;left:clamp(12px,3vw,40px);bottom:clamp(12px,3vh,36px);z-index:7;
+        width:var(--dw);aspect-ratio:470/250;container-type:inline-size;
+        background:linear-gradient(180deg,#14161b,#07080a 60%);border-radius:calc(var(--dw)*.05) calc(var(--dw)*.05) calc(var(--dw)*.07) calc(var(--dw)*.07);
+        box-shadow:0 0 0 calc(var(--dw)*.014) #1b1d22,0 0 0 calc(var(--dw)*.018) #000,0 20px 50px rgba(0,0,0,.6);padding:calc(var(--dw)*.04) calc(var(--dw)*.04) calc(var(--dw)*.03);
         color:#e9ecf1;font-family:var(--cond);user-select:none}
   .dash::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
                background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 35%)}
-  @media (max-width:720px){.dash{left:50%;transform:translateX(-50%);width:min(76vw,290px)}}
+  @media (max-width:720px){.dash{--dw:min(76vw,290px);left:50%;transform:translateX(-50%)}}
   .rpm{position:relative;height:13cqw;margin-left:5cqw}
   .rpm .unit{position:absolute;left:-5.5cqw;top:-1cqw;font:600 2cqw/1.1 var(--sans);color:#c6cbd4;text-align:center}
   .rpm .track{position:absolute;left:0;right:0;top:2cqw;height:7cqw;background:#3a3f48;
