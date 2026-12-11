@@ -22,7 +22,7 @@
   /* ---------- NAV ---------- */
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
        padding:14px clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
-  .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;
+  .logo{font-family:var(--cond);font-weight:800;font-size:26px;letter-spacing:.04em;text-decoration:none;white-space:nowrap;
         display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .logo b{color:var(--red)}
   .logo img{height:44px;width:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%)}
@@ -30,7 +30,7 @@
   .nav ul a{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;
             text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:.9}
   .nav ul a:hover{opacity:1;color:#fff}
-  @media (max-width:720px){.nav ul li.hide-sm{display:none}}
+  @media (max-width:720px){.nav ul li.hide-sm{display:none}.nav ul{gap:10px}.nav ul a{font-size:14px}.logo{font-size:20px}.logo img{height:30px}}
 
   /* ---------- RIDE: a 2D world of real photos/videos, moved sideways and down by scroll ---------- */
   #ride{position:relative}
@@ -189,12 +189,13 @@
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM Group</a>
+  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
   <ul>
     <li class="hide-sm"><a href="#ride">Ride</a></li>
-    <li><a href="#map">Map</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
     <li><a href="/blogs/">Blogs</a></li>
-    <li class="hide-sm"><a href="#videos">Videos</a></li>
     <li class="hide-sm"><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -413,7 +414,7 @@ const panels = STOPS.map((s,i)=>{
     ? `<video muted loop playsinline preload="none" poster="${s.poster}"><source src="${s.video}" type="video/webm"></video>`
     : `<img src="${s.img}" alt="${s.name}, ${s.state}" ${i>1?'loading="lazy"':''}>`;
   const head = i===0
-    ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<br>Group</h2>
+    ? `<div class="kicker">Moto vlogs · Kashmir → Kanniyakumari</div><h2>SKM<br>GROUP</h2>
        <p>One ride down the length of India: Himalayan passes, high lakes, desert, farmland and three seas. Starting at Sonamarg, Kashmir. Scroll to ride. The road turns sideways and down.</p>`
     : `<div class="kicker">Stop ${String(i+1).padStart(2,'0')} · ${s.state}</div><h2>${s.name}</h2><p>${s.text}</p>`;
   el.innerHTML = media + `<div class="cap">${head}
