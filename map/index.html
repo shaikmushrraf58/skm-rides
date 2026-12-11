@@ -14,8 +14,6 @@
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
   .mapcol{position:sticky;top:86px}
   @media (max-width:900px){.mapcol{position:static}}
-  .toggle{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer}
-  .toggle input{accent-color:var(--red);width:16px;height:16px}
   .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}
   .stats div{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .stats b{display:block;font-family:var(--cond);font-size:34px;color:var(--paper);letter-spacing:0}
@@ -42,7 +40,6 @@
   <div class="layout">
     <div class="mapcol">
       <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
-      <label class="toggle"><input type="checkbox" id="showRide" checked> Show our Kashmir → Kanniyakumari route</label>
       <div class="legend"><span><b style="background:#3a2730"></b>On the ride</span><span><b style="background:#1f2533"></b>Other states</span><span><b style="background:#e0293f"></b>Selected</span></div>
     </div>
     <div class="panel" id="detail">
@@ -65,10 +62,7 @@
   };
   const m = await SKM.drawMap(document.getElementById('imap'), { onClick: pick, tip: document.getElementById('tip') });
   if (!m) return;
-  let route = SKM.drawRoute(m.svg, SKM.RIDE);
-  document.getElementById('showRide').addEventListener('change', e => {
-    if (e.target.checked) route = SKM.drawRoute(m.svg, SKM.RIDE); else { route.remove(); }
-  });
+  SKM.drawRoute(m.svg, SKM.RIDE);
   const start = location.hash.slice(1);
   if (m.paths[start]) pick(start, m.paths[start]);
 })();
