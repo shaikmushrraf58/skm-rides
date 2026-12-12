@@ -38,12 +38,19 @@
   var path = location.pathname.replace(/index\.html$/, '');
   var drawer = document.createElement('aside');
   drawer.className = 'sm-drawer'; drawer.id = 'sideMenu'; drawer.setAttribute('aria-label', 'Site menu'); drawer.setAttribute('aria-hidden', 'true');
-  drawer.innerHTML = '<div class="sm-head"><b>SKM GROUP</b><button class="sm-x" type="button" aria-label="Close menu">&times;</button></div>'
-    + links.map(function (l) {
-        var on = l[0].indexOf('#') < 0 && path === l[0];
-        return '<a href="' + l[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><strong>' + l[1] + '</strong><small>' + l[2] + '</small></a>';
-      }).join('')
-    + '<div class="sm-foot">skmgroup.dpdns.org</div>';
+  function fill(list) {
+    drawer.innerHTML = '<div class="sm-head"><b>SKM GROUP</b><button class="sm-x" type="button" aria-label="Close menu">&times;</button></div>'
+      + list.map(function (l) {
+          var on = l[0].indexOf('#') < 0 && path === l[0];
+          return '<a href="' + l[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><strong>' + l[1] + '</strong><small>' + l[2] + '</small></a>';
+        }).join('')
+      + '<div class="sm-foot">skmgroup.dpdns.org</div>';
+    drawer.querySelector('.sm-x').addEventListener('click', function () { set(false); btn.focus(); });
+  }
+  fill(links);
+  // the menu list lives in /assets/menu-links.json, always fetched fresh so new pages show up straight away
+  fetch('/assets/menu-links.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) { if (list && list.length && JSON.stringify(list) !== JSON.stringify(links)) fill(list); }).catch(function () {});
   var shade = document.createElement('div'); shade.className = 'sm-shade';
   document.body.appendChild(shade); document.body.appendChild(drawer);
 
@@ -62,7 +69,6 @@
   }
   btn.addEventListener('click', function () { set(true); });
   shade.addEventListener('click', function () { set(false); });
-  drawer.querySelector('.sm-x').addEventListener('click', function () { set(false); btn.focus(); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
