@@ -10,6 +10,7 @@
     ['/fuel/', 'Fuel Calculator', 'Range, mileage, time and cost'],
     ['/map/', 'Map', 'Places on the India map'],
     ['/states/', 'States', 'Explore state by state'],
+    ['/permits/', 'Permits & Documents', 'Permits for each state and what to carry'],
     ['/blogs/', 'Blogs', 'Route guides and stories'],
     ['/about/', 'About Us', 'Who we are'],
     ['/#contact', 'Contact', 'YouTube and Instagram']
