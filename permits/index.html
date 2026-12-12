@@ -16,7 +16,7 @@
   .doc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .doc b{display:block;font-family:var(--cond);font-size:22px;text-transform:uppercase;line-height:1.05;margin-bottom:4px}
   .doc p{color:#c4cad6;font-size:14px}
-  .doc.opt b::after{content:'Recommended';font:700 9.5px var(--sans);letter-spacing:.12em;color:var(--muted);border:1px solid #3a4152;border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:4px}
+  .doc.opt b::after{content:'Recommended';font:700 10.5px var(--sans);letter-spacing:.12em;color:var(--muted);border:1px solid #3a4152;border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:4px}
   .note{background:#151a25;border:1px solid var(--line);border-left:3px solid #ffcf5a;border-radius:12px;padding:14px 16px;color:#c4cad6;font-size:14px;margin-top:14px}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
   .tools .chips{margin:0}
@@ -31,7 +31,7 @@
   .st summary::after{content:'+';font:700 24px var(--sans);color:var(--muted);flex:none}
   .st[open] summary::after{content:'−'}
   .st[open]{border-color:#3a4152}
-  .badge{flex:none;font:700 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:5px 10px;white-space:nowrap}
+  .badge{flex:none;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:5px 10px;white-space:nowrap}
   .b-ilp{background:var(--red);color:#fff}
   .b-area{background:#ff9f43;color:#111}
   .b-fee{background:#ffcf5a;color:#111}
@@ -46,6 +46,7 @@
   .free span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px}
   .empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed #3a4152;border-radius:14px}
   .stamp{color:var(--muted);font-size:13px;margin-top:10px}
+  @media (max-width:520px){.st summary{flex-wrap:wrap;row-gap:10px}.st summary h3{flex:1 1 calc(100% - 40px)}.st summary::after{order:2}.badge{order:3;white-space:normal}}
 </style>
 </head>
 <body>
