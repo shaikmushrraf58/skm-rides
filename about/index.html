@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us · SKM Group</title>
+<meta name="description" content="About SKM Group: moto vloggers riding India from Jammu &amp; Kashmir to Kanniyakumari, sharing routes, tips and stories.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .about-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+  .about-hero img{width:100%;max-width:380px;justify-self:center;mix-blend-mode:lighten;
+    -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 72%,transparent 100%)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .cards .panel h3{font-family:var(--cond);font-size:28px;text-transform:uppercase;line-height:1;margin-bottom:8px}
+  .cards .panel p{color:#c4cad6;font-size:15px}
+  .stats{display:flex;flex-wrap:wrap;gap:clamp(18px,5vw,56px);margin:30px 0 6px}
+  .stats b{display:block;font-family:var(--cond);font-size:clamp(40px,6vw,64px);line-height:1;color:#fff}
+  .stats span{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:99px;border:1px solid #3a4152}
+  .btn.red{background:var(--red);border-color:var(--red)}
+  .btn:hover{border-color:var(--red)}
+  @media (max-width:760px){.about-hero{grid-template-columns:1fr}.about-hero img{max-width:240px;order:-1}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/" class="on">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <section class="about-hero">
+    <div>
+      <div class="eyebrow">About us</div>
+      <h1>We ride.<br>We film.<br>We share.</h1>
+      <p class="lead">SKM Group is a moto vlogging crew on a mission to ride India end to end — from the snow passes of Jammu &amp; Kashmir to the sea at Kanniyakumari — and bring every road, town and chai stop back to you on camera.</p>
+      <div class="stats">
+        <div><b>1</b><span>Country</span></div>
+        <div><b>28+</b><span>States to ride</span></div>
+        <div><b>∞</b><span>Kilometres ahead</span></div>
+      </div>
+    </div>
+    <img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="SKM Group mountain rider logo">
+  </section>
+
+  <h2 class="sec">What we do</h2>
+  <div class="cards">
+    <div class="panel"><h3>Ride vlogs</h3><p>Long-distance rides filmed start to finish — mountain passes, deserts, coastlines and everything between.</p></div>
+    <div class="panel"><h3>Route guides</h3><p>Honest notes on roads, fuel stops, weather and where to stay, so you can plan your own trip.</p></div>
+    <div class="panel"><h3>Places &amp; culture</h3><p>Every state has its own food, people and stories. We stop, look around and show you what we find.</p></div>
+    <div class="panel"><h3>Rider community</h3><p>Ride invites, collabs and gear talk with fellow bikers from across India.</p></div>
+  </div>
+
+  <h2 class="sec">Ride with us</h2>
+  <p class="lead">Collabs, ride invites, gear reviews or just want to say hi — we'd love to hear from you.</p>
+  <div class="btns">
+    <a class="btn red" href="/#contact">Contact us</a>
+    <a class="btn" href="mailto:hello@skmgroup.dpdns.org">Email</a>
+    <a class="btn" href="/trips/">Plan a trip</a>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
