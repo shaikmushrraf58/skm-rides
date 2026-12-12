@@ -33,7 +33,11 @@
     + '.sm-drawer a small{display:block;color:#9aa3b2;font-size:12.5px}'
     + '.sm-drawer a:hover{background:#171c27}.sm-drawer a.on{background:#171c27;border-left-color:#e0293f}'
     + '.sm-foot{margin-top:auto;padding-top:18px;color:#5c6473;font-size:12px}'
-    + '@media (max-width:640px){.nav ul li:not(.keep){display:none!important}}';
+    + '@media (max-width:640px){.nav ul li:not(.keep){display:none!important}}'
+    // phones: keep text at the size we set (no auto-enlarging in landscape), let long headings wrap instead of
+    // running off-screen, and use 16px text in form boxes so iPhones don't zoom in when one is tapped
+    + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3{overflow-wrap:break-word}'
+    + '@media (max-width:640px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var path = location.pathname.replace(/index\.html$/, '');
