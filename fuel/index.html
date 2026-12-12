@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel &amp; Mileage Calculator · SKM GROUP</title>
+<meta name="description" content="Work out how far your bike will go, how long you can ride and what it will cost, from your fuel, mileage, tank size and speed.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(320px,1.05fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:26px}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:420px){.ctl .top{flex-wrap:wrap}.ctl .num input{width:70px}}
+  .ctl{padding:12px 0;border-bottom:1px solid var(--line)}
+  .ctl:last-child{border-bottom:0}
+  .ctl .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .ctl label{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ctl .num{display:flex;align-items:center;gap:6px}
+  .ctl .num input{width:84px;padding:7px 9px;border-radius:8px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:700 16px var(--sans);text-align:right}
+  .ctl .num span{font-size:12px;color:var(--muted);min-width:34px}
+  .ctl .num input:focus,.ctl select:focus{outline:2px solid var(--red);border-color:transparent}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p),#2a3040 var(--p))}
+  input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2a3040}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--red)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--red);margin-top:-7px}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+  input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+  .dual{position:relative;height:28px}
+  .dual input{position:absolute;inset:0;pointer-events:none;background:none}
+  .dual input::-webkit-slider-thumb{pointer-events:auto}
+  .dual input::-moz-range-thumb{pointer-events:auto}
+  .dual input::-webkit-slider-runnable-track{background:transparent}
+  .dual input::-moz-range-track{background:transparent}
+  .dual input::-moz-range-progress{background:transparent}
+  .dual .rail{position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:#2a3040}
+  .dual .band{position:absolute;top:10px;height:8px;border-radius:4px;background:var(--red)}
+  .ctl select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
+  .hint2{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .warn{background:#2a1d10;border:1px solid #6b4a1c;color:#ffcf8a;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:8px}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+  .tile{background:#1b1220;border:1px solid #3a2730;border-radius:12px;padding:12px 14px}
+  .tile small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
+  .tile b{display:block;font-family:var(--cond);font-size:32px;line-height:1.05;color:#fff}
+  .tile span{font-size:12.5px;color:#c4cad6}
+  .chart{margin-top:22px}
+  .chart h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:4px}
+  .chart .cap{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .row{display:grid;grid-template-columns:118px 1fr 158px;gap:10px;align-items:center;margin:8px 0}
+  .row .v{font:700 12.5px var(--sans);white-space:nowrap;color:#fff;text-align:right;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:560px){.row .v{font-size:12px}.row{grid-template-columns:1fr 142px;row-gap:4px;margin:12px 0}.row .nm{grid-column:1/-1}.tile b{font-size:25px}}
+  .row .nm{font-size:13px;color:#d5dae3;line-height:1.2}
+  .row .track{position:relative;height:26px;background:#141924;border-radius:0 6px 6px 0}
+  .row .lo,.row .hi{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+  .row .hi{background:repeating-linear-gradient(135deg,rgba(224,41,63,.45) 0 6px,rgba(224,41,63,.25) 6px 12px)}
+  .row .lo{background:var(--red)}
+  .row .tank{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--red)}
+  .key{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
+  .key i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+  .gauge{position:relative;height:34px;border-radius:8px;background:#141924;overflow:hidden;border:1px solid var(--line)}
+  .gauge .f{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#e0293f,#ff5a6a)}
+  .gauge .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:#fff;text-shadow:0 1px 3px #000}
+  .gauge .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+  .src{font-size:12px;color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Ride smart</div>
+  <h1>Fuel &amp; mileage calculator</h1>
+  <p class="lead">Slide the bars to match your bike and your ride. See how far you can go, how long you can ride, and what it will cost — at your bike's lowest and best mileage.</p>
+
+  <div class="layout">
+    <div class="panel inputs">
+      <div class="ctl">
+        <div class="top"><label for="litresN">Petrol in tank</label><span class="num"><input type="number" id="litresN" min="0" max="40" step="0.5"><span>litres</span></span></div>
+        <input type="range" id="litres" min="0" max="40" step="0.5" aria-label="Petrol in tank, litres">
+        <div id="overWarn"></div>
+      </div>
+      <div class="ctl">
+        <div class="top"><label for="tankN">Tank capacity</label><span class="num"><input type="number" id="tankN" min="3" max="40" step="0.5"><span>litres</span></span></div>
+        <input type="range" id="tank" min="3" max="40" step="0.5" aria-label="Tank capacity, litres">
+      </div>
+      <div class="ctl">
+        <div class="top"><label>Mileage range</label><span class="num"><input type="number" id="mlN" min="5" max="120" aria-label="Lowest mileage"><span>to</span><input type="number" id="mhN" min="5" max="120" aria-label="Best mileage"><span>km/L</span></span></div>
+        <div class="dual"><div class="rail"></div><div class="band" id="mband"></div>
+          <input type="range" id="ml" min="5" max="120" step="1" aria-label="Lowest mileage, km per litre">
+          <input type="range" id="mh" min="5" max="120" step="1" aria-label="Best mileage, km per litre"></div>
+        <p class="hint2">Your bike's worst (city, hills, luggage) and best (open highway) km per litre.</p>
+      </div>
+      <div class="ctl">
+        <div class="top"><label for="speedN">Riding speed</label><span class="num"><input type="number" id="speedN" min="10" max="160"><span>km/h</span></span></div>
+        <input type="range" id="speed" min="10" max="160" step="5" aria-label="Average riding speed, km per hour">
+        <p class="hint2">Your average speed including slow stretches. Most bikes give lower mileage above about 80 km/h.</p>
+      </div>
+      <div class="ctl">
+        <div class="top"><label for="priceN">Petrol price</label><span class="num"><input type="number" id="priceN" min="50" max="200" step="0.01"><span>₹/L</span></span></div>
+        <select id="state" aria-label="Use today's price in a state"><option value="">Today's price in…</option></select>
+        <p class="hint2" id="priceNote">Pick a state to use today's price, or type your own.</p>
+      </div>
+      <div class="ctl">
+        <div class="top"><label for="tripN">Trip distance</label><span class="num"><input type="number" id="tripN" min="0" max="10000" step="10"><span>km</span></span></div>
+        <input type="range" id="trip" min="0" max="3000" step="10" aria-label="Trip distance, km">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tiles" id="tiles"></div>
+      <div class="chart">
+        <h3>Fuel in tank</h3>
+        <div class="gauge" id="gauge" role="img"></div>
+      </div>
+      <div class="chart" id="cDist"></div>
+      <div class="chart" id="cTime"></div>
+      <div class="chart" id="cCost"></div>
+      <div class="key"><span><i style="background:var(--red)"></i>Sure amount</span><span><i style="background:repeating-linear-gradient(135deg,rgba(224,41,63,.45) 0 4px,rgba(224,41,63,.25) 4px 8px)"></i>Possible extra, depending on mileage</span></div>
+      <p class="src">Estimates only. Real mileage changes with load, terrain, altitude, weather and how you ride. Keep a reserve and refuel before the light comes on in remote areas.</p>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Petrol prices: <a href="/petrol/">updated daily</a></footer>
+
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'skm-fuel-calc';
+  const D = { litres: 8, tank: 13, ml: 30, mh: 40, speed: 60, price: 102.12, state: '', trip: 300 };
+  let v = Object.assign({}, D);
+  try { Object.assign(v, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const km = n => Math.round(n).toLocaleString('en-IN') + ' km';
+  const hrs = h => { if (!isFinite(h)) return '–'; const H = Math.floor(h), M = Math.round((h - H) * 60); return M === 60 ? (H + 1) + ' h' : (H ? H + ' h ' : '') + (M ? M + ' min' : (H ? '' : '0 min')); };
+
+  // today's petrol prices from the daily-updated file
+  let prices = [];
+  try { prices = (await (await fetch('/data/petrol.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-store' })).json()).states; } catch (e) {}
+  prices.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => $('state').insertAdjacentHTML('beforeend', `<option value="${s.name}">${s.name} — ₹${s.price.toFixed(2)}</option>`));
+  const qs = new URLSearchParams(location.search).get('state');
+  const useState = name => { const s = prices.find(p => p.name === name); if (s) { v.state = s.name; v.price = s.price; } };
+  if (qs) useState(qs); else if (v.state) useState(v.state);   // keep a saved state's price fresh
+
+  // two-way binding between each slider and its number box
+  const pairs = [['litres', 'litresN'], ['tank', 'tankN'], ['speed', 'speedN'], ['trip', 'tripN'], ['ml', 'mlN'], ['mh', 'mhN']];
+  const paint = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  function sync() {
+    pairs.forEach(([r, n]) => { $(r).value = Math.min(v[r], +$(r).max); $(n).value = v[r]; paint($(r)); });
+    $('priceN').value = v.price; $('state').value = v.state;
+    const a = (v.ml - 5) / 115 * 100, b = (v.mh - 5) / 115 * 100;
+    $('mband').style.left = a + '%'; $('mband').style.width = Math.max(0, b - a) + '%';
+    $('priceNote').textContent = v.state ? `Today's price in ${v.state}.` : 'Your own price. Pick a state to use today\'s price.';
+  }
+  pairs.forEach(([r, n]) => {
+    const set = (x, from) => {
+      x = parseFloat(x); if (isNaN(x)) return;
+      v[r] = x;
+      if (r === 'ml' && v.ml > v.mh) v.mh = v.ml;
+      if (r === 'mh' && v.mh < v.ml) v.ml = v.mh;
+      sync(); calc(); save();
+    };
+    $(r).addEventListener('input', () => set($(r).value));
+    $(n).addEventListener('change', () => set(clamp(+$(n).value, +$(n).min, +$(n).max)));
+  });
+  $('priceN').addEventListener('change', () => { v.price = clamp(+$('priceN').value || D.price, 1, 500); v.state = ''; sync(); calc(); save(); });
+  $('state').addEventListener('change', () => { if ($('state').value) useState($('state').value); else v.state = ''; sync(); calc(); save(); });
+
+  // horizontal bars on a shared scale: solid = lowest mileage, hatched = extra at best mileage
+  function chart(el, title, cap, rows, fmt) {
+    const max = Math.max(...rows.map(r => r.hi), 1e-9);
+    el.innerHTML = `<h3>${title}</h3><p class="cap">${cap}</p>` + rows.map(r => {
+      const lo = r.lo / max * 100, hi = r.hi / max * 100, same = Math.abs(r.hi - r.lo) < 1e-6;
+      const label = same ? fmt(r.lo) : `${fmt(r.lo)} – ${fmt(r.hi)}`;
+      return `<div class="row"><span class="nm">${r.name}</span><span class="track" title="${r.name}: ${label}">
+        <span class="hi" style="width:${hi}%"></span><span class="lo" style="width:${lo}%"></span></span><span class="v">${label}</span></div>`;
+    }).join('');
+  }
+
+  function calc() {
+    const L = Math.min(v.litres, v.tank), over = v.litres > v.tank;
+    $('overWarn').innerHTML = over ? `<div class="warn">Only ${v.tank} litres fit in your tank, so the results use ${v.tank} L.</div>` : '';
+    const rLo = L * v.ml, rHi = L * v.mh, fLo = v.tank * v.ml, fHi = v.tank * v.mh;
+    const sp = Math.max(1, v.speed), trip = v.trip;
+    const tripLitLo = trip / v.mh, tripLitHi = trip / v.ml;        // best mileage needs least fuel
+    const stopsWorst = trip > 0 ? Math.max(0, Math.ceil((trip - rLo) / (fLo * 0.85))) : 0;   // refuel with ~15% left
+    const stopsBest = trip > 0 ? Math.max(0, Math.ceil((trip - rHi) / (fHi * 0.85))) : 0;
+    const perHourLo = sp / v.mh, perHourHi = sp / v.ml;
+
+    $('tiles').innerHTML = `
+      <div class="tile"><small>You can ride</small><b>${rHi > rLo ? Math.round(rLo).toLocaleString('en-IN') + '–' + km(rHi) : km(rLo)}</b><span>on ${L} L of petrol</span></div>
+      <div class="tile"><small>That takes</small><b>${hrs(rLo / sp)}${rHi > rLo ? '+' : ''}</b><span>up to ${hrs(rHi / sp)} at ${v.speed} km/h</span></div>
+      <div class="tile"><small>Cost per km</small><b>₹${(v.price / v.mh).toFixed(2)}–${(v.price / v.ml).toFixed(2)}</b><span>at ₹${v.price.toFixed(2)}/L</span></div>
+      <div class="tile"><small>Petrol per hour</small><b>${perHourLo.toFixed(1)}–${perHourHi.toFixed(1)} L</b><span>at ${v.speed} km/h</span></div>`;
+
+    const pct = L / v.tank * 100;
+    $('gauge').setAttribute('aria-label', `${L} of ${v.tank} litres, ${Math.round(pct)} percent full`);
+    $('gauge').innerHTML = `<div class="f" style="width:${pct}%"></div>` +
+      [25, 50, 75].map(t => `<div class="tick" style="left:${t}%"></div>`).join('') +
+      `<div class="t">${L} of ${v.tank} L · ${Math.round(pct)}% full · ${inr(L * v.price)} worth</div>`;
+
+    chart($('cDist'), 'How far you can go', 'Distance on the petrol you have, on a full tank, and your trip.', [
+      { name: `On ${L} L now`, lo: rLo, hi: rHi },
+      { name: `Full tank (${v.tank} L)`, lo: fLo, hi: fHi },
+      ...(trip ? [{ name: 'Your trip', lo: trip, hi: trip }] : []),
+    ], km);
+    chart($('cTime'), 'How long you can ride', `Riding time at ${v.speed} km/h, without stops.`, [
+      { name: `On ${L} L now`, lo: rLo / sp, hi: rHi / sp },
+      { name: 'Full tank', lo: fLo / sp, hi: fHi / sp },
+      ...(trip ? [{ name: 'Your trip', lo: trip / sp, hi: trip / sp }] : []),
+    ], hrs);
+    chart($('cCost'), 'What it costs', `Petrol at ₹${v.price.toFixed(2)} a litre${v.state ? ' in ' + v.state : ''}.`, [
+      { name: `Petrol in tank`, lo: L * v.price, hi: L * v.price },
+      { name: 'Fill the tank', lo: (v.tank - L) * v.price, hi: (v.tank - L) * v.price },
+      ...(trip ? [{ name: `Trip ${km(trip)}`, lo: tripLitLo * v.price, hi: tripLitHi * v.price }] : []),
+    ], inr);
+    if (trip) $('cCost').insertAdjacentHTML('beforeend', `<p class="cap" style="margin-top:6px">Trip needs ${tripLitLo.toFixed(1)}–${tripLitHi.toFixed(1)} L of petrol and about ${hrs(trip / sp)} of riding.
+      ${stopsWorst ? `Plan ${stopsBest === stopsWorst ? stopsWorst : stopsBest + '–' + stopsWorst} fuel stop${stopsWorst > 1 ? 's' : ''} on the way.` : 'You can make it without refuelling.'}</p>`);
+  }
+
+  sync(); calc();
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
