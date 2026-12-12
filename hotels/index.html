@@ -152,9 +152,9 @@
   const mmt = town => slug(town) ? `https://www.makemytrip.com/hotels/${slug(town)}-hotels.html` : 'https://www.makemytrip.com/hotels/';
   const goibibo = town => slug(town) ? `https://www.goibibo.com/hotels/hotels-in-${slug(town)}-ct/` : 'https://www.goibibo.com/hotels/';
   const agodaCity = town => slug(town) ? `https://www.agoda.com/city/${slug(town)}-in.html` : 'https://www.agoda.com/';
-  // this exact hotel's own page on a booking site: a search limited to that site, for the hotel's name and town
-  // (Agoda, MakeMyTrip and Goibibo only open a hotel from their own internal IDs, so a direct link isn't possible)
-  const findOn = (domain, name, town) => 'https://www.google.com/search?' + new URLSearchParams({ q: `"${name}" ${town} site:${domain}`.trim() });
+  // this exact hotel's own page on Agoda, MakeMyTrip or Goibibo (they only link hotels by their own internal IDs),
+  // so jump straight to the first result for the hotel's exact name and town on that site ("\" = open the first result)
+  const findOn = (domain, name, town) => 'https://duckduckgo.com/?' + new URLSearchParams({ q: `\\"${name}" ${town} site:${domain}`.replace(/\s+/g, ' ') });
   const site = t => { const w = t.website || t['contact:website'] || t.url; return w ? (/^https?:\/\//i.test(w) ? w : 'https://' + w) : ''; };
   const phone = t => (t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(';')[0].trim();
 
