@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuel &amp; Mileage Calculator · SKM GROUP</title>
 <meta name="description" content="Work out how far your bike will go, how long you can ride and what it will cost, from your fuel, mileage, tank size and speed.">
@@ -151,7 +153,7 @@
   // today's petrol prices from the daily-updated file
   let prices = [];
   try { prices = (await (await fetch('/data/petrol.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-store' })).json()).states; } catch (e) {}
-  prices.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => $('state').insertAdjacentHTML('beforeend', `<option value="${s.name}">${s.name} — ₹${s.price.toFixed(2)}</option>`));
+  prices.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => $('state').add(new Option(`${s.name} — ₹${(+s.price).toFixed(2)}`, s.name)));
   const qs = new URLSearchParams(location.search).get('state');
   const useState = name => { const s = prices.find(p => p.name === name); if (s) { v.state = s.name; v.price = s.price; } };
   if (qs) useState(qs); else if (v.state) useState(v.state);   // keep a saved state's price fresh
