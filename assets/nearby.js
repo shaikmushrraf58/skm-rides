@@ -116,11 +116,11 @@ window.NEARBY = (() => {
     el.appendChild(fr);
     const zoomFor = r => r <= 1 ? 15 : r <= 2 ? 14 : r <= 5 ? 13 : r <= 10 ? 12 : 11;
     const ll = (a, b) => a.toFixed(5) + ',' + b.toFixed(5);
-    const show = (q, z) => { const u = 'https://maps.google.com/maps?' + new URLSearchParams({ q, z, hl: 'en', output: 'embed' }); if (fr.src !== u) fr.src = u; };
+    const show = (q, z, at) => { const u = 'https://maps.google.com/maps?' + new URLSearchParams({ q, ll: at, sll: at, z, hl: 'en', output: 'embed' }); if (fr.src !== u) fr.src = u; };
     return {
-      area(w, r) { show(noun + ' near ' + ll(w.lat, w.lon), zoomFor(r)); },
+      area(w, r) { show(noun, zoomFor(r), ll(w.lat, w.lon)); },
       marker(it) {
-        return { remove() {}, sel: on => { if (on) show(it.name + ' ' + ll(it.lat, it.lon), 17); }, pan() {} };
+        return { remove() {}, sel: on => { if (on) { const at = ll(it.lat, it.lon); show(at, 17, at); } }, pan() {} };
       },
     };
   }
