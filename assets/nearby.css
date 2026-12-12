@@ -4,11 +4,12 @@
 .finder .panel{padding:16px 18px}
 .finder h3{font-family:var(--cond);font-size:22px;text-transform:uppercase;margin-bottom:10px;line-height:1}
 .lbl{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
-.fld,select.fld{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
+.fld,select.fld{width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
 .fld:focus{outline:2px solid var(--red);border-color:transparent}
 .fld:disabled{opacity:.5}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:350px){.row2{grid-template-columns:1fr}}
 .srch{display:flex;gap:8px}
 .btn{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{border-color:var(--red)}
