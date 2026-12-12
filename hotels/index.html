@@ -151,6 +151,10 @@
   const slug = t => { const s = String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-'); return ALIAS[s] || s; };
   const mmt = town => slug(town) ? `https://www.makemytrip.com/hotels/${slug(town)}-hotels.html` : 'https://www.makemytrip.com/hotels/';
   const goibibo = town => slug(town) ? `https://www.goibibo.com/hotels/hotels-in-${slug(town)}-ct/` : 'https://www.goibibo.com/hotels/';
+  const agodaCity = town => slug(town) ? `https://www.agoda.com/city/${slug(town)}-in.html` : 'https://www.agoda.com/';
+  // this exact hotel's own page on a booking site: a search limited to that site, for the hotel's name and town
+  // (Agoda, MakeMyTrip and Goibibo only open a hotel from their own internal IDs, so a direct link isn't possible)
+  const findOn = (domain, name, town) => 'https://www.google.com/search?' + new URLSearchParams({ q: `"${name}" ${town} site:${domain}`.trim() });
   const site = t => { const w = t.website || t['contact:website'] || t.url; return w ? (/^https?:\/\//i.test(w) ? w : 'https://' + w) : ''; };
   const phone = t => (t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(';')[0].trim();
 
@@ -168,7 +172,7 @@
     $('bookall').hidden = false;
     $('bookall').innerHTML = `<span>All hotels in ${esc(town)} on</span>
       <a class="btn sm" target="_blank" rel="noopener" href="${esc(booking(q))}">Booking.com</a>
-      <a class="btn sm" target="_blank" rel="noopener" href="${esc(agoda(q))}">Agoda</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${esc(agodaCity(town))}">Agoda</a>
       <a class="btn sm" target="_blank" rel="noopener" href="${esc(mmt(town))}">MakeMyTrip</a>
       <a class="btn sm" target="_blank" rel="noopener" href="${esc(goibibo(town))}">Goibibo</a>
       <a class="btn sm" target="_blank" rel="noopener" href="${esc(google('hotels in ' + q))}">Google Hotels</a>`;
@@ -198,9 +202,9 @@
         <div class="acts">
           ${it.web ? `<a class="btn sm red" target="_blank" rel="noopener" href="${esc(it.web)}">Hotel website</a>` : ''}
           <a class="btn sm${it.web ? '' : ' red'}" target="_blank" rel="noopener" href="${esc(booking(q))}">Booking.com</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(agoda(q))}">Agoda</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(mmt(town))}" title="Hotels in ${esc(town)} on MakeMyTrip">MakeMyTrip</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(goibibo(town))}" title="Hotels in ${esc(town)} on Goibibo">Goibibo</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('agoda.com', it.name, town))}" title="Find ${esc(it.name)} on Agoda">Agoda</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('makemytrip.com', it.name, town))}" title="Find ${esc(it.name)} on MakeMyTrip">MakeMyTrip</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('goibibo.com', it.name, town))}" title="Find ${esc(it.name)} on Goibibo">Goibibo</a>
           <a class="btn sm" target="_blank" rel="noopener" href="${esc(google(q))}">Google prices</a>
           <a class="btn sm" target="_blank" rel="noopener" href="${esc(maps)}">Map &amp; reviews</a>
           ${it.ph ? `<a class="btn sm" href="tel:${esc(it.ph.replace(/[^\d+]/g, ''))}">Call</a>` : ''}
