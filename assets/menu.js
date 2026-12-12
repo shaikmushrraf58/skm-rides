@@ -2,7 +2,8 @@
 (function () {
   var links = [
     ['/', 'Home', 'Back to the start'],
-    ['/trips/', 'Trips', 'Plan a ride'],
+    ['/trips/', 'Trips', 'Ready-made routes'],
+    ['/planner/', 'Trip Planner', 'Build and download your own trip'],
     ['/map/', 'Map', 'Places on the India map'],
     ['/states/', 'States', 'Explore state by state'],
     ['/blogs/', 'Blogs', 'Route guides and stories'],
