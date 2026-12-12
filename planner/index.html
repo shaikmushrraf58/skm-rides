@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Trip Planner · SKM GROUP</title>
+<meta name="description" content="Build your own motorcycle trip across India: pick places from every state on the map, add your own stops, and download the plan.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:26px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .mapcol{position:sticky;top:86px}
+  @media (max-width:900px){.mapcol{position:static}}
+  .imap svg .pin circle{cursor:pointer}
+  .imap svg .pin text{font:700 11px Inter,system-ui,sans-serif;fill:#0b0d12;pointer-events:none}
+  .imap.drop svg{cursor:crosshair}
+  .imap.drop path.st:hover{fill:#2a3142}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{border-color:var(--red)}
+  .btn.red{background:var(--red);border-color:var(--red)}
+  .btn.on{background:#3a2730;border-color:var(--red)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  input.txt{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
+  input.txt:focus{outline:2px solid var(--red);border-color:transparent}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer}
+  .tabs button.on{background:var(--red);border-color:var(--red)}
+  .pick h3{font-family:var(--cond);font-size:clamp(28px,3.4vw,40px);text-transform:uppercase;line-height:.95}
+  .pick .sub{color:var(--muted);font-size:13.5px;margin:4px 0 12px}
+  .plist{display:flex;flex-direction:column;gap:6px}
+  .prow{display:flex;align-items:center;gap:10px;background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+  .prow:hover{border-color:#4a5266}
+  .prow.in{border-color:var(--red);background:#1b1220}
+  .prow .box{width:20px;height:20px;border-radius:6px;border:2px solid #4a5266;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .prow.in .box{background:var(--red);border-color:var(--red)}
+  .prow span.n{flex:1}
+  .prow small{color:var(--muted);font-size:12px}
+  .stgroup{margin-bottom:14px}
+  .stgroup h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;margin:10px 0 6px;color:var(--paper)}
+  .allbox{max-height:520px;overflow:auto;padding-right:4px}
+  .results{margin-top:10px}
+  .itin{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .itin li{display:flex;align-items:center;gap:10px;background:#0c0f16;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .itin li .num{width:28px;height:28px;border-radius:50%;background:#fff;color:#0b0d12;display:grid;place-items:center;font:800 13px var(--sans);flex:none}
+  .itin li:first-child .num{background:#3ddc84}
+  .itin li:last-child:not(:first-child) .num{background:var(--red);color:#fff}
+  .itin li .nm{flex:1;min-width:0}
+  .itin li .nm b{display:block;font-family:var(--cond);font-size:20px;text-transform:uppercase;line-height:1.05}
+  .itin li .nm small{color:var(--muted);font-size:12px}
+  .itin li .leg{display:block;color:#9aa3b2;font-size:11.5px;letter-spacing:.06em}
+  .ic{background:none;border:1px solid #3a4152;color:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px;flex:none}
+  .ic:hover{border-color:var(--red)}
+  .ic:disabled{opacity:.3;cursor:default}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  @media (max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}}
+  .facts div{background:#1b1220;border:1px solid #3a2730;border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
+  .facts b{display:block;font-family:var(--cond);font-size:28px;letter-spacing:0;color:#fff;text-transform:none}
+  .row2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+  @media (max-width:560px){.row2{grid-template-columns:1fr 1fr}.row2 label:first-child{grid-column:1/-1}}
+  .row2 label{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .row2 input{margin-top:6px}
+  .empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed #3a4152;border-radius:12px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000;color:#fff;font:600 13px var(--sans);padding:10px 16px;border-radius:99px;z-index:900;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  #printout{display:none}
+  @media print{
+    body{background:#fff;color:#000}
+    body>*:not(#printout){display:none!important}
+    #printout{display:block;font-family:Inter,Arial,sans-serif;padding:10px}
+    #printout h1{font-size:30px;color:#000;margin:0 0 4px}
+    #printout table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+    #printout th,#printout td{text-align:left;border-bottom:1px solid #ccc;padding:6px}
+    #printout svg{width:100%;max-height:520px}
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Build your own ride</div>
+  <h1>Trip planner</h1>
+  <p class="lead">Tap a state on the map and tick the places you want to see — each one gets a numbered dot. Add any place in India by name, or drop your own pin. Reorder the stops, then download your plan.</p>
+
+  <div class="layout">
+    <div class="mapcol">
+      <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
+      <div class="legend"><span><b style="background:#3ddc84"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#e0293f"></b>Finish</span><span><b style="background:#3a2730"></b>States in your trip</span></div>
+      <div class="bar">
+        <button class="btn" id="dropBtn" type="button">📍 Drop a pin</button>
+        <span class="hint" id="dropHint" style="font-size:13px;display:none">Tap the map where you want the stop.</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-tab="state">By state</button>
+        <button type="button" data-tab="all">All places</button>
+        <button type="button" data-tab="custom">Custom place</button>
+      </div>
+      <div id="tab-state" class="pick">
+        <h3>Pick a state</h3>
+        <p class="sub">Tap any state or union territory on the map to see its must-visit places here.</p>
+      </div>
+      <div id="tab-all" hidden>
+        <input class="txt" id="filter" type="search" placeholder="Filter states and places, e.g. Kerala or Hampi" aria-label="Filter places">
+        <div class="allbox" id="allList" style="margin-top:12px"></div>
+      </div>
+      <div id="tab-custom" hidden>
+        <p class="sub" style="color:var(--muted);font-size:14px;margin-bottom:10px">Search for any town, pass, lake or landmark in India and add it to your trip.</p>
+        <form id="searchForm" style="display:flex;gap:8px">
+          <input class="txt" id="q" type="search" placeholder="e.g. Spiti, Hampi, Tawang, Rameswaram" aria-label="Search a place">
+          <button class="btn red" type="submit">Search</button>
+        </form>
+        <div class="results plist" id="results"></div>
+        <p class="hint" style="font-size:13px;margin-top:12px">Can't find it? Use <b>📍 Drop a pin</b> under the map and tap the spot.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Your trip</h2>
+  <div class="panel">
+    <div class="row2">
+      <label>Trip name<input class="txt" id="tname" value="My SKM ride"></label>
+      <label>Start date<input class="txt" id="tdate" type="date"></label>
+      <label>Km per day<input class="txt" id="perday" type="number" min="50" value="250"></label>
+    </div>
+    <div class="facts">
+      <div><b id="fStops">0</b>Stops</div>
+      <div><b id="fKm">0</b>Approx. km</div>
+      <div><b id="fDays">0</b>Riding days</div>
+      <div><b id="fStates">0</b>States</div>
+    </div>
+    <ol class="itin" id="itin"></ol>
+    <div class="bar" style="margin-top:16px">
+      <button class="btn red" id="dlPdf" type="button">Download PDF</button>
+      <button class="btn" id="dlTxt" type="button">Download text</button>
+      <button class="btn" id="dlGpx" type="button">Download GPX (GPS apps)</button>
+      <a class="btn" id="gmaps" target="_blank" rel="noopener" href="#">Open in Google Maps</a>
+      <button class="btn" id="clear" type="button">Clear trip</button>
+    </div>
+    <p class="hint" style="font-size:12.5px;margin-top:12px">Distances are straight-line estimates plus 30% for roads — check the real route before you ride. Your trip is saved on this device.</p>
+  </div>
+</main>
+
+<div id="printout"></div>
+<div class="toast" id="toast"></div>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0) · Place locations: Wikipedia</footer>
+
+<script src="/assets/places.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const KEY = 'skm-custom-trip';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); };
+
+  // trip state: stops = [{key, name, st (state id or ''), lat, lon, approx}]
+  let trip = { name: 'My SKM ride', date: '', perday: 250, stops: [] };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.stops)) trip = Object.assign(trip, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(trip)); } catch (e) {} };
+
+  const placeList = id => (SKM.PLACES[id] ? SKM.PLACES[id][3] : []).map(x => { const [t, label] = x.split('|'); return { t, label: label || t, key: id + ':' + t }; });
+  const stateName = id => SKM.PLACES[id] ? SKM.PLACES[id][0] : '';
+  // de-duplicate the two halves of DNH & DD
+  const STATE_IDS = Object.keys(SKM.PLACES).filter(id => id !== 'dd');
+
+  const m = await SKM.drawMap($('imap'), { tip: $('tip'), ride: false, onClick: (id, p) => onState(id, p) });
+  const pinG = m ? document.createElementNS(NS, 'g') : null;
+  if (m) { pinG.setAttribute('class', 'pin'); m.svg.appendChild(pinG); }
+
+  // ---- coordinates -------------------------------------------------
+  const coordCache = {};
+  async function coordsFor(title, st) {
+    if (coordCache[title]) return coordCache[title];
+    let c = null;
+    try {
+      const j = await SKM.wiki(title);
+      if (j && j.coordinates) c = { lat: j.coordinates.lat, lon: j.coordinates.lon, approx: false };
+    } catch (e) {}
+    if (!c && m && st && m.paths[st]) c = Object.assign(fromSvg(centre(m.paths[st])), { approx: true });
+    return (coordCache[title] = c);
+  }
+  const centre = p => { const b = p.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+  function fromSvg([x, y]) {   // inverse of SKM.toMap
+    const lon = x / 20.94 + 68.18, mm = merc(37.08) - y / 1201;
+    return { lat: (2 * Math.atan(Math.exp(mm)) - Math.PI / 2) * 180 / Math.PI, lon };
+  }
+  function stateAt(lat, lon) {
+    if (!m) return '';
+    const [x, y] = SKM.toMap(lat, lon), pt = m.svg.createSVGPoint(); pt.x = x; pt.y = y;
+    for (const id in m.paths) { try { if (m.paths[id].isPointInFill(pt)) return id; } catch (e) {} }
+    return '';
+  }
+
+  // ---- add / remove ------------------------------------------------
+  const has = key => trip.stops.some(s => s.key === key);
+  async function addStop(stop) {
+    if (has(stop.key)) return;
+    trip.stops.push(stop); save(); render(); toast('Added ' + stop.name);
+  }
+  async function togglePlace(st, p) {
+    if (has(p.key)) { trip.stops = trip.stops.filter(s => s.key !== p.key); save(); render(); return; }
+    const c = await coordsFor(p.t, st);
+    if (!c) { toast('Could not find where ' + p.label + ' is'); return; }
+    addStop({ key: p.key, name: p.label, st, lat: c.lat, lon: c.lon, approx: c.approx });
+  }
+
+  // ---- map clicks: state panel or pin drop -------------------------
+  let selPath = null, curState = null, dropMode = false;
+  function onState(id, path) {
+    if (dropMode) return;
+    if (selPath) selPath.classList.remove('sel'); selPath = path; path.classList.add('sel');
+    curState = id; showTab('state'); renderState();
+    if (innerWidth < 900) $('tab-state').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderState() {
+    const id = curState, d = SKM.PLACES[id]; if (!d) return;
+    const list = placeList(id);
+    $('tab-state').innerHTML = `<h3>${esc(d[0])}</h3><p class="sub">Capital: ${esc(d[1])} · ${esc(d[2])} · tap to add or remove</p>
+      <div class="plist">${list.map((p, i) => `<button type="button" class="prow${has(p.key) ? ' in' : ''}" data-i="${i}"><span class="box">${has(p.key) ? '✓' : ''}</span><span class="n">${esc(p.label)}</span></button>`).join('')}</div>
+      <p style="margin-top:12px"><button class="btn" type="button" id="addAll">Add all ${list.length} places</button></p>`;
+    $('tab-state').querySelectorAll('.prow').forEach(b => b.onclick = () => togglePlace(id, list[b.dataset.i]));
+    $('addAll').onclick = async () => { for (const p of list) if (!has(p.key)) await togglePlace(id, p); };
+  }
+
+  $('dropBtn').onclick = () => {
+    dropMode = !dropMode;
+    $('dropBtn').classList.toggle('on', dropMode); $('imap').classList.toggle('drop', dropMode);
+    $('dropHint').style.display = dropMode ? '' : 'none';
+    $('dropBtn').textContent = dropMode ? 'Cancel pin' : '📍 Drop a pin';
+  };
+  if (m) m.svg.addEventListener('click', e => {
+    if (!dropMode) return;
+    const pt = m.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(m.svg.getScreenCTM().inverse());
+    const c = fromSvg([p.x, p.y]), st = stateAt(c.lat, c.lon);
+    const name = (prompt('Name this stop', st ? 'My stop in ' + stateName(st) : 'My stop') || '').trim();
+    $('dropBtn').click();
+    if (!name) return;
+    addStop({ key: 'pin:' + Date.now(), name, st, lat: +c.lat.toFixed(4), lon: +c.lon.toFixed(4), approx: false, custom: true });
+  });
+
+  // ---- all places tab ---------------------------------------------
+  function renderAll() {
+    const f = $('filter').value.trim().toLowerCase();
+    $('allList').innerHTML = STATE_IDS.map(id => {
+      const nm = stateName(id), list = placeList(id);
+      const shown = !f || nm.toLowerCase().includes(f) ? list : list.filter(p => p.label.toLowerCase().includes(f));
+      if (!shown.length) return '';
+      return `<div class="stgroup"><h4>${esc(nm)}</h4><div class="plist">${shown.map(p =>
+        `<button type="button" class="prow${has(p.key) ? ' in' : ''}" data-st="${id}" data-t="${esc(p.t)}"><span class="box">${has(p.key) ? '✓' : ''}</span><span class="n">${esc(p.label)}</span></button>`).join('')}</div></div>`;
+    }).join('') || '<p class="empty">Nothing matches. Try the Custom place tab.</p>';
+    $('allList').querySelectorAll('.prow').forEach(b => b.onclick = () => togglePlace(b.dataset.st, placeList(b.dataset.st).find(p => p.t === b.dataset.t)));
+  }
+  $('filter').addEventListener('input', renderAll);
+
+  // ---- custom search (Wikipedia, places with coordinates) ----------
+  $('searchForm').onsubmit = async e => {
+    e.preventDefault();
+    const q = $('q').value.trim(); if (!q) return;
+    $('results').innerHTML = '<p class="hint">Searching…</p>';
+    try {
+      const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=12&prop=coordinates|description&gsrsearch=' + encodeURIComponent(q + ' India');
+      const j = await (await fetch(url)).json();
+      const pages = Object.values((j.query && j.query.pages) || {}).filter(p => p.coordinates && p.coordinates[0])
+        .map(p => ({ title: p.title, desc: p.description || '', lat: p.coordinates[0].lat, lon: p.coordinates[0].lon, index: p.index }))
+        .filter(p => p.lat > 6 && p.lat < 37.5 && p.lon > 68 && p.lon < 97.5).sort((a, b) => a.index - b.index).slice(0, 8);
+      if (!pages.length) { $('results').innerHTML = '<p class="empty">No places with a map location found. Try another name, or drop a pin.</p>'; return; }
+      $('results').innerHTML = pages.map((p, i) => `<button type="button" class="prow${has('wiki:' + p.title) ? ' in' : ''}" data-i="${i}"><span class="box">${has('wiki:' + p.title) ? '✓' : '+'}</span><span class="n">${esc(p.title)}<br><small>${esc(p.desc)}</small></span></button>`).join('');
+      $('results').querySelectorAll('.prow').forEach(b => b.onclick = () => {
+        const p = pages[b.dataset.i], key = 'wiki:' + p.title;
+        if (has(key)) { trip.stops = trip.stops.filter(s => s.key !== key); save(); render(); }
+        else addStop({ key, name: p.title.replace(/,.*$/, ''), st: stateAt(p.lat, p.lon), lat: p.lat, lon: p.lon, approx: false });
+        b.classList.toggle('in', has(key)); b.querySelector('.box').textContent = has(key) ? '✓' : '+';
+      });
+    } catch (err) { $('results').innerHTML = '<p class="empty">Search is not available right now. Please try again.</p>'; }
+  };
+
+  // ---- tabs --------------------------------------------------------
+  function showTab(name) {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    ['state', 'all', 'custom'].forEach(t => $('tab-' + t).hidden = t !== name);
+    if (name === 'all') renderAll();
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+  // ---- maths -------------------------------------------------------
+  const R = 6371, rad = d => d * Math.PI / 180;
+  const hav = (a, b) => { const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const legKm = (a, b) => Math.round(hav(a, b) * 1.3);
+  function summary() {
+    const legs = trip.stops.slice(1).map((s, i) => legKm(trip.stops[i], s));
+    const km = legs.reduce((x, y) => x + y, 0), per = Math.max(50, +trip.perday || 250);
+    const states = new Set(trip.stops.map(s => s.st).filter(Boolean));
+    return { legs, km, days: km ? Math.ceil(km / per) : 0, states };
+  }
+
+  // ---- render ------------------------------------------------------
+  function render() {
+    const S = summary();
+    $('fStops').textContent = trip.stops.length; $('fKm').textContent = S.km.toLocaleString('en-IN');
+    $('fDays').textContent = S.days; $('fStates').textContent = S.states.size;
+    $('itin').innerHTML = trip.stops.length ? trip.stops.map((s, i) => `<li><span class="num">${i + 1}</span>
+      <span class="nm"><b>${esc(s.name)}</b><small>${esc(stateName(s.st) || (s.custom ? 'Custom pin' : ''))}${s.approx ? ' · location approximate' : ''}</small>
+      ${i ? `<span class="leg">~${S.legs[i - 1].toLocaleString('en-IN')} km from stop ${i}</span>` : ''}</span>
+      <button class="ic" type="button" data-a="up" data-i="${i}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button>
+      <button class="ic" type="button" data-a="down" data-i="${i}" aria-label="Move down" ${i < trip.stops.length - 1 ? '' : 'disabled'}>↓</button>
+      <button class="ic" type="button" data-a="del" data-i="${i}" aria-label="Remove">✕</button></li>`).join('')
+      : '<li class="empty" style="display:block">No stops yet. Tap a state on the map and pick some places.</li>';
+    $('itin').querySelectorAll('.ic').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, a = b.dataset.a, st = trip.stops;
+      if (a === 'del') st.splice(i, 1);
+      else { const j = a === 'up' ? i - 1 : i + 1; [st[i], st[j]] = [st[j], st[i]]; }
+      save(); render();
+    });
+    // dots on the map
+    if (m) {
+      pinG.innerHTML = '';
+      Object.entries(m.paths).forEach(([id, p]) => p.classList.toggle('ride', S.states.has(id)));
+      trip.stops.forEach((s, i) => {
+        const [x, y] = SKM.toMap(s.lat, s.lon), last = i === trip.stops.length - 1 && i > 0;
+        const g = document.createElementNS(NS, 'g');
+        const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 9);
+        c.setAttribute('fill', i === 0 ? '#3ddc84' : last ? '#e0293f' : '#fff'); c.setAttribute('stroke', '#0b0d12'); c.setAttribute('stroke-width', '2');
+        const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y + 4); t.setAttribute('text-anchor', 'middle'); t.textContent = i + 1;
+        if (last) t.style.fill = '#fff';
+        const ti = document.createElementNS(NS, 'title'); ti.textContent = (i + 1) + '. ' + s.name; c.appendChild(ti);
+        g.append(c, t); pinG.appendChild(g);
+      });
+    }
+    if (curState) renderState();
+    if (!$('tab-all').hidden) renderAll();
+    const dis = !trip.stops.length; ['dlPdf', 'dlTxt', 'dlGpx'].forEach(id => $(id).disabled = dis);
+    const g = gmapsUrl(); $('gmaps').href = g || '#'; $('gmaps').style.opacity = g ? '' : .4; $('gmaps').style.pointerEvents = g ? '' : 'none';
+  }
+
+  // ---- trip details ------------------------------------------------
+  $('tname').value = trip.name; $('tdate').value = trip.date; $('perday').value = trip.perday;
+  $('tname').oninput = () => { trip.name = $('tname').value; save(); };
+  $('tdate').oninput = () => { trip.date = $('tdate').value; save(); };
+  $('perday').oninput = () => { trip.perday = +$('perday').value || 250; save(); render(); };
+  $('clear').onclick = () => { if (trip.stops.length && confirm('Remove all stops from this trip?')) { trip.stops = []; save(); render(); } };
+
+  // ---- downloads ---------------------------------------------------
+  const fileName = ext => (trip.name || 'trip').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.' + ext;
+  function download(text, ext, type) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = fileName(ext); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const gmapsUrl = () => {
+    const s = trip.stops; if (s.length < 2) return s.length ? `https://www.google.com/maps/search/?api=1&query=${s[0].lat},${s[0].lon}` : '';
+    const ll = x => x.lat.toFixed(5) + ',' + x.lon.toFixed(5);
+    const mid = s.slice(1, -1).slice(0, 9).map(ll).join('|');
+    return `https://www.google.com/maps/dir/?api=1&origin=${ll(s[0])}&destination=${ll(s[s.length - 1])}${mid ? '&waypoints=' + encodeURIComponent(mid) : ''}&travelmode=driving`;
+  };
+  const dateFmt = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  $('dlTxt').onclick = () => {
+    const S = summary(), L = [];
+    L.push((trip.name || 'My trip').toUpperCase(), '='.repeat(40));
+    if (trip.date) L.push('Start date: ' + dateFmt(trip.date));
+    L.push(`Stops: ${trip.stops.length} · Approx. ${S.km.toLocaleString('en-IN')} km · ${S.days} riding days at ${trip.perday} km/day · ${S.states.size} states`, '');
+    trip.stops.forEach((s, i) => {
+      L.push(`${i + 1}. ${s.name}${s.st ? ' — ' + stateName(s.st) : ''}${i ? `   (~${S.legs[i - 1]} km from previous)` : '   (start)'}`);
+      L.push(`   ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}  https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`);
+    });
+    L.push('', 'Route in Google Maps: ' + gmapsUrl(), '', 'Distances are estimates. Check roads and weather before you ride.', 'Planned on skmgroup.dpdns.org');
+    download(L.join('\n'), 'txt', 'text/plain;charset=utf-8');
+  };
+  $('dlGpx').onclick = () => {
+    const x = s => esc(s);
+    const pts = trip.stops.map((s, i) => `  <wpt lat="${s.lat}" lon="${s.lon}"><name>${i + 1}. ${x(s.name)}</name></wpt>`).join('\n');
+    const rte = trip.stops.map((s, i) => `    <rtept lat="${s.lat}" lon="${s.lon}"><name>${x(s.name)}</name></rtept>`).join('\n');
+    download(`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SKM GROUP trip planner" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${x(trip.name)}</name></metadata>\n${pts}\n  <rte><name>${x(trip.name)}</name>\n${rte}\n  </rte>\n</gpx>\n`, 'gpx', 'application/gpx+xml');
+  };
+  $('dlPdf').onclick = () => {
+    const S = summary();
+    const mapSvg = m ? m.svg.outerHTML.replace(/class="st\b([^"]*)"/g, (_, c) => `fill="${/\bride\b/.test(c) ? '#f6c9d0' : '#e9e9ee'}" stroke="#999" stroke-width=".6"`) : '';
+    $('printout').innerHTML = `<h1>${esc(trip.name || 'My trip')}</h1>
+      <p>${trip.date ? 'Starts ' + esc(dateFmt(trip.date)) + ' · ' : ''}${trip.stops.length} stops · approx. ${S.km.toLocaleString('en-IN')} km · ${S.days} riding days at ${esc(trip.perday)} km/day · ${S.states.size} states</p>
+      ${mapSvg}
+      <table><tr><th>#</th><th>Stop</th><th>State</th><th>From previous</th><th>Location</th></tr>
+      ${trip.stops.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.name)}</td><td>${esc(stateName(s.st))}</td><td>${i ? '~' + S.legs[i - 1] + ' km' : 'Start'}</td><td>${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}</td></tr>`).join('')}</table>
+      <p style="font-size:11px;color:#666;margin-top:10px">Distances are estimates. Check roads and weather before you ride. Planned on skmgroup.dpdns.org</p>`;
+    const t = document.title; document.title = fileName('pdf').replace(/\.pdf$/, '');
+    toast('Choose "Save as PDF" in the print window');
+    setTimeout(() => { window.print(); document.title = t; }, 300);
+  };
+
+  render();
+  if (location.hash.length > 1 && m && m.paths[location.hash.slice(1)]) onState(location.hash.slice(1), m.paths[location.hash.slice(1)]);
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
