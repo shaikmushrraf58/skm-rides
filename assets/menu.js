@@ -4,6 +4,8 @@
     ['/', 'Home', 'Back to the start'],
     ['/trips/', 'Trips', 'Ready-made routes'],
     ['/planner/', 'Trip Planner', 'Build and download your own trip'],
+    ['/hotels/', 'Hotel Planner', 'Stays near any place, with booking links'],
+    ['/restaurants/', 'Restaurants', 'Veg and non-veg food nearby'],
     ['/petrol/', 'Petrol Prices', 'Today\'s price in every state'],
     ['/fuel/', 'Fuel Calculator', 'Range, mileage, time and cost'],
     ['/map/', 'Map', 'Places on the India map'],
