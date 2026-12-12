@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petrol Price Today by State · SKM GROUP</title>
+<meta name="description" content="Today's petrol price in every Indian state and union territory, updated every morning, on a map and a bar chart.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .updated{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .updated i{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0 8px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .tile small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .tile b{display:block;font-family:var(--cond);font-size:38px;line-height:1.05;margin-top:4px}
+  .tile span{font-size:13px;color:#c4cad6}
+  .layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:22px}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .mapcol{position:sticky;top:86px}
+  @media (max-width:900px){.mapcol{position:static}}
+  .imap path.st{fill:#1f2533}
+  .imap path.st.sel{stroke:#fff;stroke-width:2.2}
+  .scale{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);justify-content:center}
+  .scale .ramp{height:10px;width:180px;border-radius:5px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .controls input{flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
+  .controls input:focus{outline:2px solid var(--red);border-color:transparent}
+  .seg{display:flex;border:1px solid #3a4152;border-radius:99px;overflow:hidden}
+  .seg button{background:none;border:0;color:var(--paper);font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;cursor:pointer}
+  .seg button.on{background:var(--red)}
+  .bars{display:flex;flex-direction:column;gap:2px}
+  .bar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 74px;gap:10px;align-items:center;padding:5px 8px;border-radius:8px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;width:100%}
+  .bar:hover,.bar.sel{background:#171c27}
+  .bar .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{height:14px;position:relative}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:3px}
+  .bar .val{font:700 14px var(--sans);text-align:right;white-space:nowrap}
+  .bar .val small{display:block;font:600 10.5px var(--sans);color:var(--muted)}
+  .bar .val small.up{color:#ff8a8a}.bar .val small.down{color:#7be3a6}
+  .axis{display:grid;grid-template-columns:minmax(110px,170px) 1fr 74px;gap:10px;padding:0 8px;font-size:11px;color:#6b7383}
+  .axis div{display:flex;justify-content:space-between}
+  .detail{margin-top:14px}
+  .detail h3{font-family:var(--cond);font-size:clamp(30px,3.6vw,42px);text-transform:uppercase;line-height:.95}
+  .detail .big{font-family:var(--cond);font-size:56px;line-height:1;margin:6px 0}
+  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.red{background:var(--red);border-color:var(--red)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  @media (max-width:520px){.bar,.axis{grid-template-columns:96px 1fr 62px;gap:6px}.bar .nm{font-size:12.5px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Fuel up</div>
+  <h1>Petrol price today</h1>
+  <p class="lead">Price of one litre of petrol in every state and union territory, checked every morning after the 6 AM price revision. Prices are for the state capital or main city and can differ a little from pump to pump.</p>
+  <div class="updated" id="updated"><i></i>Loading prices…</div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="layout">
+    <div class="mapcol">
+      <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
+      <div class="scale"><span id="sLo"></span><span class="ramp" id="ramp"></span><span id="sHi"></span></div>
+      <div class="panel detail" id="detail"><p class="hint">Tap a state on the map or a bar to see its price.</p></div>
+    </div>
+    <div class="panel">
+      <div class="controls">
+        <input type="search" id="q" placeholder="Find a state" aria-label="Find a state">
+        <div class="seg" role="group" aria-label="Sort">
+          <button type="button" data-s="hi" class="on">Highest</button><button type="button" data-s="lo">Lowest</button><button type="button" data-s="az">A–Z</button>
+        </div>
+      </div>
+      <div class="axis"><span></span><div id="axis"></div><span></span></div>
+      <div class="bars" id="bars" role="list"></div>
+      <p class="note" id="src"></p>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0)</footer>
+
+<script src="/assets/places.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rs = n => '₹' + n.toFixed(2);
+  let data;
+  try { data = await (await fetch('/data/petrol.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-store' })).json(); }
+  catch (e) { $('updated').textContent = 'Prices could not load. Please refresh the page.'; return; }
+  const S = data.states.slice();
+  const prices = S.map(s => s.price), lo = Math.min(...prices), hi = Math.max(...prices);
+  const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+  const fmtDate = d => new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('updated').innerHTML = `<i></i>Checked ${fmtDate(data.checked)}${data.updated !== data.checked ? ' · last change ' + fmtDate(data.updated) : ''}`;
+  $('src').innerHTML = `Source: <a href="${esc(data.source_url)}" target="_blank" rel="noopener">${esc(data.source)}</a>, updated automatically every day. Always confirm at the pump.`;
+
+  // sequential red ramp: lower price = darker/duller, higher = brighter red
+  const ramp = ['#3b2328', '#5e2a33', '#8a2b3a', '#b82a3e', '#e0293f', '#ff5a6a'];
+  const colorFor = p => ramp[Math.min(ramp.length - 1, Math.floor((p - lo) / (hi - lo + 1e-9) * ramp.length))];
+  $('ramp').style.background = `linear-gradient(90deg,${ramp.join(',')})`; $('sLo').textContent = rs(lo); $('sHi').textContent = rs(hi);
+
+  const cheap = S.reduce((a, b) => a.price <= b.price ? a : b), dear = S.reduce((a, b) => a.price >= b.price ? a : b);
+  const changed = S.filter(s => s.change);
+  $('tiles').innerHTML = `
+    <div class="tile"><small>Cheapest</small><b>${rs(cheap.price)}</b><span>${esc(cheap.name)}</span></div>
+    <div class="tile"><small>Costliest</small><b>${rs(dear.price)}</b><span>${esc(dear.name)}</span></div>
+    <div class="tile"><small>Average</small><b>${rs(avg)}</b><span>${S.length} states and UTs</span></div>
+    <div class="tile"><small>Changed today</small><b>${changed.length}</b><span>${changed.length ? changed.slice(0, 3).map(s => esc(s.name)).join(', ') + (changed.length > 3 ? '…' : '') : 'No change since yesterday'}</span></div>`;
+
+  // bar chart — axis starts below the cheapest price so differences are visible; the axis labels say so
+  const axLo = Math.floor((lo - 5) / 5) * 5, axHi = Math.ceil(hi / 5) * 5;
+  const pct = p => ((p - axLo) / (axHi - axLo) * 100).toFixed(2) + '%';
+  $('axis').innerHTML = [axLo, (axLo + axHi) / 2, axHi].map(v => `<span>₹${v}</span>`).join('');
+  let sort = 'hi', sel = null;
+  function drawBars() {
+    const q = $('q').value.trim().toLowerCase();
+    const list = S.filter(s => !q || s.name.toLowerCase().includes(q))
+      .sort((a, b) => sort === 'hi' ? b.price - a.price : sort === 'lo' ? a.price - b.price : a.name.localeCompare(b.name));
+    $('bars').innerHTML = list.map(s => `<button type="button" role="listitem" class="bar${sel === s.name ? ' sel' : ''}" data-n="${esc(s.name)}" title="${esc(s.name)}: ${rs(s.price)} per litre">
+      <span class="nm">${esc(s.name)}</span><span class="track"><span class="fill" style="width:${pct(s.price)};background:${colorFor(s.price)}"></span></span>
+      <span class="val">${rs(s.price)}${s.change ? `<small class="${s.change > 0 ? 'up' : 'down'}">${s.change > 0 ? '▲ +' : '▼ '}${s.change.toFixed(2)}</small>` : ''}</span></button>`).join('')
+      || '<p class="hint">No state matches.</p>';
+    $('bars').querySelectorAll('.bar').forEach(b => b.onclick = () => pick(S.find(s => s.name === b.dataset.n)));
+  }
+  $('q').oninput = drawBars;
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { sort = b.dataset.s; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); drawBars(); });
+
+  // map
+  const byId = {}; S.forEach(s => { if (s.id) byId[s.id] = s; });
+  if (byId.dn) byId.dd = byId.dn;                       // the map draws Daman & Diu separately
+  const m = await SKM.drawMap($('imap'), { ride: false, onClick: id => byId[id] && pick(byId[id]) });
+  if (m) Object.entries(m.paths).forEach(([id, p]) => {
+    const s = byId[id]; if (!s) return;
+    p.style.fill = colorFor(s.price); p.setAttribute('aria-label', `${s.name}: ${rs(s.price)} per litre`);
+    const tip = $('tip');
+    p.addEventListener('mousemove', e => { const r = $('imap').getBoundingClientRect(); tip.style.display = 'block'; tip.textContent = `${s.name} · ${rs(s.price)}`; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; });
+    p.addEventListener('mouseleave', () => tip.style.display = 'none');
+  });
+
+  function pick(s) {
+    sel = s.name; drawBars();
+    if (m) Object.entries(m.paths).forEach(([id, p]) => p.classList.toggle('sel', byId[id] === s));
+    const diff = s.price - avg;
+    $('detail').innerHTML = `<h3>${esc(s.name)}</h3><div class="big">${rs(s.price)}<small style="font-size:18px;color:var(--muted)"> / litre</small></div>
+      <p style="color:#c4cad6;font-size:14px">${Math.abs(diff) < .05 ? 'About the national average.' : `₹${Math.abs(diff).toFixed(2)} ${diff > 0 ? 'more' : 'less'} than the national average.`}
+      ${s.change ? ` Changed ${s.change > 0 ? 'up' : 'down'} by ₹${Math.abs(s.change).toFixed(2)} today.` : ' No change today.'}
+      A full 13-litre tank costs about ₹${Math.round(s.price * 13).toLocaleString('en-IN')}.</p>
+      <p style="margin-top:12px"><a class="btn red" href="/fuel/?state=${encodeURIComponent(s.name)}">Use in fuel calculator</a></p>`;
+  }
+  drawBars();
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
