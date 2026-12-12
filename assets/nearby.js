@@ -1,16 +1,20 @@
 /* SKM GROUP — shared "find nearby" engine for the Hotels and Restaurants pages.
-   Live data: OpenStreetMap (via Overpass). Map: Leaflet + CARTO tiles.
-   Each page calls NEARBY.start({...}) with its own query, filters and card layout. */
+   Free mode  : OpenStreetMap data (Overpass) on an OpenStreetMap map (Leaflet).
+   Google mode: when assets/config.js has a googleMapsKey, Google Places (ratings, photos,
+                hours, veg info) on a Google map, with extra OpenStreetMap places added in.
+   Each page calls NEARBY.start({...}) with its own queries, filters and card layout. */
 window.NEARBY = (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KEY = ((window.SKM_CONFIG || {}).googleMapsKey || '').trim();
   const SERVERS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
   const R = 6371, rad = d => d * Math.PI / 180;
   const dist = (a, b) => { const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
   const fmtKm = k => k < 1 ? Math.round(k * 1000) + ' m' : k.toFixed(k < 10 ? 1 : 0) + ' km';
+  const norm = s => String(s || '').toLowerCase().replace(/\b(hotel|the|restaurant|resort|cafe|café|and|&)\b/g, '').replace(/[^a-z0-9]/g, '');
 
-  // ask each server in turn; the first good answer wins
+  // ---------- OpenStreetMap (free) ----------
   async function overpass(q) {
     const key = 'nb:' + q;
     try { const c = sessionStorage.getItem(key); if (c) return JSON.parse(c); } catch (e) {}
@@ -29,11 +33,130 @@ window.NEARBY = (() => {
     throw lastErr || new Error('no server');
   }
 
+  // town name for a point (for MakeMyTrip / Goibibo city pages)
+  const townCache = {};
+  async function townAt(lat, lon) {
+    const k = lat.toFixed(2) + ',' + lon.toFixed(2);
+    if (townCache[k]) return townCache[k];
+    try {
+      const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en&lat=${lat}&lon=${lon}`)).json();
+      const a = j.address || {};
+      return (townCache[k] = a.city || a.town || a.village || a.municipality || a.county || a.state_district || '');
+    } catch (e) { return ''; }
+  }
+
+  // ---------- Google ----------
+  let gReady = null;
+  function loadGoogle() {
+    if (!KEY) return Promise.resolve(null);
+    if (gReady) return gReady;
+    gReady = new Promise((res, rej) => {
+      window.__skmGm = () => res(window.google);
+      window.gm_authFailure = () => rej(new Error('Google key refused'));
+      const s = document.createElement('script');
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(KEY) + '&v=weekly&loading=async&language=en&region=IN&callback=__skmGm';
+      s.async = true; s.onerror = () => rej(new Error('Google did not load'));
+      document.head.appendChild(s);
+    }).then(async g => { const lib = await g.maps.importLibrary('places'); return { g, Place: lib.Place, Rank: lib.SearchNearbyRankPreference }; });
+    return gReady;
+  }
+  const BASE_FIELDS = ['id', 'displayName', 'location', 'types', 'primaryType', 'formattedAddress', 'googleMapsURI', 'rating', 'userRatingCount', 'photos', 'businessStatus'];
+  async function googleSearch(gl, reqs, extraFields, center, radius) {
+    const out = new Map();
+    let fields = BASE_FIELDS.concat(extraFields);
+    for (const r of reqs) {
+      const req = Object.assign({ fields, locationRestriction: { center, radius: Math.min(radius, 50000) }, maxResultCount: 20 }, r,
+        { rankPreference: r.rank === 'distance' ? gl.Rank.DISTANCE : gl.Rank.POPULARITY });
+      delete req.rank;
+      let res;
+      try { res = await gl.Place.searchNearby(req); }
+      catch (e) { // a field Google doesn't accept: retry with the basic set only
+        if (fields !== BASE_FIELDS) { fields = BASE_FIELDS; req.fields = fields; res = await gl.Place.searchNearby(req); } else throw e;
+      }
+      (res.places || []).forEach(p => out.set(p.id, p));
+    }
+    return [...out.values()];
+  }
+  // open now, from the place's weekly hours and its UTC offset
+  function openNow(p) {
+    const oh = p.regularOpeningHours; if (!oh || !oh.periods || !oh.periods.length) return undefined;
+    if (oh.periods.length === 1 && !oh.periods[0].close) return true;
+    const off = p.utcOffsetMinutes != null ? p.utcOffsetMinutes : 330;
+    const now = new Date(Date.now() + off * 60000), mins = now.getUTCDay() * 1440 + now.getUTCHours() * 60 + now.getUTCMinutes();
+    const at = x => x.day * 1440 + x.hour * 60 + x.minute;
+    return oh.periods.some(pr => { if (!pr.close) return true; let a = at(pr.open), b = at(pr.close); if (b <= a) b += 7 * 1440;
+      return (mins >= a && mins < b) || (mins + 7 * 1440 >= a && mins + 7 * 1440 < b); });
+  }
+  function fromGoogle(p) {
+    const loc = p.location; if (!loc) return null;
+    const lat = typeof loc.lat === 'function' ? loc.lat() : loc.lat, lon = typeof loc.lng === 'function' ? loc.lng() : loc.lng;
+    const photo = p.photos && p.photos[0];
+    let photoUrl = '', credit = null;
+    if (photo) { try { photoUrl = photo.getURI({ maxWidth: 480, maxHeight: 320 }); } catch (e) {}
+      const a = photo.authorAttributions && photo.authorAttributions[0]; if (a) credit = { name: a.displayName, uri: a.uri }; }
+    const oh = p.regularOpeningHours;
+    const today = oh && oh.weekdayDescriptions ? oh.weekdayDescriptions[(new Date().getDay() + 6) % 7] : '';
+    const pr = p.priceRange && p.priceRange.startPrice ? p.priceRange : null;
+    return {
+      id: 'g' + p.id, lat, lon, name: p.displayName || '', t: {},
+      g: { rating: p.rating, count: p.userRatingCount, level: p.priceLevel, photo: photoUrl, credit, web: p.websiteURI || '', phone: p.nationalPhoneNumber || '',
+        maps: p.googleMapsURI || '', today: today ? today.replace(/^[^:]+:\s*/, '') : '', open: openNow(p), veg: p.servesVegetarianFood,
+        delivery: p.hasDelivery, takeout: p.hasTakeout, outdoor: p.hasOutdoorSeating, types: p.types || [], primary: p.primaryType || '',
+        address: p.formattedAddress || '', closed: p.businessStatus && p.businessStatus !== 'OPERATIONAL',
+        price: pr ? { from: +(pr.startPrice.units || 0), to: pr.endPrice ? +(pr.endPrice.units || 0) : 0 } : null },
+    };
+  }
+
+  // ---------- maps ----------
+  function leafletMap(el) {
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    return {
+      area(w, r) {
+        layer.clearLayers();
+        const dLat = r / 111.32, dLon = r / (111.32 * Math.cos(rad(w.lat)));
+        map.fitBounds([[w.lat - dLat, w.lon - dLon], [w.lat + dLat, w.lon + dLon]], { padding: [10, 10] });
+        L.circle([w.lat, w.lon], { radius: r * 1000, color: '#e0293f', weight: 1, fillOpacity: .04, interactive: false }).addTo(layer);
+        L.circleMarker([w.lat, w.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#3ddc84', fillOpacity: 1 }).bindTooltip(esc(w.name)).addTo(layer);
+      },
+      marker(it, color, onClick) {
+        const m = L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: '#0b0d12', fillColor: color, fillOpacity: 1 })
+          .bindTooltip(esc(it.name)).on('click', onClick).addTo(layer);
+        return { remove: () => layer.removeLayer(m), sel: on => { m.setStyle({ radius: on ? 11 : 7, color: on ? '#fff' : '#0b0d12' }); if (on) { m.bringToFront(); m.openTooltip(); } }, pan: () => map.panTo(m.getLatLng()) };
+      },
+    };
+  }
+  const DARK = [{ elementType: 'geometry', stylers: [{ color: '#1d2027' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#9aa3b2' }] },
+    { elementType: 'labels.text.stroke', stylers: [{ color: '#0b0d12' }] }, { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2c313c' }] },
+    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a4152' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0e1626' }] },
+    { featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }];
+  function googleMap(el, g) {
+    const map = new g.maps.Map(el, { styles: DARK, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: 'cooperative', clickableIcons: false });
+    let shapes = [];
+    const dot = (color, big) => ({ path: g.maps.SymbolPath.CIRCLE, scale: big ? 10 : 7, fillColor: color, fillOpacity: 1, strokeColor: big ? '#fff' : '#0b0d12', strokeWeight: 2 });
+    return {
+      area(w, r) {
+        shapes.forEach(s => s.setMap(null)); shapes = [];
+        const c = new g.maps.Circle({ map, center: { lat: w.lat, lng: w.lon }, radius: r * 1000, strokeColor: '#e0293f', strokeWeight: 1, fillOpacity: .04, clickable: false });
+        shapes.push(c, new g.maps.Marker({ map, position: { lat: w.lat, lng: w.lon }, title: w.name, icon: dot('#3ddc84'), zIndex: 1 }));
+        map.fitBounds(c.getBounds(), 10);
+      },
+      marker(it, color, onClick) {
+        const m = new g.maps.Marker({ map, position: { lat: it.lat, lng: it.lon }, title: it.name, icon: dot(color), zIndex: 2 });
+        m.addListener('click', onClick);
+        return { remove: () => m.setMap(null), sel: on => { m.setIcon(dot(color, on)); m.setZIndex(on ? 9 : 2); }, pan: () => map.panTo(m.getPosition()) };
+      },
+    };
+  }
+
+  // ---------- the page ----------
   function start(cfg) {
     const XY = window.SKM_XY || {}, P = SKM.PLACES;
-    let where = null, items = [], map = null, layer = null, markers = {}, selId = null;
+    let where = null, items = [], map = null, gl = null, markers = {}, selId = null, loadNo = 0, mode = 'free';
 
-    // ---------- where: state + place, search, trip stops, near me ----------
+    // where: state + place, search, trip stops, near me
     const stateSel = $('nbState'), placeSel = $('nbPlace');
     Object.keys(P).filter(id => id !== 'dd').sort((a, b) => P[a][0].localeCompare(P[b][0]))
       .forEach(id => stateSel.insertAdjacentHTML('beforeend', `<option value="${id}">${esc(P[id][0])}</option>`));
@@ -44,8 +167,6 @@ window.NEARBY = (() => {
     };
     placeSel.onchange = () => { const t = placeSel.value; if (!t) return; const opt = placeSel.selectedOptions[0];
       setWhere({ name: opt.textContent, sub: P[stateSel.value][0], lat: XY[t][0], lon: XY[t][1] }); };
-
-    // trip planner stops
     try {
       const trip = JSON.parse(localStorage.getItem('skm-custom-trip'));
       if (trip && trip.stops && trip.stops.length) {
@@ -54,8 +175,6 @@ window.NEARBY = (() => {
         $('nbTripChips').querySelectorAll('.chip').forEach(b => b.onclick = () => { const s = trip.stops[b.dataset.i]; setWhere({ name: s.name, sub: 'From your trip', lat: s.lat, lon: s.lon }); });
       }
     } catch (e) {}
-
-    // search any place (Wikipedia pages that have a location)
     $('nbSearch').onsubmit = async e => {
       e.preventDefault();
       const q = $('nbQ').value.trim(); if (!q) return;
@@ -70,7 +189,6 @@ window.NEARBY = (() => {
         box.querySelectorAll('.chip').forEach(b => b.onclick = () => { box.innerHTML = ''; setWhere(pages[b.dataset.i]); });
       } catch (err) { box.innerHTML = '<p class="hint">Search is not available right now.</p>'; }
     };
-
     $('nbNear').onclick = () => {
       if (!navigator.geolocation) return;
       $('nbNear').textContent = 'Finding you…';
@@ -79,72 +197,91 @@ window.NEARBY = (() => {
     };
     $('nbRadius').onchange = () => where && load();
 
-    function setWhere(w) {
+    async function setWhere(w) {
       where = w; try { sessionStorage.setItem('nb-where-' + cfg.kind, JSON.stringify(w)); } catch (e) {}
       $('nbWhere').innerHTML = `<b>${esc(w.name)}</b>${w.sub ? ' · ' + esc(w.sub) : ''}`;
-      cfg.onWhere && cfg.onWhere(w);
       load();
+      if (cfg.onWhere) { w.town = await townAt(w.lat, w.lon); if (where === w) cfg.onWhere(w); }
+    }
+    const status = msg => { $('nbStatus').innerHTML = msg; };
+
+    async function ensureMap() {
+      if (map) return;
+      if (KEY) {
+        try { gl = await loadGoogle(); map = googleMap($('nbMap'), gl.g); mode = 'google'; return; }
+        catch (e) { console.warn('Google Maps unavailable, using OpenStreetMap:', e.message); gl = null; }
+      }
+      map = leafletMap($('nbMap')); mode = 'free';
     }
 
-    // ---------- load + map ----------
-    const status = msg => { $('nbStatus').innerHTML = msg; };
     async function load() {
-      const r = +$('nbRadius').value;
+      const my = ++loadNo, r = +$('nbRadius').value;
       status(`<span class="spin"></span> Looking for ${cfg.noun} within ${r} km of ${esc(where.name)}…`);
-      $('nbList').innerHTML = ''; ensureMap(); layer.clearLayers(); markers = {};
-      const dLat = r / 111.32, dLon = r / (111.32 * Math.cos(rad(where.lat)));
-      map.fitBounds([[where.lat - dLat, where.lon - dLon], [where.lat + dLat, where.lon + dLon]], { padding: [10, 10] });
-      L.circle([where.lat, where.lon], { radius: r * 1000, color: '#e0293f', weight: 1, fillOpacity: .04, interactive: false }).addTo(layer);
-      L.circleMarker([where.lat, where.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#3ddc84', fillOpacity: 1 }).bindTooltip(where.name).addTo(layer);
-      try {
-        const els = await overpass(cfg.query(where.lat, where.lon, r * 1000));
-        items = els.map(e => {
-          const lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon;
-          if (lat == null || !e.tags || !e.tags.name) return null;
-          const it = { id: e.type[0] + e.id, lat, lon, t: e.tags, name: e.tags['name:en'] || e.tags.name };
-          it.km = dist(where, it); cfg.enrich && cfg.enrich(it); return it;
-        }).filter(Boolean);
-        cfg.onData && cfg.onData(items);
-        render();
-      } catch (e) {
+      $('nbList').innerHTML = '';
+      await ensureMap(); if (my !== loadNo) return;
+      Object.values(markers).forEach(m => m.remove()); markers = {};
+      map.area(where, r);
+      const [osm, goo] = await Promise.allSettled([
+        overpass(cfg.query(where.lat, where.lon, r * 1000)),
+        gl ? googleSearch(gl, cfg.google.requests, cfg.google.fields, { lat: where.lat, lng: where.lon }, r * 1000) : Promise.resolve([]),
+      ]);
+      if (my !== loadNo) return;
+      if (osm.status === 'rejected' && (goo.status === 'rejected' || !gl)) {
         status(`The map data service is busy right now. <button type="button" class="linkbtn" id="nbRetry">Try again</button>`);
-        $('nbRetry').onclick = load;
+        $('nbRetry').onclick = load; return;
       }
-    }
-    function ensureMap() {
-      if (map) return;
-      map = L.map('nbMap', { scrollWheelZoom: false });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-      layer = L.layerGroup().addTo(map);
+      if (goo.status === 'rejected') console.warn('Google Places failed:', goo.reason);
+      const fromOsm = (osm.value || []).map(e => {
+        const lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon;
+        if (lat == null || !e.tags || !e.tags.name) return null;
+        return { id: e.type[0] + e.id, lat, lon, t: e.tags, name: e.tags['name:en'] || e.tags.name };
+      }).filter(Boolean);
+      const fromG = (goo.value || []).map(fromGoogle).filter(it => it && !it.g.closed);
+      // merge: a Google place and an OSM place with a similar name within 150 m are the same place
+      const used = new Set();
+      fromG.forEach(gi => {
+        const n = norm(gi.name), m = fromOsm.find(o => !used.has(o.id) && dist(o, gi) < 0.15 && n && (norm(o.name).includes(n.slice(0, 6)) || n.includes(norm(o.name).slice(0, 6))));
+        if (m) { used.add(m.id); gi.t = m.t; }
+      });
+      items = fromG.concat(fromOsm.filter(o => !used.has(o.id)));
+      items.forEach(it => { it.km = dist(where, it); cfg.enrich && cfg.enrich(it); });
+      $('nbSource').innerHTML = fromG.length ? 'Ratings, photos and hours from <b>Google</b>; more places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.' : '';
+      cfg.onData && cfg.onData(items, !!fromG.length);
+      render();
     }
 
     function render() {
-      if (!items.length && where) { status(`No ${cfg.noun} found within ${$('nbRadius').value} km. Try a bigger distance.`); }
+      if (!where) return;
+      if (!items.length) { status(`No ${cfg.noun} found within ${$('nbRadius').value} km. Try a bigger distance.`); $('nbList').innerHTML = ''; return; }
       const shown = cfg.filter(items).sort(cfg.sort());
-      if (items.length) status(`<b>${shown.length}</b> of ${items.length} ${cfg.noun} within ${$('nbRadius').value} km of ${esc(where.name)}`);
-      Object.values(markers).forEach(m => layer.removeLayer(m)); markers = {};
-      shown.forEach(it => {
-        const m = L.circleMarker([it.lat, it.lon], Object.assign({ radius: 7, weight: 2, color: '#0b0d12', fillOpacity: 1 }, cfg.markerStyle(it)))
-          .bindTooltip(esc(it.name)).on('click', () => select(it.id, true));
-        m.addTo(layer); markers[it.id] = m;
-      });
-      $('nbList').innerHTML = shown.slice(0, 150).map(it => `<article class="card${it.id === selId ? ' sel' : ''}" id="c-${it.id}" data-id="${it.id}">${cfg.card(it, fmtKm(it.km))}</article>`).join('')
-        + (shown.length > 150 ? `<p class="hint">Showing the nearest 150. Pick a smaller distance or more filters to see others.</p>` : '');
+      status(`<b>${shown.length}</b> of ${items.length} ${cfg.noun} within ${$('nbRadius').value} km of ${esc(where.name)}`);
+      Object.values(markers).forEach(m => m.remove()); markers = {};
+      shown.forEach(it => { markers[it.id] = map.marker(it, cfg.color(it), () => select(it.id, true)); });
+      $('nbList').innerHTML = shown.length ? shown.slice(0, 150).map(it => `<article class="card${it.id === selId ? ' sel' : ''}${it.g && it.g.photo ? ' has-ph' : ''}" id="c-${it.id}" data-id="${it.id}">${cfg.card(it, fmtKm(it.km))}</article>`).join('')
+        + (shown.length > 150 ? `<p class="hint">Showing the first 150. Use a smaller distance or more filters to see others.</p>` : '')
+        : '<p class="empty">Nothing matches these filters. Try turning some off.</p>';
       $('nbList').querySelectorAll('.card').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a,button')) select(c.dataset.id, false); }));
     }
     function select(id, scroll) {
       selId = id;
       document.querySelectorAll('#nbList .card').forEach(c => c.classList.toggle('sel', c.dataset.id === id));
-      Object.entries(markers).forEach(([k, m]) => m.setStyle({ radius: k === id ? 11 : 7, color: k === id ? '#fff' : '#0b0d12' }));
-      const m = markers[id]; if (m) { m.bringToFront(); if (!scroll) map.panTo(m.getLatLng()); m.openTooltip(); }
+      Object.entries(markers).forEach(([k, m]) => m.sel(k === id));
+      const m = markers[id]; if (m && !scroll) m.pan();
       if (scroll) { const c = $('c-' + id); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     }
 
-    // restore the last place for this page
     try { const w = JSON.parse(sessionStorage.getItem('nb-where-' + cfg.kind)); if (w) setWhere(w); } catch (e) {}
-    return { render, get where() { return where; } };
+    return { render, get where() { return where; }, get google() { return mode === 'google'; } };
   }
 
-  return { start, esc, overpass };
+  // shared bits for cards
+  const stars = r => { const f = Math.round(r * 2) / 2; return '★'.repeat(Math.floor(f)) + (f % 1 ? '½' : ''); };
+  function googleBits(it) {
+    const g = it.g; if (!g) return { photo: '', rating: '' };
+    return {
+      photo: g.photo ? `<div class="ph" style="background-image:url('${esc(g.photo)}')">${g.credit ? `<a class="credit" href="${esc(g.credit.uri || '#')}" target="_blank" rel="noopener">© ${esc(g.credit.name)}</a>` : ''}</div>` : '',
+      rating: g.rating ? `<span class="rate" title="${g.rating} out of 5 on Google"><b>${g.rating.toFixed(1)}</b> <span class="st">${stars(g.rating)}</span> <small>(${(g.count || 0).toLocaleString('en-IN')})</small></span>` : '',
+    };
+  }
+  return { start, esc, googleBits, hasGoogle: !!KEY };
 })();
