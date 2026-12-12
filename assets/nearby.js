@@ -1,7 +1,7 @@
 /* SKM GROUP — shared "find nearby" engine for the Hotels and Restaurants pages.
    Free mode  : place list from OpenStreetMap data (Overpass), shown on an embedded Google map (no key needed).
-   Google mode: when assets/config.js has a googleMapsKey, Google Places (ratings, photos,
-                hours, veg info) on an interactive Google map with pins, with extra OpenStreetMap places added in.
+   Google mode: when assets/config.js has a googleMapsKey, Google Maps places only (ratings, photos,
+                hours, veg info) on an interactive Google map with pins.
    Each page calls NEARBY.start({...}) with its own queries, filters and card layout. */
 window.NEARBY = (() => {
   const $ = id => document.getElementById(id);
@@ -197,7 +197,7 @@ window.NEARBY = (() => {
       where = w; try { sessionStorage.setItem('nb-where-' + cfg.kind, JSON.stringify(w)); } catch (e) {}
       $('nbWhere').innerHTML = `<b>${esc(w.name)}</b>${w.sub ? ' · ' + esc(w.sub) : ''}`;
       load();
-      if (cfg.onWhere) { const t = await townAt(w.lat, w.lon); if (!w.town) w.town = t; if (where === w && !loading) cfg.onWhere(w); }
+      if (cfg.onWhere && !KEY) { const t = await townAt(w.lat, w.lon); if (!w.town) w.town = t; if (where === w && !loading) cfg.onWhere(w); }
     }
     const status = msg => { $('nbStatus').innerHTML = msg; };
 
@@ -217,10 +217,12 @@ window.NEARBY = (() => {
       await ensureMap(); if (my !== loadNo) return;
       Object.values(markers).forEach(m => m.remove()); markers = {};
       map.area(where, r);
-      const [osm, goo] = await Promise.allSettled([
-        overpass(cfg.query(where.lat, where.lon, r * 1000)),
-        gl ? googleSearch(gl, cfg.google.requests, cfg.google.fields, { lat: where.lat, lng: where.lon }, r * 1000) : Promise.resolve([]),
-      ]);
+      // with a Google key: Google Maps places only. OpenStreetMap is used only when there is no key or Google fails.
+      const settle = p => p.then(value => ({ status: 'fulfilled', value }), reason => ({ status: 'rejected', reason }));
+      const none = { status: 'fulfilled', value: [] };
+      let osm = none, goo = none;
+      if (gl) goo = await settle(googleSearch(gl, cfg.google.requests, cfg.google.fields, { lat: where.lat, lng: where.lon }, r * 1000));
+      if (!gl || goo.status === 'rejected') osm = await settle(overpass(cfg.query(where.lat, where.lon, r * 1000)));
       if (my !== loadNo) return;
       loading = false;
       if (osm.status === 'rejected' && (goo.status === 'rejected' || !gl)) {
@@ -242,7 +244,11 @@ window.NEARBY = (() => {
       });
       items = fromG.concat(fromOsm.filter(o => !used.has(o.id)));
       items.forEach(it => { it.km = dist(where, it); cfg.enrich && cfg.enrich(it); });
-      $('nbSource').innerHTML = fromG.length ? 'Ratings, photos and hours from <b>Google</b>; more places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.' : 'Map by <b>Google</b>. Tap a place in the list to see it on the map.';
+      $('nbSource').innerHTML = fromG.length ? 'Places, ratings, photos and hours from <b>Google Maps</b>.' : 'Map by <b>Google</b>. Tap a place in the list to see it on the map.';
+      if (fromG.length) { // Google-only: swap the OpenStreetMap credits for Google's
+        document.querySelectorAll('footer a[href*="openstreetmap.org"]').forEach(a => { const f = a.parentNode; f.innerHTML = f.innerHTML.replace(/ · [^·]*data ©.*$/s, ' · Place data © Google'); });
+        document.querySelectorAll('p.note').forEach(n => { if (/OpenStreetMap/.test(n.textContent)) n.hidden = true; });
+      }
       // the town most of these places list in their address (better than a district name for booking sites)
       const tc = {}; items.forEach(it => { const c = it.t['addr:city'] || (it.g && it.g.address ? (it.g.address.split(',').slice(-3, -2)[0] || '').replace(/\d+/g, '').trim() : ''); if (c) tc[c] = (tc[c] || 0) + 1; });
       const best = Object.entries(tc).sort((a, b) => b[1] - a[1])[0]; if (best && best[1] >= 2) where.town = best[0];
