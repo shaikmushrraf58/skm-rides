@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Planner · SKM GROUP</title>
+<meta name="description" content="Find hotels, guest houses and hostels near any place in India, then book on Booking.com, Agoda, MakeMyTrip, Goibibo or the hotel's own website.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/nearby.css">
+<style>
+  .bookall{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+  .bookall span{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .stars{color:#ffcf5a;font-size:14px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Plan your stay</div>
+  <h1>Hotel planner</h1>
+  <p class="lead">Pick a place, set your dates and budget, and see the hotels, guest houses and hostels around it on the map. Tap a hotel to book it on Booking.com, Agoda or Google, or visit its own website.</p>
+
+  <div class="finder">
+    <div class="panel">
+      <h3>1 · Where</h3>
+      <label class="lbl" for="nbState">State</label>
+      <select class="fld" id="nbState"><option value="">Choose a state…</option></select>
+      <label class="lbl" for="nbPlace">Place</label>
+      <select class="fld" id="nbPlace" disabled><option value="">Choose a place…</option></select>
+      <label class="lbl" for="nbQ">Or search any town</label>
+      <form class="srch" id="nbSearch"><input class="fld" id="nbQ" type="search" placeholder="e.g. Kasol, Leh, Ooty"><button class="btn red" type="submit">Go</button></form>
+      <div class="chips" id="nbResults"></div>
+      <div id="nbTrip" hidden><label class="lbl">Stops from your trip planner</label><div class="chips" id="nbTripChips"></div></div>
+      <div style="display:flex;gap:10px;align-items:end;margin-top:12px">
+        <button class="btn" type="button" id="nbNear">📍 Near me</button>
+        <label style="flex:1"><span class="lbl" style="margin-top:0">Within</span>
+          <select class="fld" id="nbRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2 · Dates &amp; guests</h3>
+      <div class="row2">
+        <label><span class="lbl">Check-in</span><input class="fld" type="date" id="cin"></label>
+        <label><span class="lbl">Check-out</span><input class="fld" type="date" id="cout"></label>
+      </div>
+      <div class="row3">
+        <label><span class="lbl">Adults</span><select class="fld" id="adults"></select></label>
+        <label><span class="lbl">Children</span><select class="fld" id="kids"></select></label>
+        <label><span class="lbl">Rooms</span><select class="fld" id="rooms"></select></label>
+      </div>
+      <span class="lbl">Price per night</span>
+      <div class="chips" id="price"></div>
+      <p class="note" style="margin-top:8px">Live prices are shown on the booking site; your dates, guests and budget are sent along when you open it.</p>
+    </div>
+
+    <div class="panel">
+      <h3>3 · Options</h3>
+      <span class="lbl" style="margin-top:0">Type of stay</span>
+      <div class="chips" id="types"></div>
+      <span class="lbl">Show only</span>
+      <label class="tog"><input type="checkbox" id="fWeb"> Has its own website</label>
+      <label class="tog"><input type="checkbox" id="fPhone"> Has a phone number</label>
+      <label class="tog"><input type="checkbox" id="fStars"> Has a star rating</label>
+      <label><span class="lbl">Sort by</span><select class="fld" id="sort"><option value="near">Nearest first</option><option value="az">Name A–Z</option><option value="stars">Most stars</option></select></label>
+    </div>
+  </div>
+
+  <div class="where"><span class="lbl">Showing</span><span id="nbWhere" class="hint">Choose a place above to see hotels.</span></div>
+  <div class="bookall" id="bookall" hidden></div>
+  <div class="status" id="nbStatus"></div>
+  <div class="results">
+    <div id="nbMap" role="region" aria-label="Map of hotels"></div>
+    <div id="nbList"><p class="empty">Hotels will appear here.</p></div>
+  </div>
+  <p class="note">Hotel names, locations and contact details come from OpenStreetMap and are added by volunteers, so some small places may be missing. Always confirm prices and availability on the booking site.</p>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Hotel data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/assets/places.js"></script>
+<script src="/assets/coords.js"></script>
+<script src="/assets/nearby.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), esc = NEARBY.esc;
+  const KEY = 'skm-hotel-opts';
+  const iso = d => d.toISOString().slice(0, 10);
+  const addDays = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+  const today = iso(new Date());
+  const TYPES = [
+    { k: 'hotel', label: 'Hotels', match: t => /^(hotel|motel)$/.test(t.tourism) },
+    { k: 'guest', label: 'Guest houses & homestays', match: t => t.tourism === 'guest_house' },
+    { k: 'hostel', label: 'Hostels', match: t => t.tourism === 'hostel' },
+    { k: 'apt', label: 'Cottages & apartments', match: t => /^(apartment|chalet|alpine_hut)$/.test(t.tourism) },
+  ];
+  const PRICES = [['any', 'Any', 0, 0], ['b1', 'Under ₹1,500', 0, 1500], ['b2', '₹1,500–3,000', 1500, 3000], ['b3', '₹3,000–6,000', 3000, 6000], ['b4', '₹6,000+', 6000, 0]];
+  let o = { cin: addDays(today, 1), cout: addDays(today, 2), adults: 2, kids: 0, rooms: 1, price: 'any', types: TYPES.map(t => t.k), web: false, phone: false, stars: false, sort: 'near' };
+  try { Object.assign(o, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  if (o.cin < today) { o.cin = addDays(today, 1); o.cout = addDays(today, 2); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+
+  // --- controls ---
+  const fill = (id, from, to, val) => { $(id).innerHTML = Array.from({ length: to - from + 1 }, (_, i) => `<option${from + i === val ? ' selected' : ''}>${from + i}</option>`).join(''); };
+  fill('adults', 1, 12, o.adults); fill('kids', 0, 6, o.kids); fill('rooms', 1, 6, o.rooms);
+  $('cin').min = today; $('cin').value = o.cin; $('cout').min = addDays(o.cin, 1); $('cout').value = o.cout;
+  $('cin').onchange = () => { o.cin = $('cin').value || today; if (o.cout <= o.cin) o.cout = addDays(o.cin, 1); $('cout').min = addDays(o.cin, 1); $('cout').value = o.cout; changed(); };
+  $('cout').onchange = () => { o.cout = $('cout').value; if (o.cout <= o.cin) { o.cout = addDays(o.cin, 1); $('cout').value = o.cout; } changed(); };
+  ['adults', 'kids', 'rooms'].forEach(id => $(id).onchange = () => { o[id] = +$(id).value; changed(); });
+  $('price').innerHTML = PRICES.map(p => `<button type="button" class="chip${o.price === p[0] ? ' on' : ''}" data-k="${p[0]}">${p[1]}</button>`).join('');
+  $('price').querySelectorAll('.chip').forEach(b => b.onclick = () => { o.price = b.dataset.k; $('price').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); changed(); });
+  const drawTypes = counts => {
+    $('types').innerHTML = TYPES.map(t => `<button type="button" class="chip${o.types.includes(t.k) ? ' on' : ''}" data-k="${t.k}">${t.label}${counts ? ` <small>${counts[t.k] || 0} found</small>` : ''}</button>`).join('');
+    $('types').querySelectorAll('.chip').forEach(b => b.onclick = () => { const k = b.dataset.k; o.types = o.types.includes(k) ? o.types.filter(x => x !== k) : o.types.concat(k); b.classList.toggle('on'); refilter(); });
+  };
+  drawTypes();
+  [['fWeb', 'web'], ['fPhone', 'phone'], ['fStars', 'stars']].forEach(([id, k]) => { $(id).checked = o[k]; $(id).onchange = () => { o[k] = $(id).checked; refilter(); }; });
+  $('sort').value = o.sort; $('sort').onchange = () => { o.sort = $('sort').value; refilter(); };
+
+  // --- booking links ---
+  const nights = () => Math.max(1, Math.round((new Date(o.cout) - new Date(o.cin)) / 864e5));
+  const priceOf = () => PRICES.find(p => p[0] === o.price);
+  function booking(q) {
+    const p = priceOf(), u = new URLSearchParams({ ss: q, checkin: o.cin, checkout: o.cout, group_adults: o.adults, group_children: o.kids, no_rooms: o.rooms, selected_currency: 'INR' });
+    for (let i = 0; i < o.kids; i++) u.append('age', 8);
+    if (p[0] !== 'any') u.set('nflt', `price=INR-${p[2]}-${p[3] || 'max'}-1`);
+    return 'https://www.booking.com/searchresults.html?' + u;
+  }
+  const agoda = q => 'https://www.agoda.com/search?' + new URLSearchParams({ textToSearch: q, checkIn: o.cin, los: nights(), rooms: o.rooms, adults: o.adults, children: o.kids, priceCur: 'INR' });
+  const google = q => 'https://www.google.com/travel/search?' + new URLSearchParams({ q });
+  const mmt = q => 'https://www.google.com/search?' + new URLSearchParams({ q: q + ' makemytrip' });
+  const goibibo = q => 'https://www.google.com/search?' + new URLSearchParams({ q: q + ' goibibo' });
+  const site = t => { const w = t.website || t['contact:website'] || t.url; return w ? (/^https?:\/\//i.test(w) ? w : 'https://' + w) : ''; };
+  const phone = t => (t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(';')[0].trim();
+
+  let api, all = [];
+  const typeOf = t => (TYPES.find(x => x.match(t)) || TYPES[0]).k;
+  function changed() { save(); if (api && api.where) { drawBookAll(api.where); api.render(); } }
+  function refilter() { save(); api && api.render(); }
+  function drawBookAll(w) {
+    const q = w.name === 'Near you' ? '' : w.name + (w.sub && w.sub !== 'From your trip' ? ', ' + w.sub : '') ;
+    if (!q) { $('bookall').hidden = true; return; }
+    $('bookall').hidden = false;
+    $('bookall').innerHTML = `<span>All hotels in ${esc(w.name)} on</span>
+      <a class="btn sm" target="_blank" rel="noopener" href="${booking(q)}">Booking.com</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${agoda(q)}">Agoda</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${esc('https://www.google.com/search?' + new URLSearchParams({ q: 'hotels in ' + w.name + ' site:makemytrip.com' }))}">MakeMyTrip</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${esc('https://www.google.com/search?' + new URLSearchParams({ q: 'hotels in ' + w.name + ' site:goibibo.com' }))}">Goibibo</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${google('hotels in ' + q)}">Google Hotels</a>`;
+  }
+
+  api = NEARBY.start({
+    kind: 'hotels', noun: 'places to stay',
+    query: (lat, lon, r) => `[out:json][timeout:25];nwr["tourism"~"^(hotel|motel|guest_house|hostel|apartment|chalet|alpine_hut)$"](around:${r},${lat},${lon});out center tags 400;`,
+    onWhere: drawBookAll,
+    enrich: it => { it.type = typeOf(it.t); it.stars = parseFloat(it.t.stars) || 0; it.web = site(it.t); it.ph = phone(it.t); },
+    onData: items => { all = items; const c = {}; items.forEach(i => c[i.type] = (c[i.type] || 0) + 1); drawTypes(c); },
+    filter: items => items.filter(i => o.types.includes(i.type) && (!o.web || i.web) && (!o.phone || i.ph) && (!o.stars || i.stars)),
+    sort: () => o.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : o.sort === 'stars' ? (a, b) => (b.stars - a.stars) || (a.km - b.km) : (a, b) => a.km - b.km,
+    markerStyle: it => ({ fillColor: it.type === 'hotel' ? '#e0293f' : it.type === 'guest' ? '#ff9f43' : it.type === 'hostel' ? '#5ab0ff' : '#c08bff' }),
+    card: (it, d) => {
+      const t = it.t, where = api.where, town = t['addr:city'] || (where && where.name !== 'Near you' ? where.name : '');
+      const q = it.name + (town ? ', ' + town : '');
+      const addr = [t['addr:housenumber'], t['addr:street'], t['addr:city']].filter(Boolean).join(', ');
+      const label = TYPES.find(x => x.k === it.type).label.replace(/s( &.*)?$/, '').replace('Guest house', 'Guest house');
+      return `<h4>${esc(it.name)}${it.stars ? ` <span class="stars" aria-label="${it.stars} stars">${'★'.repeat(Math.min(5, Math.round(it.stars)))}</span>` : ''}</h4>
+        <div class="meta"><span class="tag">${esc(label)}</span><span>${d} away</span>${addr ? `<span>${esc(addr)}</span>` : ''}${t.rooms ? `<span>${esc(t.rooms)} rooms</span>` : ''}</div>
+        <div class="acts">
+          ${it.web ? `<a class="btn sm red" target="_blank" rel="noopener" href="${esc(it.web)}">Hotel website</a>` : ''}
+          <a class="btn sm${it.web ? '' : ' red'}" target="_blank" rel="noopener" href="${esc(booking(q))}">Booking.com</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(agoda(q))}">Agoda</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(mmt(q))}">MakeMyTrip</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(goibibo(q))}">Goibibo</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="${esc(google(q))}">Google prices</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.name)}%20${it.lat},${it.lon}">Map &amp; reviews</a>
+          ${it.ph ? `<a class="btn sm" href="tel:${esc(it.ph.replace(/[^\d+]/g, ''))}">Call</a>` : ''}
+        </div>`;
+    },
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
