@@ -1,7 +1,7 @@
 /* SKM GROUP — shared "find nearby" engine for the Hotels and Restaurants pages.
-   Free mode  : OpenStreetMap data (Overpass) on an OpenStreetMap map (Leaflet).
+   Free mode  : place list from OpenStreetMap data (Overpass), shown on an embedded Google map (no key needed).
    Google mode: when assets/config.js has a googleMapsKey, Google Places (ratings, photos,
-                hours, veg info) on a Google map, with extra OpenStreetMap places added in.
+                hours, veg info) on an interactive Google map with pins, with extra OpenStreetMap places added in.
    Each page calls NEARBY.start({...}) with its own queries, filters and card layout. */
 window.NEARBY = (() => {
   const $ = id => document.getElementById(id);
@@ -108,23 +108,19 @@ window.NEARBY = (() => {
   }
 
   // ---------- maps ----------
-  function leafletMap(el) {
-    const map = L.map(el, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-    const layer = L.layerGroup().addTo(map);
+  // no API key: Google's free embedded map. It shows Google's own pins for the area,
+  // and jumps to a place when its card is tapped. Loads only when a place is chosen.
+  function embedMap(el, noun) {
+    const fr = document.createElement('iframe');
+    fr.title = 'Google map'; fr.loading = 'lazy'; fr.allowFullscreen = true; fr.referrerPolicy = 'no-referrer-when-downgrade';
+    el.appendChild(fr);
+    const zoomFor = r => r <= 1 ? 15 : r <= 2 ? 14 : r <= 5 ? 13 : r <= 10 ? 12 : 11;
+    const ll = (a, b) => a.toFixed(5) + ',' + b.toFixed(5);
+    const show = (q, z) => { const u = 'https://maps.google.com/maps?' + new URLSearchParams({ q, z, hl: 'en', output: 'embed' }); if (fr.src !== u) fr.src = u; };
     return {
-      area(w, r) {
-        layer.clearLayers();
-        const dLat = r / 111.32, dLon = r / (111.32 * Math.cos(rad(w.lat)));
-        map.fitBounds([[w.lat - dLat, w.lon - dLon], [w.lat + dLat, w.lon + dLon]], { padding: [10, 10] });
-        L.circle([w.lat, w.lon], { radius: r * 1000, color: '#e0293f', weight: 1, fillOpacity: .04, interactive: false }).addTo(layer);
-        L.circleMarker([w.lat, w.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#3ddc84', fillOpacity: 1 }).bindTooltip(esc(w.name)).addTo(layer);
-      },
-      marker(it, color, onClick) {
-        const m = L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: '#0b0d12', fillColor: color, fillOpacity: 1 })
-          .bindTooltip(esc(it.name)).on('click', onClick).addTo(layer);
-        return { remove: () => layer.removeLayer(m), sel: on => { m.setStyle({ radius: on ? 11 : 7, color: on ? '#fff' : '#0b0d12' }); if (on) { m.bringToFront(); m.openTooltip(); } }, pan: () => map.panTo(m.getLatLng()) };
+      area(w, r) { show(noun + ' near ' + ll(w.lat, w.lon), zoomFor(r)); },
+      marker(it) {
+        return { remove() {}, sel: on => { if (on) show(it.name + ' ' + ll(it.lat, it.lon), 17); }, pan() {} };
       },
     };
   }
@@ -209,9 +205,9 @@ window.NEARBY = (() => {
       if (map) return;
       if (KEY) {
         try { gl = await loadGoogle(); map = googleMap($('nbMap'), gl.g); mode = 'google'; return; }
-        catch (e) { console.warn('Google Maps unavailable, using OpenStreetMap:', e.message); gl = null; }
+        catch (e) { console.warn('Google Maps API unavailable, using the embedded Google map:', e.message); gl = null; }
       }
-      map = leafletMap($('nbMap')); mode = 'free';
+      map = embedMap($('nbMap'), cfg.mapQuery || (cfg.kind === 'food' ? 'restaurants' : 'hotels')); mode = 'free';
     }
 
     async function load() {
@@ -246,7 +242,7 @@ window.NEARBY = (() => {
       });
       items = fromG.concat(fromOsm.filter(o => !used.has(o.id)));
       items.forEach(it => { it.km = dist(where, it); cfg.enrich && cfg.enrich(it); });
-      $('nbSource').innerHTML = fromG.length ? 'Ratings, photos and hours from <b>Google</b>; more places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.' : '';
+      $('nbSource').innerHTML = fromG.length ? 'Ratings, photos and hours from <b>Google</b>; more places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.' : 'Map by <b>Google</b>. Tap a place in the list to see it on the map.';
       // the town most of these places list in their address (better than a district name for booking sites)
       const tc = {}; items.forEach(it => { const c = it.t['addr:city'] || (it.g && it.g.address ? (it.g.address.split(',').slice(-3, -2)[0] || '').replace(/\d+/g, '').trim() : ''); if (c) tc[c] = (tc[c] || 0) + 1; });
       const best = Object.entries(tc).sort((a, b) => b[1] - a[1])[0]; if (best && best[1] >= 2) where.town = best[0];
