@@ -41,7 +41,7 @@ window.NEARBY = (() => {
     try {
       const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en&lat=${lat}&lon=${lon}`)).json();
       const a = j.address || {};
-      return (townCache[k] = a.city || a.town || a.village || a.municipality || a.county || a.state_district || '');
+      return (townCache[k] = a.city || a.town || a.village || a.municipality || '');
     } catch (e) { return ''; }
   }
 
@@ -154,7 +154,7 @@ window.NEARBY = (() => {
   // ---------- the page ----------
   function start(cfg) {
     const XY = window.SKM_XY || {}, P = SKM.PLACES;
-    let where = null, items = [], map = null, gl = null, markers = {}, selId = null, loadNo = 0, mode = 'free';
+    let where = null, items = [], map = null, gl = null, markers = {}, selId = null, loadNo = 0, mode = 'free', loading = false;
 
     // where: state + place, search, trip stops, near me
     const stateSel = $('nbState'), placeSel = $('nbPlace');
@@ -201,7 +201,7 @@ window.NEARBY = (() => {
       where = w; try { sessionStorage.setItem('nb-where-' + cfg.kind, JSON.stringify(w)); } catch (e) {}
       $('nbWhere').innerHTML = `<b>${esc(w.name)}</b>${w.sub ? ' · ' + esc(w.sub) : ''}`;
       load();
-      if (cfg.onWhere) { w.town = await townAt(w.lat, w.lon); if (where === w) cfg.onWhere(w); }
+      if (cfg.onWhere) { const t = await townAt(w.lat, w.lon); if (!w.town) w.town = t; if (where === w && !loading) cfg.onWhere(w); }
     }
     const status = msg => { $('nbStatus').innerHTML = msg; };
 
@@ -215,7 +215,7 @@ window.NEARBY = (() => {
     }
 
     async function load() {
-      const my = ++loadNo, r = +$('nbRadius').value;
+      const my = ++loadNo, r = +$('nbRadius').value; loading = true; items = [];
       status(`<span class="spin"></span> Looking for ${cfg.noun} within ${r} km of ${esc(where.name)}…`);
       $('nbList').innerHTML = '';
       await ensureMap(); if (my !== loadNo) return;
@@ -226,6 +226,7 @@ window.NEARBY = (() => {
         gl ? googleSearch(gl, cfg.google.requests, cfg.google.fields, { lat: where.lat, lng: where.lon }, r * 1000) : Promise.resolve([]),
       ]);
       if (my !== loadNo) return;
+      loading = false;
       if (osm.status === 'rejected' && (goo.status === 'rejected' || !gl)) {
         status(`The map data service is busy right now. <button type="button" class="linkbtn" id="nbRetry">Try again</button>`);
         $('nbRetry').onclick = load; return;
@@ -246,12 +247,16 @@ window.NEARBY = (() => {
       items = fromG.concat(fromOsm.filter(o => !used.has(o.id)));
       items.forEach(it => { it.km = dist(where, it); cfg.enrich && cfg.enrich(it); });
       $('nbSource').innerHTML = fromG.length ? 'Ratings, photos and hours from <b>Google</b>; more places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.' : '';
+      // the town most of these places list in their address (better than a district name for booking sites)
+      const tc = {}; items.forEach(it => { const c = it.t['addr:city'] || (it.g && it.g.address ? (it.g.address.split(',').slice(-3, -2)[0] || '').replace(/\d+/g, '').trim() : ''); if (c) tc[c] = (tc[c] || 0) + 1; });
+      const best = Object.entries(tc).sort((a, b) => b[1] - a[1])[0]; if (best && best[1] >= 2) where.town = best[0];
       cfg.onData && cfg.onData(items, !!fromG.length);
+      if (cfg.onWhere && where.town) cfg.onWhere(where);
       render();
     }
 
     function render() {
-      if (!where) return;
+      if (!where || loading) return;
       if (!items.length) { status(`No ${cfg.noun} found within ${$('nbRadius').value} km. Try a bigger distance.`); $('nbList').innerHTML = ''; return; }
       const shown = cfg.filter(items).sort(cfg.sort());
       status(`<b>${shown.length}</b> of ${items.length} ${cfg.noun} within ${$('nbRadius').value} km of ${esc(where.name)}`);
