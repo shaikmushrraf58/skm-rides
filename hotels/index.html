@@ -202,9 +202,9 @@
         <div class="acts">
           ${it.web ? `<a class="btn sm red" target="_blank" rel="noopener" href="${esc(it.web)}">Hotel website</a>` : ''}
           <a class="btn sm${it.web ? '' : ' red'}" target="_blank" rel="noopener" href="${esc(booking(q))}">Booking.com</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('agoda.com', it.name, town))}" title="Find ${esc(it.name)} on Agoda">Agoda</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('makemytrip.com', it.name, town))}" title="Find ${esc(it.name)} on MakeMyTrip">MakeMyTrip</a>
-          <a class="btn sm" target="_blank" rel="noopener" href="${esc(findOn('goibibo.com', it.name, town))}" title="Find ${esc(it.name)} on Goibibo">Goibibo</a>
+          <a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(findOn('agoda.com', it.name, town))}" title="Find ${esc(it.name)} on Agoda">Agoda</a>
+          <a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(findOn('makemytrip.com', it.name, town))}" title="Find ${esc(it.name)} on MakeMyTrip">MakeMyTrip</a>
+          <a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(findOn('goibibo.com', it.name, town))}" title="Find ${esc(it.name)} on Goibibo">Goibibo</a>
           <a class="btn sm" target="_blank" rel="noopener" href="${esc(google(q))}">Google prices</a>
           <a class="btn sm" target="_blank" rel="noopener" href="${esc(maps)}">Map &amp; reviews</a>
           ${it.ph ? `<a class="btn sm" href="tel:${esc(it.ph.replace(/[^\d+]/g, ''))}">Call</a>` : ''}
