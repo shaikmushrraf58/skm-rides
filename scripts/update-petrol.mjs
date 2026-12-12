@@ -35,7 +35,7 @@ export function parse(html) {
     const name = decode(cells[0]), price = num(cells[1]);
     let change = cells[2] ? num(cells[2]) : 0;
     if (/down|minus|negative|red/i.test(cells[2] || '') && change > 0) change = -change;
-    if (!name || !(price > 50 && price < 250)) continue;
+    if (!name || !/^[A-Za-z][A-Za-z .&()-]{1,60}$/.test(name) || !(price > 50 && price < 250)) continue;   // plain state names only: never save HTML or script from the source page
     states.push({ name, id: IDS[name.toLowerCase()] || '', price: +price.toFixed(2), change: isNaN(change) ? 0 : +change.toFixed(2) });
   }
   if (states.length < 30) throw new Error(`only ${states.length} states parsed`);
