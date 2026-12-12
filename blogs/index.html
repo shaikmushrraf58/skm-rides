@@ -69,11 +69,12 @@
 <nav class="nav">
   <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
   <ul>
-    <li class="hide-sm"><a href="/">Home</a></li>
+    <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
     <li><a href="/map/">Map</a></li>
     <li><a href="/states/">States</a></li>
     <li><a href="/blogs/" class="on">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
   </ul>
 </nav>
 
@@ -248,5 +249,6 @@ function route(){ const s=location.hash.slice(1); const p=POSTS.find(x=>x.slug==
 addEventListener('hashchange',route); route();
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>
