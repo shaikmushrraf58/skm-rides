@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurants · SKM GROUP</title>
+<meta name="description" content="Find pure veg and non-veg restaurants, dhabas and cafés near any place in India, with cuisine, opening hours, maps and reviews.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/nearby.css">
+<style>
+  /* Indian food mark: green square + dot = veg, brown square + triangle = non-veg */
+  .mark{width:16px;height:16px;border:2px solid;border-radius:3px;display:inline-grid;place-items:center;flex:none;background:#fff}
+  .mark.veg{border-color:#1e9e4a}.mark.veg::after{content:"";width:8px;height:8px;border-radius:50%;background:#1e9e4a}
+  .mark.non{border-color:#8b3a1e}.mark.non::after{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #8b3a1e}
+  .tag.veg{background:#123a22;color:#8ff0b0}.tag.non{background:#3a1e12;color:#ffb99a}.tag.opt{background:#2c3312;color:#e1f08f}
+  .hours{font-size:12.5px;color:#c4cad6}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="eyebrow">Hungry rider</div>
+  <h1>Restaurants</h1>
+  <p class="lead">Pick a place and find restaurants, dhabas and cafés around it. Filter by pure veg or non-veg, cuisine and more, then open any place in Google Maps for photos, reviews and directions.</p>
+
+  <div class="finder">
+    <div class="panel">
+      <h3>1 · Where</h3>
+      <label class="lbl" for="nbState">State</label>
+      <select class="fld" id="nbState"><option value="">Choose a state…</option></select>
+      <label class="lbl" for="nbPlace">Place</label>
+      <select class="fld" id="nbPlace" disabled><option value="">Choose a place…</option></select>
+      <label class="lbl" for="nbQ">Or search any town</label>
+      <form class="srch" id="nbSearch"><input class="fld" id="nbQ" type="search" placeholder="e.g. Murthal, Manali, Madurai"><button class="btn red" type="submit">Go</button></form>
+      <div class="chips" id="nbResults"></div>
+      <div id="nbTrip" hidden><label class="lbl">Stops from your trip planner</label><div class="chips" id="nbTripChips"></div></div>
+      <div style="display:flex;gap:10px;align-items:end;margin-top:12px">
+        <button class="btn" type="button" id="nbNear">📍 Near me</button>
+        <label style="flex:1"><span class="lbl" style="margin-top:0">Within</span>
+          <select class="fld" id="nbRadius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option><option value="10">10 km</option></select></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2 · Veg or non-veg</h3>
+      <div class="chips" id="diet"></div>
+      <p class="note" style="margin-top:10px">Marked from each place's listed diet, name and cuisine. Many places aren't marked yet, so "Not sure" ones are shown under "All". Check the menu on Google Maps when it matters.</p>
+      <span class="lbl">Type</span>
+      <div class="chips" id="types"></div>
+    </div>
+
+    <div class="panel">
+      <h3>3 · Options</h3>
+      <label><span class="lbl" style="margin-top:0">Cuisine</span><select class="fld" id="cuisine"><option value="">Any cuisine</option></select></label>
+      <span class="lbl">Show only</span>
+      <label class="tog"><input type="checkbox" id="fHours"> Opening hours listed</label>
+      <label class="tog"><input type="checkbox" id="fDelivery"> Home delivery</label>
+      <label class="tog"><input type="checkbox" id="fOutdoor"> Outdoor seating</label>
+      <label class="tog"><input type="checkbox" id="fAc"> Air conditioned</label>
+      <label class="tog"><input type="checkbox" id="fPhone"> Has a phone number</label>
+      <label><span class="lbl">Sort by</span><select class="fld" id="sort"><option value="near">Nearest first</option><option value="az">Name A–Z</option></select></label>
+    </div>
+  </div>
+
+  <div class="where"><span class="lbl">Showing</span><span id="nbWhere" class="hint">Choose a place above to see restaurants.</span></div>
+  <div class="status" id="nbStatus"></div>
+  <div class="results">
+    <div id="nbMap" role="region" aria-label="Map of restaurants"></div>
+    <div id="nbList"><p class="empty">Restaurants will appear here.</p></div>
+  </div>
+  <p class="note">Restaurant names, locations and details come from OpenStreetMap and are added by volunteers, so some places may be missing or out of date. Open a place in Google Maps to see current reviews, photos and timings.</p>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Restaurant data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/assets/places.js"></script>
+<script src="/assets/coords.js"></script>
+<script src="/assets/nearby.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), esc = NEARBY.esc;
+  const KEY = 'skm-food-opts';
+  let o = { diet: 'all', types: ['restaurant', 'cafe', 'fast'], cuisine: '', hours: false, delivery: false, outdoor: false, ac: false, phone: false, sort: 'near' };
+  try { Object.assign(o, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+
+  // ---- veg / non-veg detection ----
+  const PURE_NAME = /\b(pure veg|shuddh|shudh|vegetarian|vaishno|sattvik|satvik|jain|udupi|udipi|bhavan|bhavna|sagar ratna|saravana|annapoorna|annapurna|haldiram|bikanervala|adyar ananda|vasudev adiga|rameshwaram cafe|brahmin|mtr\b|govinda|iskcon)\b/i;
+  const NON_NAME = /\b(non[- ]?veg|chicken|biryani|biriyani|kebab|kabab|tikka|tandoori|mutton|fish|seafood|meat|military hotel|bbq|barbeque|barbecue|grill|kfc|mcdonald|burger king|wendy|arsalan|behrouz|karim|nihari)\b/i;
+  const NON_CUISINE = /(chicken|kebab|seafood|fish|barbecue|bbq|steak|meat|mughlai|biryani|wings|hyderabadi|chettinad|tibetan|korean|japanese|sushi|thai|burger)/i;
+  function diet(t) {
+    const v = (t['diet:vegetarian'] || '').toLowerCase(), nv = (t['diet:non-vegetarian'] || t['diet:meat'] || '').toLowerCase();
+    const name = (t.name || '') + ' ' + (t['name:en'] || ''), cu = t.cuisine || '';
+    if (v === 'only' || t['diet:vegan'] === 'only') return 'veg';
+    if (v === 'no' || nv === 'yes' || nv === 'only') return 'non';
+    if (/non[- ]?veg/i.test(name)) return 'non';
+    if (PURE_NAME.test(name) && !NON_NAME.test(name)) return 'veg';
+    if (NON_NAME.test(name) || NON_CUISINE.test(cu)) return v === 'yes' ? 'mix' : 'non';
+    if (v === 'yes') return 'opt';
+    return '';
+  }
+  const DIETS = [['all', 'All'], ['veg', 'Pure veg'], ['opt', 'Veg options'], ['non', 'Non-veg'], ['unk', 'Not sure']];
+  const TYPES = [['restaurant', 'Restaurants & dhabas'], ['cafe', 'Cafés & tea'], ['fast', 'Fast food & snacks']];
+  const typeOf = t => t.amenity === 'cafe' ? 'cafe' : /^(fast_food|food_court|ice_cream)$/.test(t.amenity) ? 'fast' : 'restaurant';
+  const CU_NAMES = { regional: 'Regional', indian: 'Indian', north_indian: 'North Indian', south_indian: 'South Indian', coffee_shop: 'Coffee', tea: 'Tea', chinese: 'Chinese', pizza: 'Pizza', burger: 'Burgers', sandwich: 'Sandwiches', asian: 'Asian', italian: 'Italian', chicken: 'Chicken', ice_cream: 'Ice cream', juice: 'Juice', tibetan: 'Tibetan', punjabi: 'Punjabi', bengali: 'Bengali', kerala: 'Kerala', seafood: 'Seafood', biryani: 'Biryani', japanese: 'Japanese', korean: 'Korean', thai: 'Thai', continental: 'Continental', american: 'American', bakery: 'Bakery', cake: 'Cakes', sweets: 'Sweets', street_food: 'Street food' };
+  const cuName = c => CU_NAMES[c] || c.replace(/_/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+  const cuisines = t => (t.cuisine || '').split(/[;,]/).map(s => s.trim().toLowerCase()).filter(Boolean);
+
+  function drawChips(id, list, isOn, onClick, counts) {
+    $(id).innerHTML = list.map(([k, l]) => `<button type="button" class="chip${isOn(k) ? ' on' : ''}" data-k="${k}">${l}${counts ? ` <small>${counts[k] || 0} found</small>` : ''}</button>`).join('');
+    $(id).querySelectorAll('.chip').forEach(b => b.onclick = () => onClick(b.dataset.k));
+  }
+  let counts = null, tcounts = null;
+  const drawDiet = () => drawChips('diet', DIETS, k => o.diet === k, k => { o.diet = k; drawDiet(); refilter(); }, counts);
+  const drawTypes = () => drawChips('types', TYPES, k => o.types.includes(k), k => { o.types = o.types.includes(k) ? o.types.filter(x => x !== k) : o.types.concat(k); drawTypes(); refilter(); }, tcounts);
+  drawDiet(); drawTypes();
+  [['fHours', 'hours'], ['fDelivery', 'delivery'], ['fOutdoor', 'outdoor'], ['fAc', 'ac'], ['fPhone', 'phone']].forEach(([id, k]) => { $(id).checked = o[k]; $(id).onchange = () => { o[k] = $(id).checked; refilter(); }; });
+  $('sort').value = o.sort; $('sort').onchange = () => { o.sort = $('sort').value; refilter(); };
+  $('cuisine').onchange = () => { o.cuisine = $('cuisine').value; refilter(); };
+
+  let api;
+  function refilter() { save(); api && api.render(); }
+  const dietOk = it => o.diet === 'all' || (o.diet === 'unk' ? !it.diet : o.diet === 'opt' ? (it.diet === 'opt' || it.diet === 'veg' || it.diet === 'mix') : o.diet === 'non' ? (it.diet === 'non' || it.diet === 'mix') : it.diet === o.diet);
+  const yes = v => v && v !== 'no';
+  const phone = t => (t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(';')[0].trim();
+  const site = t => { const w = t.website || t['contact:website'] || t['contact:facebook'] || t['contact:instagram']; return w ? (/^https?:\/\//i.test(w) ? w : 'https://' + w) : ''; };
+
+  api = NEARBY.start({
+    kind: 'food', noun: 'places to eat',
+    query: (lat, lon, r) => `[out:json][timeout:25];nwr["amenity"~"^(restaurant|cafe|fast_food|food_court|ice_cream)$"](around:${r},${lat},${lon});out center tags 600;`,
+    enrich: it => { it.type = typeOf(it.t); it.diet = diet(it.t); it.cu = cuisines(it.t); it.ph = phone(it.t); it.web = site(it.t); it.dhaba = /dhaba/i.test(it.name); },
+    onData: items => {
+      const n = f => items.filter(f).length;
+      counts = { all: items.length, veg: n(i => i.diet === 'veg'), opt: n(i => /^(veg|opt|mix)$/.test(i.diet)), non: n(i => /^(non|mix)$/.test(i.diet)), unk: n(i => !i.diet) };
+      tcounts = {}; items.forEach(i => tcounts[i.type] = (tcounts[i.type] || 0) + 1);
+      drawDiet(); drawTypes();
+      const cc = {}; items.forEach(i => i.cu.forEach(c => cc[c] = (cc[c] || 0) + 1));
+      $('cuisine').innerHTML = '<option value="">Any cuisine</option>' + Object.entries(cc).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}">${esc(cuName(c))} (${n})</option>`).join('');
+      if (!cc[o.cuisine]) o.cuisine = ''; $('cuisine').value = o.cuisine;
+    },
+    filter: items => items.filter(i => dietOk(i) && o.types.includes(i.type) && (!o.cuisine || i.cu.includes(o.cuisine))
+      && (!o.hours || i.t.opening_hours) && (!o.delivery || yes(i.t.delivery)) && (!o.outdoor || yes(i.t.outdoor_seating)) && (!o.ac || yes(i.t.air_conditioning)) && (!o.phone || i.ph)),
+    sort: () => o.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => a.km - b.km,
+    markerStyle: it => ({ fillColor: it.diet === 'veg' ? '#2fbf5f' : (it.diet === 'non' || it.diet === 'mix') ? '#c0582f' : it.diet === 'opt' ? '#c8d84a' : '#9aa3b2' }),
+    card: (it, d) => {
+      const t = it.t, town = (api.where && api.where.name !== 'Near you') ? api.where.name : '';
+      const badge = it.diet === 'veg' ? '<span class="mark veg" title="Pure veg"></span>' : (it.diet === 'non' || it.diet === 'mix') ? '<span class="mark non" title="Serves non-veg"></span>' : '';
+      const dtag = it.diet === 'veg' ? '<span class="tag veg">Pure veg</span>' : it.diet === 'mix' ? '<span class="tag non">Veg &amp; non-veg</span>' : it.diet === 'non' ? '<span class="tag non">Non-veg</span>' : it.diet === 'opt' ? '<span class="tag opt">Veg options</span>' : '<span class="tag">Veg / non-veg not known</span>';
+      const kind = it.dhaba ? 'Dhaba' : it.type === 'cafe' ? 'Café' : it.type === 'fast' ? 'Fast food' : 'Restaurant';
+      const extras = [yes(t.delivery) && 'Delivery', yes(t.takeaway) && 'Takeaway', yes(t.outdoor_seating) && 'Outdoor seating', yes(t.air_conditioning) && 'AC'].filter(Boolean);
+      const q = it.name + (t['addr:street'] ? ', ' + t['addr:street'] : '') + (town ? ', ' + town : '');
+      return `<h4>${badge}${esc(it.name)}</h4>
+        <div class="meta">${dtag}<span class="tag">${kind}</span>${it.cu.slice(0, 3).map(c => `<span>${esc(cuName(c))}</span>`).join(' · ')}<span>${d} away</span></div>
+        ${t.opening_hours ? `<div class="hours">🕒 ${esc(t.opening_hours.replace(/;\s*/g, ' · '))}</div>` : ''}
+        ${extras.length ? `<div class="hours">${extras.join(' · ')}</div>` : ''}
+        <div class="acts">
+          <a class="btn sm red" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Reviews &amp; photos</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lon}">Directions</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?${new URLSearchParams({ q: q + ' menu zomato' })}">Menu</a>
+          ${it.web ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(it.web)}">Website</a>` : ''}
+          ${it.ph ? `<a class="btn sm" href="tel:${esc(it.ph.replace(/[^\d+]/g, ''))}">Call</a>` : ''}
+        </div>`;
+    },
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
