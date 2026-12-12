@@ -29,7 +29,8 @@
   .nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;align-items:center}
   .nav ul a{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;
             text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.4);opacity:.9}
-  .nav ul a:hover{opacity:1;color:#fff}
+  .nav ul a:hover,.nav ul a.on{opacity:1;color:#fff}
+  .nav ul a.on{border-bottom:2px solid var(--red)}
   @media (max-width:720px){.nav ul li.hide-sm{display:none}.nav ul{gap:10px}.nav ul a{font-size:14px}.logo{font-size:20px}.logo img{height:30px}}
 
   /* ---------- RIDE: a 2D world of real photos/videos, moved sideways and down by scroll ---------- */
@@ -189,14 +190,14 @@
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#ride"><img src="SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
   <ul>
-    <li class="hide-sm"><a href="#ride">Ride</a></li>
+    <li class="keep"><a href="/" class="on">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
     <li><a href="/map/">Map</a></li>
     <li><a href="/states/">States</a></li>
     <li><a href="/blogs/">Blogs</a></li>
-    <li class="hide-sm"><a href="#contact">Contact</a></li>
+    <li><a href="/about/">About Us</a></li>
   </ul>
 </nav>
 
@@ -706,5 +707,6 @@ el('credits').innerHTML=STOPS.flatMap(s=>[s.credit,s.credit2].filter(Boolean)).m
   `<li>${t} — ${a}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${l}</a> (Wikimedia Commons)</li>`).join('')
   +'<li>Map of India — <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a>, CC BY 4.0. Place photos and descriptions from Wikipedia.</li>';
 </script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>
