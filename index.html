@@ -285,6 +285,7 @@ section{position:relative}
 .vcard b{font:500 18px var(--serif);display:block}
 .vcard span{font-size:13px;color:var(--muted)}
 .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.soon{opacity:.55;cursor:default;pointer-events:none}.f-grid ul a.soon{font-style:italic}
 @media (max-width:820px){.v-grid{grid-template-columns:1fr;grid-template-rows:300px 200px 200px}.vtile:first-child{grid-row:auto}.yt{grid-template-columns:1fr}}
 
 /* ABOUT */
@@ -993,10 +994,13 @@ const CLIPS=[['a/a8','Panorama_of_Pangong_lake,_Ladakh,_3.webm','Destination cin
 $('#vGrid').innerHTML=CLIPS.map(c=>`<div class="vtile"><video muted loop playsinline preload="none" data-src="${vurl(c[0],c[1])}" aria-label="${c[3]}"></video><div><small>${c[2]}</small><b>${c[3]}</b></div></div>`).join('');
 const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 document.querySelectorAll('#vGrid video').forEach(v=>vIO.observe(v));
-$('#videoGrid').innerHTML=VIDEOS.map(v=>{const href=v.id?`https://www.youtube.com/watch?v=${v.id}`:LINKS.youtube;
+$('#videoGrid').innerHTML=VIDEOS.map(v=>{const href=v.id?`https://www.youtube.com/watch?v=${v.id}`:(/^https?:/.test(LINKS.youtube)?LINKS.youtube:'');
   const th=v.id?`<div class="ph ok" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')"></div>`:ph(v.photo,400);
-  return `<a class="vcard" href="${href}" target="_blank" rel="noopener">${th}<div><b>${esc(v.title)}</b><span>${v.id?'Watch on YouTube':esc(v.note)}</span></div></a>`}).join('');
-['','2','3'].forEach(s=>{$('#ytLink'+s).href=LINKS.youtube;$('#igLink'+s).href=LINKS.instagram});
+  const inner=`${th}<div><b>${esc(v.title)}</b><span>${v.id?'Watch on YouTube':esc(v.note||'Coming soon')}</span></div>`;
+  return href?`<a class="vcard" href="${href}" target="_blank" rel="noopener">${inner}</a>`:`<div class="vcard soon">${inner}</div>`}).join('');
+const real=u=>/^https?:\/\//.test(u||'');
+[['yt',LINKS.youtube,'YouTube'],['ig',LINKS.instagram,'Instagram']].forEach(([k,u,n])=>['','2','3'].forEach(s=>{const a=$('#'+k+'Link'+s);if(!a)return;
+  if(real(u)){a.href=u}else{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('aria-disabled','true');a.classList.add('soon');a.textContent=n+' · Coming soon'}}));
 
 /* ---------- LADAKH FINALE ---------- */
 (function(){const bg=$('#ladBg');bg.innerHTML=ph('Pangong Tso',1920)+`<video muted loop playsinline preload="none" data-src="${vurl('a/a8','Panorama_of_Pangong_lake,_Ladakh,_3.webm','1080p.vp9.webm')}"></video>`;
