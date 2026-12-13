@@ -80,19 +80,14 @@ section{position:relative}
   background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.42) 42%,rgba(0,0,0,.08) 72%),linear-gradient(0deg,rgba(11,11,12,.96) 0%,rgba(11,11,12,.55) 22%,transparent 46%)}
 .road{position:absolute;left:0;right:0;bottom:0;height:var(--roadH,31%);z-index:2;pointer-events:none}
 .lay{position:absolute;left:0;bottom:0;width:calc(100% + var(--tw));height:100%;background-repeat:repeat-x;background-position:0 100%;will-change:transform}
-.lay.far{height:118%;bottom:52%;opacity:.55}
-.lay.mid{height:70%;bottom:34%;opacity:.9}
 .lay.post{height:34%;bottom:26%}
 .lay.tar{height:30%;bottom:0}
-.bike{position:absolute;z-index:3;left:var(--bikeX,8%);bottom:calc(var(--roadH,31%) * .08);width:var(--bikeW,clamp(250px,36vw,500px));aspect-ratio:850/516;pointer-events:none}
-.bike img{position:absolute;display:block;user-select:none}
-.bike .wh{will-change:transform;height:auto;aspect-ratio:1}
-.bike .wh.r{left:6.529%;top:51.066%;width:29.176%}
-.bike .wh.f{left:69.941%;top:50.291%;width:29.647%}
-.bike .chassis{position:absolute;inset:0;transform-origin:21.1% 75.1%;will-change:transform}
-.bike .chassis img{inset:0;width:100%;height:100%}
+.bike{position:absolute;z-index:3;left:var(--bikeX,8%);bottom:calc(var(--roadH,31%) * .08);width:var(--bikeW,clamp(250px,36vw,500px));aspect-ratio:760/462;pointer-events:none}
+.bike .chassis{position:absolute;inset:0;transform-origin:20% 76%;will-change:transform}
+.bike .chassis img,.bike .chassis canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;transition:opacity .6s}
+.bike .chassis canvas{opacity:0}.bike.vid .chassis canvas{opacity:1}.bike.vid .chassis img{opacity:0}
 .bike .shadow{position:absolute;left:3%;right:1%;bottom:-3.5%;height:7%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));}
-.bike .beam{position:absolute;left:76.5%;top:27%;width:130%;height:70%;transform:translateY(-50%);pointer-events:none;
+.bike .beam{position:absolute;left:73.7%;top:26%;width:130%;height:70%;transform:translateY(-50%);pointer-events:none;
   background:linear-gradient(90deg,rgba(255,244,214,.6),rgba(255,244,214,0) 85%);clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);opacity:0;transition:opacity 1.2s}
 .scene.lit .bike .beam{opacity:.5}
 .bike.idle .chassis{animation:idle .09s linear infinite alternate}
@@ -299,11 +294,7 @@ body.dest-open{overflow:hidden}
   </div>
   <div class="shade"></div>
   <div class="road" aria-hidden="true"></div>
-  <div class="bike" aria-hidden="true"><div class="shadow"></div>
-    <img class="wh r" alt="" decoding="async" src="/assets/bike-wheel-r.webp" width="222" height="222">
-    <img class="wh f" alt="" decoding="async" src="/assets/bike-wheel-f.webp" width="225" height="225">
-    <div class="chassis"><img alt="" decoding="async" src="/assets/bike-body.webp" width="760" height="461"></div>
-    <div class="beam"></div></div>
+  <div class="bike" aria-hidden="true"><div class="shadow"></div><div class="chassis"><img alt="" decoding="async" src="/assets/bike-poster.webp" width="760" height="462"><canvas width="760" height="462"></canvas></div><div class="beam"></div></div>
   <div class="hero-in">
     <div class="tagline">ONE INDIA <i>·</i> 36 DESTINATIONS <i>·</i> INFINITE STORIES</div>
     <h1>Ride through India. <b>Every state, one road.</b></h1>
@@ -482,19 +473,39 @@ const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
 /* ---------- road layers (tiny inline SVG tiles, moved with transforms) ---------- */
 const svgURL=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 const TILES={
- far:{w:1400,h:220,s:`<svg xmlns='${NS}' width='1400' height='220' viewBox='0 0 1400 220'><path d='M0 220V150L90 96 160 132 260 52 330 104 420 70 520 128 600 84 700 30 790 98 880 74 980 120 1060 66 1150 108 1240 58 1330 112 1400 150V220Z' fill='#0d0f12' opacity='.85'/><path d='M260 52 282 66 270 70 290 82 330 104 300 92 288 96ZM700 30 724 46 712 50 736 64 790 98 750 80 738 86ZM1240 58 1262 72 1250 76 1272 88 1330 112 1294 96 1280 100Z' fill='#c9ccd2' opacity='.18'/></svg>`},
- mid:{w:1100,h:140,s:`<svg xmlns='${NS}' width='1100' height='140' viewBox='0 0 1100 140'><path d='M0 140V92C70 70 120 84 190 64S320 70 380 88 500 52 580 60 700 96 780 80 900 48 980 62 1060 90 1100 92V140Z' fill='#0a0b0d'/><g fill='#070809'>${Array.from({length:22},(_,k)=>{const x=k*50+((k*37)%23),h=18+((k*53)%26);return `<path d='M${x} ${118-h}l9 ${h*.55}h-5l8 ${h*.45}h-24l8 ${-h*.45}h-5z'/>`}).join('')}</g></svg>`},
  post:{w:900,h:70,s:`<svg xmlns='${NS}' width='900' height='70' viewBox='0 0 900 70'><g><rect x='120' y='22' width='22' height='44' rx='10' fill='#e9e4d8'/><path d='M120 32a11 11 0 0 1 22 0v4h-22z' fill='#ffb300'/><rect x='118' y='64' width='26' height='6' fill='#0a0a0b'/></g><g fill='#d9d4c8'><rect x='430' y='40' width='6' height='26' rx='2'/><rect x='640' y='40' width='6' height='26' rx='2'/><rect x='850' y='40' width='6' height='26' rx='2'/></g><rect x='430' y='44' width='426' height='4' fill='#bfbab0' opacity='.7'/></svg>`},
  tar:{w:480,h:80,s:`<svg xmlns='${NS}' width='480' height='80' viewBox='0 0 480 80'><rect width='480' height='80' fill='#141518'/><rect y='0' width='480' height='3' fill='#2a2b30'/><rect y='8' width='480' height='3' fill='#e9e4d8' opacity='.75'/><rect x='0' y='36' width='150' height='5' fill='#f3ede1' opacity='.9'/><rect y='72' width='480' height='8' fill='#0b0b0c'/><g fill='#1c1d21'><rect x='60' y='20' width='3' height='2'/><rect x='300' y='55' width='4' height='2'/><rect x='410' y='26' width='3' height='2'/><rect x='200' y='62' width='3' height='2'/></g></svg>`}};
-const FACT={far:.05,mid:.2,post:.95,tar:1};
+const FACT={post:.95,tar:1};
 
-/* ---------- motorcycle: photo body + two wheels that really spin (assets/bike-*.webp) ---------- */
-const BIKE_SIZES='(max-width:700px) 86vw, 36vw', WH_SIZES='(max-width:700px) 26vw, 11vw';
-const bikeHTML=()=>`<div class="shadow"></div>
- <img class="wh r" alt="" decoding="async" src="/assets/bike-wheel-r.webp" width="222" height="222">
- <img class="wh f" alt="" decoding="async" src="/assets/bike-wheel-f.webp" width="225" height="225">
- <div class="chassis"><img alt="" decoding="async" src="/assets/bike-body.webp" width="760" height="461"></div>
- <div class="beam"></div>`;
+/* ---------- motorcycle: the bike video (assets/Make_wheels_rotate_video_263eca9f.mp4) with its studio
+   backdrop removed live on a canvas; phones, data-saver and reduced-motion get the still poster ---------- */
+const BIKE_SRC='/assets/Make_wheels_rotate_video_263eca9f.mp4',BW_=760,BH_=462;
+const bikeHTML=()=>`<div class="shadow"></div><div class="chassis"><img alt="" decoding="async" src="/assets/bike-poster.webp" width="760" height="462"><canvas width="760" height="462"></canvas></div><div class="beam"></div>`;
+const BV={rides:new Set(),v:null,M:null,cx:null,on:false,
+  // the clip slowly zooms in: these curves (bike box per frame) hold the bike at one size so the loop is seamless
+  P:[[-0.003186,-0.281411,127.074631],[-0.001894,-0.162659,55.470723],[0.002865,0.296322,1135.482863],[0.001823,0.175208,669.301247]],
+  T0:0.47,T1:3.94,CUT:441,
+  ok(){return !RM&&!LITE&&innerWidth>=900&&!(CONN.effectiveType&&CONN.effectiveType!=='4g')},
+  add(r){this.rides.add(r);r.vcan=r.bike.querySelector('canvas');r.vctx=r.vcan.getContext('2d')},
+  init(){if(this.v||!this.ok())return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=BIKE_SRC;this.v=v;
+    const m=new Image();m.src='/assets/bike-mask.png';m.decode().then(()=>{const c=document.createElement('canvas');c.width=BW_;c.height=BH_;const x=c.getContext('2d');x.drawImage(m,0,0,BW_,BH_);
+      const d=x.getImageData(0,0,BW_,BH_).data,M=new Uint8Array(BW_*BH_);for(let p=0;p<M.length;p++)M[p]=d[p*4];this.M=M}).catch(()=>{});
+    const c=document.createElement('canvas');c.width=BW_;c.height=BH_;this.cx=c.getContext('2d',{willReadFrequently:true});
+    v.addEventListener('loadeddata',()=>{v.currentTime=this.T0;this.loop()},{once:true});v.addEventListener('error',()=>{this.v=null},{once:true})},
+  loop(){const v=this.v,step=(now,meta)=>{this.draw(meta?meta.mediaTime:v.currentTime);if(v.currentTime>=this.T1)v.currentTime=this.T0;req()};
+    const req=()=>'requestVideoFrameCallback' in v?v.requestVideoFrameCallback(step):requestAnimationFrame(()=>step(0,null));req();this.draw(v.currentTime)},
+  draw(t){if(!this.M)return;const vis=[...this.rides].filter(r=>r.visible);if(!vis.length)return;
+    const i=t*24+1,p=k=>(this.P[k][0]*i+this.P[k][1])*i+this.P[k][2],x0=p(0),y0=p(1),x1=p(2),y1=p(3),s=BW_/((x1-x0)*1.06);
+    const x=this.cx;x.setTransform(s,0,0,s,BW_/2-s*(x0+x1)/2,BH_/2-s*(y0+y1)/2);x.drawImage(this.v,0,0);x.setTransform(1,0,0,1,0,0);
+    const im=x.getImageData(0,0,BW_,BH_),d=im.data,M=this.M,cut=this.CUT*BW_,N=BW_*BH_;
+    for(let q=0,j=0;q<N;q++,j+=4){if(q>=cut){d[j+3]=0;continue}
+      const r=d[j],g=d[j+1],b=d[j+2],mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b);
+      let a=mx-mn>=22?1:(236-(r+g+b)/3)/141;if(a<0)a=0;else if(a>1)a=1;const m=M[q]/255;if(m>a)a=m;
+      if(a<.06){d[j+3]=0;continue}if(a<.99){const k=(1-a)*236;d[j]=(r-k)/a;d[j+1]=(g-k)/a;d[j+2]=(b-k)/a}d[j+3]=a*255}
+    for(const r of vis){r.vctx.putImageData(im,0,0);if(!r.vid){r.vid=true;r.bike.classList.add('vid')}}},
+  speed(kmh){const v=this.v;if(!v||!this.M)return;if(kmh<1.5){if(!v.paused)v.pause();return}
+    const pr=Math.max(.3,Math.min(2.5,kmh/70));if(Math.abs(v.playbackRate-pr)>.05)v.playbackRate=pr;if(v.paused)v.play().catch(()=>{})}
+};
 
 /* ---------- speedometer: TFT dashboard (RPM staircase bar, digital speed, gear, ODO, fuel, temp, clock, nav) ---------- */
 const RPM_MAX=12;
@@ -529,11 +540,10 @@ class Ride{
   constructor(root,o={}){this.root=root;this.o=o;this.v=0;this.target=0;this.off=0;this.t=0;this.last=0;this.raf=0;this.visible=false;this.trip=null;this.lastSpd=-1;
     this.odo=ODO0;this.odoT=null;this.fuel=.9;this.temp=.2;this.ign=0;this.pitch=0;this.acc=0;
     const road=root.querySelector('.road');this.lays=[];
-    for(const k of ['far','mid','post','tar']){const T=TILES[k],el=document.createElement('div');el.className='lay '+k;el.style.setProperty('--tw',T.w+'px');
+    for(const k of ['post','tar']){const T=TILES[k],el=document.createElement('div');el.className='lay '+k;el.style.setProperty('--tw',T.w+'px');
       el.style.backgroundImage=svgURL(T.s);road.appendChild(el);this.lays.push({el,k,T})}
     const bk=root.querySelector('.bike');if(!bk.querySelector('.chassis'))bk.innerHTML=bikeHTML();this.bike=bk;
-    this.wheels=[...bk.querySelectorAll('.wh')].map(el=>({el,a:0,r:60}));
-    this.chassis=bk.querySelector('.chassis');
+    this.chassis=bk.querySelector('.chassis');BV.add(this);
     const dash=root.querySelector('.dash');const id='rpmclip'+(++clipN);dash.innerHTML=tftHTML().replace(/CLIP/g,id);
     const q=s=>dash.querySelector(s);
     this.g={tft:q('.tft'),rpm:q('.t-rpm'),clip:q('.cl'),dim:q('.t-spd .dim'),hi:q('.t-spd .hi'),gear:q('.gv'),shift:q('.t-gear small'),odo:q('.odo'),
@@ -544,7 +554,6 @@ class Ride{
     document.addEventListener('visibilitychange',()=>document.hidden?this.sleep():this.wake());
     this.paint(0);}
   measure(){this.layH=this.root.querySelector('.road').getBoundingClientRect().height;
-    for(const w of this.wheels){const r=w.el.getBoundingClientRect().width;w.r=(r||100)/2*.97}
     this.bw=this.bike.getBoundingClientRect().width||400;
     for(const l of this.lays){const hpx=l.el.getBoundingClientRect().height||40;l.tw=l.T.w*hpx/l.T.h;l.el.style.backgroundSize=`${l.tw}px 100%`;l.el.style.setProperty('--tw',l.tw+'px')}}
   ignite(){if(RM)return;this.ign=1.3;this.g.tft.classList.add('chk');this.bike.classList.remove('idle');this.wake(true)}   // key-on: needle sweep + warning lamp check
@@ -576,7 +585,7 @@ class Ride{
   refuel(){if(this.fuel<.35)this.fuel=.95}
   paint(dt){const v=this.v,px=v*(this.layH||200)*.055*dt;   // road speed scales with the scene size
     this.off+=px;for(const l of this.lays){const x=(this.off*FACT[l.k])%l.tw;l.el.style.transform=`translate3d(${-x.toFixed(1)}px,0,0)`}
-    for(const w of this.wheels){w.a=(w.a+px/(2*Math.PI*w.r)*360)%360;w.el.style.transform=`rotate(${w.a.toFixed(1)}deg)`}
+    if(this.visible)BV.speed(v);
     // suspension: speed-dependent road chatter + pitch under acceleration / braking
     const k=this.bw/420,amp=v<1?0:(.3+v*.006)*k,bob=Math.sin(this.t*(9+v*.05))*amp+Math.sin(this.t*23.7)*amp*.35;
     this.pitch=this.pitch*.9+Math.max(-.7,Math.min(.7,-this.acc*.014))*.1;
@@ -616,7 +625,7 @@ function preload(d){const im=new Image();im.sizes='100vw';im.srcset=srcset(d)}
 
 /* ---------- 1 · HERO: engine starts after first paint, then cruises ---------- */
 let hero;
-addEventListener('load',()=>idle(()=>{hero=new Ride($('#top'));hero.where('Spiti Valley','START');
+addEventListener('load',()=>idle(()=>{hero=new Ride($('#top'));setTimeout(()=>BV.init(),1800);hero.where('Spiti Valley','START');
   setTimeout(()=>{hero.ignite();setTimeout(()=>hero.setTarget(64),RM?0:1500)},RM?0:300)}));
 // gentle scroll parallax on the hero photo
 (function(){const im=$('#heroImg');let tk=false;addEventListener('scroll',()=>{if(tk||RM)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY;if(y<innerHeight)im.parentNode.style.transform=`translate3d(0,${(y*.22).toFixed(1)}px,0)`})},{passive:true})})();
@@ -663,7 +672,7 @@ function setAuto(on){J.auto=on;const b=$('#autoBtn');b.setAttribute('aria-presse
   $('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#nextBtn').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('#prevBtn').click()}});
   // build the stage only when the visitor gets close to it
   const st=$('#stage');const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
-    J.bg=bgLayer(st.querySelector('.bg'));J.ride=new Ride(st);setTimeout(()=>J.ride.ignite(),400);J.ride.setOdoTarget(0);J.bg.show(DEST[0]);info(DEST[0]);marks();preload(DEST[1]);
+    J.bg=bgLayer(st.querySelector('.bg'));J.ride=new Ride(st);BV.init();setTimeout(()=>J.ride.ignite(),400);J.ride.setOdoTarget(0);J.bg.show(DEST[0]);info(DEST[0]);marks();preload(DEST[1]);
     new IntersectionObserver(x=>x[0].isIntersecting?J.bg.resume():(J.bg.pause(),setAuto(false)),{threshold:.05}).observe(st);
     if(J.want!==J.cur)setTimeout(()=>go(J.want),300)},{rootMargin:'600px 0px'});io.observe(st);
   // map + details script, fetched once the journey is near
