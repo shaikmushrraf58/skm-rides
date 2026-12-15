@@ -1,11 +1,10 @@
 {
- "checked": "2026-12-14",
- "updated": "2026-12-14",
+ "checked": "2026-12-15",
+ "updated": "2026-12-15",
  "source": "goodreturns.in",
  "source_url": "https://www.goodreturns.in/petrol-price.html",
  "states": [
   {"name":"Andaman & Nicobar","id":"an","price":88.66,"change":0},
-  {"name":"Andhra Pradesh","id":"ap","price":117.51,"change":0},
   {"name":"Arunachal Pradesh","id":"ar","price":97.96,"change":0},
   {"name":"Assam","id":"as","price":105.73,"change":0},
   {"name":"Bihar","id":"br","price":113.37,"change":0},
@@ -27,7 +26,7 @@
   {"name":"Maharashtra","id":"mh","price":111.21,"change":0},
   {"name":"Manipur","id":"mn","price":106.9,"change":0},
   {"name":"Meghalaya","id":"ml","price":102.64,"change":0},
-  {"name":"Mizoram","id":"mz","price":106.96,"change":0},
+  {"name":"Mizoram","id":"mz","price":106.54,"change":-0.42},
   {"name":"Nagaland","id":"nl","price":104.9,"change":0},
   {"name":"Odisha","id":"or","price":108.97,"change":0},
   {"name":"Pondicherry","id":"py","price":103.58,"change":0},
