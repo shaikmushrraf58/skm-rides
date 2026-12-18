@@ -160,13 +160,20 @@ window.NEARBY = (() => {
     const stateSel = $('nbState'), placeSel = $('nbPlace');
     Object.keys(P).filter(id => id !== 'dd').sort((a, b) => P[a][0].localeCompare(P[b][0]))
       .forEach(id => stateSel.insertAdjacentHTML('beforeend', `<option value="${id}">${esc(P[id][0])}</option>`));
-    stateSel.onchange = () => {
+    // every place to ride in the state (assets/ride-places.js); the short must-visit list if that cannot load
+    let opts = [];
+    stateSel.onchange = async () => {
       const id = stateSel.value;
-      placeSel.innerHTML = '<option value="">Choose a place…</option>' + (id ? P[id][3].map(x => { const [t, l] = x.split('|'); return XY[t] ? `<option value="${esc(t)}">${esc(l || t)}</option>` : ''; }).join('') : '');
+      try { if (id && SKM.ride) await SKM.ride(); } catch (e) {}
+      if (id !== stateSel.value) return;
+      opts = !id ? [] : window.SKM_RIDE && SKM_RIDE[id]
+        ? SKM_RIDE[id].filter(p => p[5] != null).map(p => ({ name: p[0], lat: p[5], lon: p[6] }))
+        : P[id][3].map(x => { const [t, l] = x.split('|'); return XY[t] ? { name: l || t, lat: XY[t][0], lon: XY[t][1] } : null; }).filter(Boolean);
+      placeSel.innerHTML = '<option value="">Choose a place…</option>' + opts.map((o, i) => `<option value="${i}">${esc(o.name)}</option>`).join('');
       placeSel.disabled = !id;
     };
-    placeSel.onchange = () => { const t = placeSel.value; if (!t) return; const opt = placeSel.selectedOptions[0];
-      setWhere({ name: opt.textContent, sub: P[stateSel.value][0], lat: XY[t][0], lon: XY[t][1] }); };
+    placeSel.onchange = () => { const o = opts[placeSel.value]; if (!o) return;
+      setWhere({ name: o.name, sub: P[stateSel.value][0], lat: o.lat, lon: o.lon }); };
     try {
       const trip = JSON.parse(localStorage.getItem('skm-custom-trip'));
       if (trip && trip.stops && trip.stops.length) {

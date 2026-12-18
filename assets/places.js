@@ -3,7 +3,8 @@
    A place is a Wikipedia article title, or "Wikipedia title|Label to show". */
 window.SKM = (() => {
 const PLACES = {
- jk:['Jammu & Kashmir and Ladakh','Srinagar · Jammu · Leh','North',['Dal Lake','Gulmarg','Pahalgam','Sonamarg','Pangong Tso','Nubra Valley','Tso Moriri','Khardung La']],
+ jk:['Jammu & Kashmir','Srinagar · Jammu','North',['Dal Lake','Gulmarg','Pahalgam','Sonamarg']],
+ la:['Ladakh','Leh · Kargil','North',['Pangong Tso','Nubra Valley','Tso Moriri','Khardung La']],
  hp:['Himachal Pradesh','Shimla','North',['Spiti Valley','Key Monastery','Chandra Taal|Chandratal','Manali, Himachal Pradesh|Manali','Rohtang Pass','Kinnaur district|Kinnaur','Dharamshala']],
  pb:['Punjab','Chandigarh','North',['Golden Temple','Jallianwala Bagh','Attari–Wagah border ceremony|Wagah Border','Anandpur Sahib']],
  ch:['Chandigarh','Chandigarh','North',['Rock Garden of Chandigarh','Sukhna Lake','Capitol Complex, Chandigarh|Capitol Complex']],
@@ -65,7 +66,7 @@ async function drawMap(box, { onClick, tip, ride = true } = {}) {
   const rideSt = new Set(RIDE.map(r => r[3])), paths = {};
   M.locations.forEach(l => {
     const p = document.createElementNS(NS,'path'); p.setAttribute('d', l.path); p.setAttribute('class','st'); p.setAttribute('tabindex','0');
-    const name = (PLACES[l.id] || [l.name])[0]; p.setAttribute('aria-label', name);
+    const name = l.id === 'jk' ? 'Jammu & Kashmir and Ladakh' : (PLACES[l.id] || [l.name])[0]; p.setAttribute('aria-label', name);
     if (ride && rideSt.has(l.id)) p.classList.add('ride');
     if (onClick) { p.addEventListener('click', () => onClick(l.id, p)); p.addEventListener('keydown', e => { if (e.key==='Enter') onClick(l.id, p); }); }
     if (tip) {
@@ -95,16 +96,32 @@ function drawRoute(svg, pts, { color = '#fff', dash = '7 6', labels = true } = {
   svg.appendChild(g); return g;
 }
 
-/* show a state's capital and must-visit places (with Wikipedia photos) in `el` */
-function showState(el, id) {
+/* the full list of places to ride in every state (assets/ride-places.js) — loaded once, only when needed */
+let rideP = null;
+const ride = () => rideP || (rideP = window.SKM_RIDE ? Promise.resolve(window.SKM_RIDE) : new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = '/assets/ride-places.js?v=20261218'; s.onload = () => ok(window.SKM_RIDE); s.onerror = () => { rideP = null; no(); };
+  document.head.appendChild(s);
+}));
+
+/* show a state's capital and all its places to ride (with photos) in `el`.
+   The map has one shape for Jammu & Kashmir and Ladakh, so `jk` on a map also shows Ladakh (opts.withLadakh). */
+function showState(el, id, opts = {}) {
   const d = PLACES[id]; if (!d) return;
-  const list = d[3].map(x => { const [t, label] = x.split('|'); return { t, label: label || t }; });
-  const onRide = RIDE.filter(r => r[3]===id).map(r => r[0]);
+  const ids = id === 'jk' && opts.withLadakh ? ['jk', 'la'] : [id];
+  const onRide = RIDE.filter(r => ids.includes(r[3])).map(r => r[0]);
+  const title = ids.map(i => PLACES[i][0]).join(' & ');
+  const cap = ids.map(i => PLACES[i][1]).join(' · ');
+  el.innerHTML = `<div class="state"><h3>${title}</h3>
+    <div class="capital">Capital: ${cap} · ${d[2]}${onRide.length ? ` · On our ride: ${onRide.join(', ')}` : ''}</div><div class="rp-box"><p class="hint">Loading places…</p></div></div>`;
+  const box = el.querySelector('.rp-box');
+  ride().then(() => { if (box.isConnected) SKM_RIDE_LIST(box, ids); }).catch(() => showWiki(box, ids));
+}
+/* fallback if the list cannot load: the short must-visit list with Wikipedia photos */
+function showWiki(box, ids) {
+  const list = ids.flatMap(i => PLACES[i][3]).map(x => { const [t, label] = x.split('|'); return { t, label: label || t }; });
   const uid = 'p' + Math.random().toString(36).slice(2,7);
-  el.innerHTML = `<div class="state"><h3>${d[0]}</h3>
-    <div class="capital">Capital: ${d[1]} · ${d[2]}${onRide.length ? ` · On our ride: ${onRide.join(', ')}` : ''}</div>
-    <div class="places">${list.map((p, i) => `<a class="place" id="${uid}${i}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.t.replace(/ /g,'_'))}" target="_blank" rel="noopener">
-      <div class="ph"></div><b>${p.label}</b><span>Loading…</span></a>`).join('')}</div></div>`;
+  box.innerHTML = `<div class="places">${list.map((p, i) => `<a class="place" id="${uid}${i}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.t.replace(/ /g,'_'))}" target="_blank" rel="noopener">
+      <div class="ph"></div><b>${p.label}</b><span>Loading…</span></a>`).join('')}</div>`;
   list.forEach((p, i) => wiki(p.t).then(j => {
     const card = document.getElementById(uid+i); if (!card) return;
     const sp = card.querySelector('span');
@@ -114,6 +131,6 @@ function showState(el, id) {
   }));
 }
 
-return { PLACES, RIDE, map, toMap, drawMap, drawRoute, showState, wiki };
+return { PLACES, RIDE, map, toMap, drawMap, drawRoute, showState, wiki, ride };
 })();
 document.addEventListener('DOMContentLoaded', () => { const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear(); });
