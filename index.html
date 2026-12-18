@@ -716,17 +716,19 @@ function openDest(id,fromHash){const b=byId[id];if(!b)return;const i=b.i,prev=DE
   const h='#/explore/'+id;if(location.hash!==h&&!fromHash){if(pushed)history.replaceState(null,'',h);else{history.pushState(null,'',h);pushed=true}}
   document.title=b.n+' · Ride India · SKM GROUP';
   load('/assets/home-data.js').then(()=>{const d=window.DATA[id];if(!d||!dest.classList.contains('on')||$('#dTitle').textContent!==b.n)return;
-    const more=id==='la'?'jk':id;$('#dCap').textContent='Capital: '+d.cap;
+    const more=id;$('#dCap').textContent='Capital: '+d.cap;
     $('#dBody').innerHTML=`<div class="eyebrow">Signature destinations</div>
     <div class="d-see">${d.see.map(s=>{const [t,l]=s.split('|');return `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">${esc(l||t)} ↗</a>`}).join('')}</div>
+    <div id="dRide"></div>
     <div class="d-cols">
       <div><h3>Famous food</h3>${list(d.food)}</div><div><h3>Festivals</h3>${list(d.fest)}</div><div><h3>Historical landmarks</h3>${list(d.land)}</div>
       <div><h3>Nature &amp; adventure</h3>${list(d.nat)}</div>
       <div><h3>Local culture</h3><ul><li>Languages: ${esc(d.lang)}</li><li>Dress: ${esc(d.dress)}</li><li>Dance &amp; music: ${esc(d.dance)}</li><li>Crafts: ${esc(d.craft)}</li></ul></div>
-      <div><h3>Plan it</h3><ul><li><a href="/states/#${more}">More places in ${esc(b.n)} →</a></li><li><a href="/planner/">Build a trip →</a></li><li><a href="/permits/">Permits &amp; documents →</a></li><li><a href="/hotels/">Stays nearby →</a></li></ul></div>
+      <div><h3>Plan it</h3><ul><li><a href="/states/#${more}">${esc(b.n)} on the States page →</a></li><li><a href="/planner/">Build a trip →</a></li><li><a href="/permits/">Permits &amp; documents →</a></li><li><a href="/hotels/">Stays nearby →</a></li></ul></div>
     </div>
     <div class="d-nav"><div class="btns">${prev?`<button class="btn" data-go2="${prev.id}">← ${pad(i)} ${esc(prev.n)}</button>`:''}${next?`<button class="btn solid" data-go2="${next.id}">${pad(i+2)} ${esc(next.n)} →</button>`:''}</div>
-      <button class="btn" data-ride="${i}">Ride here on the journey →</button></div>`}).catch(()=>{$('#dBody').innerHTML='<p class="d-wait">Details could not load. Please check your connection and try again.</p>'})}
+      <button class="btn" data-ride="${i}">Ride here on the journey →</button></div>`;
+    load('/assets/ride-places.js?v=20261218').then(()=>{const el=$('#dRide');if(el&&window.SKM_RIDE_LIST)SKM_RIDE_LIST(el,id)}).catch(()=>{})}).catch(()=>{$('#dBody').innerHTML='<p class="d-wait">Details could not load. Please check your connection and try again.</p>'})}
 function closeDest(noHist){if(!dest.classList.contains('on'))return;dest.classList.remove('on');document.body.classList.remove('dest-open');document.title='SKM GROUP · Ride India — 28 States. 8 Union Territories. One Journey.';
   if(!noHist){if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname)}pushed=false;if(lastFocus)lastFocus.focus({preventScroll:true})}
 dest.addEventListener('click',e=>{if(e.target.closest('#dClose'))closeDest();const g=e.target.closest('[data-go2]');if(g)openDest(g.dataset.go2);
