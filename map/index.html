@@ -60,7 +60,7 @@
   let sel = null;
   const pick = (id, path) => {
     if (sel) sel.classList.remove('sel'); sel = path; path.classList.add('sel');
-    SKM.showState(detail, id); history.replaceState(null, '', '#'+id);
+    SKM.showState(detail, id, { withLadakh: true }); history.replaceState(null, '', '#'+id);
     if (innerWidth < 900) detail.scrollIntoView({ behavior:'smooth', block:'start' });
   };
   const m = await SKM.drawMap(document.getElementById('imap'), { onClick: pick, tip: document.getElementById('tip') });
