@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>States of India · SKM GROUP</title>
-<meta name="description" content="All states and union territories of India, with the famous places you must visit in each.">
+<meta name="description" content="All 28 states and 8 union territories of India, with 1,150 places to ride to — photos, districts and why each one is worth the ride.">
 <link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,8 +45,8 @@
 <main class="wrap">
   <div class="eyebrow">Explore India</div>
   <h1>States</h1>
-  <p class="lead">All 28 states and 8 union territories. Tap any of them to see the famous places you must visit there.</p>
-  <input class="search" id="q" type="search" placeholder="Search a state or a place, e.g. Kerala or Hampi" aria-label="Search states">
+  <p class="lead">All 28 states and 8 union territories. Tap any of them to see every place worth riding to there — 1,150 places in all, each with a photo.</p>
+  <input class="search" id="q" type="search" placeholder="Search a state or a place, e.g. Kerala, Hampi or Zuluk" aria-label="Search states">
   <div class="chips" id="regions"></div>
   <div class="panel" id="detail"></div>
   <div class="grid" id="grid"></div>
@@ -65,6 +65,10 @@
 
   const M = await SKM.map;
   const shapes = {}; if (M) M.locations.forEach(l => shapes[l.id] = l.path);
+  // the map draws Ladakh inside Jammu & Kashmir, so Ladakh's own outline is kept here
+  shapes.la = 'M310,175 305,175 303,173 297,164 288,153 282,151 280,148 280,144 277,142 273,136 272,134 267,134 261,127 251,122 250,118 248,116 249,112 245,108 242,107 238,108 235,106 228,106 222,102 214,101 217,101 219,98 223,98 223,92 220,88 216,90 212,91 196,82 194,83 193,77 196,73 196,71 191,69 183,69 174,62 175,57 173,56 167,57 166,56 159,58 154,54 156,50 154,48 156,40 162,38 166,34 165,32 169,31 173,25 174,22 184,19 193,22 197,21 199,18 194,16 193,12 199,13 205,17 208,15 209,13 212,13 218,9 221,9 223,7 227,5 228,8 232,8 235,13 238,10 241,11 244,7 249,6 249,9 252,10 253,17 258,19 263,26 269,30 274,31 280,36 283,36 286,38 287,42 292,44 293,43 296,47 298,49 296,53 299,57 303,60 309,59 311,62 320,65 321,69 320,71 326,73 333,71 336,73 338,69 340,68 344,70 346,65 348,62 352,62 353,60 357,61 361,57 367,57 372,55 374,57 377,58 379,55 380,52 386,51 387,55 402,60 407,57 410,64 417,67 418,73 413,85 413,92 409,99 409,104 405,105 402,105 399,108 400,114 393,113 390,114 393,122 390,125 390,128 385,132 380,131 377,132 374,131 370,134 374,143 376,149 372,149 370,151 371,157 372,161 377,162 381,162 388,164 386,171 387,176 394,185 388,193 384,191 379,195 377,195 377,199 374,199 372,201 368,197 365,192 365,188 361,188 354,191 352,193 350,191 353,189 352,184 346,188 344,187 342,189 340,189 336,187 337,185 330,175 326,176 321,180 319,179 317,182Z';
+  // every place to ride in each state (assets/ride-places.js)
+  const names = id => window.SKM_RIDE && SKM_RIDE[id] ? SKM_RIDE[id].map(p => p[0]) : P[id][3].map(x => x.split('|').pop());
 
   // tiny outline of each state, cropped to its own shape
   const outline = id => {
@@ -80,9 +84,9 @@
   function render() {
     const ql = q.toLowerCase();
     const shown = ids.filter(id => (region === 'All' || P[id][2] === region) &&
-      (!ql || P[id][0].toLowerCase().includes(ql) || P[id][3].some(x => x.toLowerCase().includes(ql))));
+      (!ql || P[id][0].toLowerCase().includes(ql) || names(id).some(x => x.toLowerCase().includes(ql))));
     grid.innerHTML = shown.length ? shown.map(id => `<button class="scard${id===openId?' on':''}" data-id="${id}">
-      <span class="shape">${outline(id)}</span><span><b>${P[id][0]}</b><small>${P[id][2]} · ${P[id][3].length} must-visit places</small></span></button>`).join('')
+      <span class="shape">${outline(id)}</span><span><b>${P[id][0]}</b><small>${P[id][2]} · ${names(id).length} places to ride</small></span></button>`).join('')
       : '<p class="hint">No state matches that search.</p>';
     fit();
     grid.querySelectorAll('.scard').forEach(c => c.onclick = () => open(c.dataset.id));
@@ -91,6 +95,7 @@
     openId = id; history.replaceState(null, '', '#'+id);
     detail.innerHTML = '<button class="close" id="close">Close ✕</button><div id="st"></div>';
     SKM.showState(document.getElementById('st'), id);
+    if (q) SKM.ride().then(() => { const f = detail.querySelector('.rp-head input'); if (f && !P[id][0].toLowerCase().includes(q.toLowerCase())) { f.value = q; f.dispatchEvent(new Event('input')); } }).catch(() => {});
     document.getElementById('close').onclick = () => { openId = null; detail.innerHTML = ''; history.replaceState(null, '', location.pathname); render(); };
     render(); detail.scrollIntoView({ behavior:'smooth', block:'start' });
   }
@@ -101,6 +106,7 @@
   document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim(); render(); });
 
   render();
+  SKM.ride().then(render).catch(() => {});   // counts and place search switch to the full list once it loads
   const start = location.hash.slice(1) === 'dd' ? 'dn' : location.hash.slice(1);
   if (P[start]) open(start);
 })();
