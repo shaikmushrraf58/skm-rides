@@ -178,7 +178,11 @@
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.stops)) trip = Object.assign(trip, s); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(trip)); } catch (e) {} };
 
-  const placeList = id => (SKM.PLACES[id] ? SKM.PLACES[id][3] : []).map(x => { const [t, label] = x.split('|'); return { t, label: label || t, key: id + ':' + t }; });
+  // every place to ride in a state (assets/ride-places.js, with coordinates); falls back to the short must-visit list
+  try { await SKM.ride(); } catch (e) {}
+  const placeList = id => window.SKM_RIDE && SKM_RIDE[id]
+    ? SKM_RIDE[id].map(p => ({ t: p[0], label: p[0], key: id + ':' + p[0], st: id, lat: p[5], lon: p[6] }))
+    : (SKM.PLACES[id] ? SKM.PLACES[id][3] : []).map(x => { const [t, label] = x.split('|'); return { t, label: label || t, key: id + ':' + t, st: id }; });
   const stateName = id => SKM.PLACES[id] ? SKM.PLACES[id][0] : '';
   // de-duplicate the two halves of DNH & DD
   const STATE_IDS = Object.keys(SKM.PLACES).filter(id => id !== 'dd');
@@ -223,7 +227,8 @@
   }
   async function togglePlace(st, p) {
     if (has(p.key)) { trip.stops = trip.stops.filter(s => s.key !== p.key); save(); render(); return; }
-    const c = await coordsFor(p.t, st);
+    st = p.st || st;
+    const c = p.lat != null ? { lat: p.lat, lon: p.lon, approx: false } : await coordsFor(p.t, st);
     if (!c) { toast('Could not find where ' + p.label + ' is'); return; }
     addStop({ key: p.key, name: p.label, st, lat: c.lat, lon: c.lon, approx: c.approx });
   }
@@ -238,8 +243,8 @@
   }
   function renderState() {
     const id = curState, d = SKM.PLACES[id]; if (!d) return;
-    const list = placeList(id);
-    $('tab-state').innerHTML = `<h3>${esc(d[0])}</h3><p class="sub">Capital: ${esc(d[1])} · ${esc(d[2])} · tap to add or remove</p>
+    const list = id === 'jk' ? placeList('jk').concat(placeList('la')) : placeList(id);   // the map has one shape for J&K and Ladakh
+    $('tab-state').innerHTML = `<h3>${esc(id === 'jk' ? 'Jammu & Kashmir and Ladakh' : d[0])}</h3><p class="sub">Capital: ${esc(d[1])} · ${esc(d[2])} · tap to add or remove</p>
       <div class="plist">${list.map((p, i) => `<button type="button" class="prow${has(p.key) ? ' in' : ''}" data-i="${i}"><span class="box">${has(p.key) ? '✓' : ''}</span><span class="n">${esc(p.label)}</span></button>`).join('')}</div>
       <p style="margin-top:12px"><button class="btn" type="button" id="addAll">Add all ${list.length} places</button></p>`;
     $('tab-state').querySelectorAll('.prow').forEach(b => b.onclick = () => togglePlace(id, list[b.dataset.i]));
