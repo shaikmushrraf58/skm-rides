@@ -13,7 +13,7 @@
     ['/permits/', 'Permits & Documents', 'Permits for each state and what to carry'],
     ['/blogs/', 'Blogs', 'Route guides and stories'],
     ['/about/', 'About Us', 'Who we are'],
-    ['/#contact', 'Contact', 'YouTube and Instagram']
+    ['/contact/', 'Contact Us', 'Send us your details']
   ];
   var css = ''
     + '.sm-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:10px;margin-right:6px;'
