@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us · SKM Group</title>
+<meta name="description" content="Contact SKM Group — ride invites, collabs, trip planning and bike questions. Send us an enquiry and we'll get back to you.">
+<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:start}
+  .contact .side p{color:#c4cad6;font-size:15px;margin-top:14px}
+  .contact .side a{color:#fff}
+  form.panel{padding:clamp(20px,3vw,32px)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .full{grid-column:1/-1}
+  .f label{display:block;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .f label i{color:var(--red);font-style:normal}
+  .f input,.f select,.f textarea{width:100%;font:500 15px var(--sans);color:var(--paper);background:#0c0f16;border:1px solid #2c3242;
+    border-radius:10px;padding:12px 14px;outline:none;transition:border-color .15s}
+  .f textarea{min-height:130px;resize:vertical;line-height:1.5}
+  .f select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#9aa3b2 50%),linear-gradient(135deg,#9aa3b2 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:#5a6477}
+  .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--red)}
+  .f .err{display:none;color:#ff6b7d;font-size:12.5px;margin-top:6px}
+  .f.bad .err{display:block}
+  .phone{display:grid;grid-template-columns:118px 1fr;gap:8px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .send{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .send button{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);border:1px solid var(--red);
+    border-radius:99px;padding:14px 28px;cursor:pointer}
+  .send button[disabled]{opacity:.6;cursor:wait}
+  .send small{color:var(--muted);font-size:12.5px}
+  .msg{display:none;margin-top:18px;padding:14px 16px;border-radius:10px;font-size:14.5px}
+  .msg.ok{display:block;background:#0f2a1c;border:1px solid #1f6b43;color:#bff0d3}
+  .msg.no{display:block;background:#2a0f15;border:1px solid #6b1f2c;color:#ffc9d1}
+  .count{float:right;color:#5c6473;font-size:11px;letter-spacing:0;text-transform:none}
+  @media (max-width:860px){.contact{grid-template-columns:1fr}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}.phone{grid-template-columns:104px 1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <ul>
+    <li class="keep"><a href="/">Home</a></li>
+    <li><a href="/trips/">Trips</a></li>
+    <li><a href="/map/">Map</a></li>
+    <li><a href="/states/">States</a></li>
+    <li><a href="/blogs/">Blogs</a></li>
+    <li><a href="/about/">About Us</a></li>
+    <li class="keep"><a href="/contact/" class="on">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <section class="contact">
+    <div class="side">
+      <div class="eyebrow">Contact us</div>
+      <h1>Let's<br>ride<br>together.</h1>
+      <p class="lead">Ride invites, collabs, route help or a question about your bike — fill in the form and the SKM Group crew will get back to you.</p>
+      <p>Prefer email? <a href="mailto:hello@skmgroup.dpdns.org">hello@skmgroup.dpdns.org</a></p>
+    </div>
+
+    <form class="panel" id="enquiry" novalidate autocomplete="on">
+      <div class="grid">
+        <div class="f full" data-f="name">
+          <label for="name">Name <i>*</i></label>
+          <input id="name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Your full name" required>
+          <div class="err">Please enter your name using letters only (no numbers or special characters).</div>
+        </div>
+
+        <div class="f full" data-f="phone">
+          <label for="phone">Phone <i>*</i></label>
+          <div class="phone">
+            <select id="cc" name="cc" aria-label="Country code">
+              <option value="+91" selected>🇮🇳 +91</option>
+              <option value="+977">🇳🇵 +977</option>
+              <option value="+975">🇧🇹 +975</option>
+              <option value="+880">🇧🇩 +880</option>
+              <option value="+94">🇱🇰 +94</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+974">🇶🇦 +974</option>
+              <option value="+968">🇴🇲 +968</option>
+              <option value="+965">🇰🇼 +965</option>
+              <option value="+973">🇧🇭 +973</option>
+              <option value="+65">🇸🇬 +65</option>
+              <option value="+60">🇲🇾 +60</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+61">🇦🇺 +61</option>
+              <option value="+49">🇩🇪 +49</option>
+            </select>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="9876543210" required>
+          </div>
+          <div class="err">Enter a valid mobile number using digits only (10 digits for India).</div>
+        </div>
+
+        <div class="f full" data-f="email">
+          <label for="email">Email <i>*</i></label>
+          <input id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" required>
+          <div class="err">Please enter a valid email address, like name@example.com.</div>
+        </div>
+
+        <div class="f" data-f="district">
+          <label for="district">District <i>*</i></label>
+          <input id="district" name="district" type="text" maxlength="60" placeholder="e.g. Guntur" required>
+          <div class="err">District can contain letters only.</div>
+        </div>
+
+        <div class="f" data-f="state">
+          <label for="state">State <i>*</i></label>
+          <input id="state" name="state" type="text" maxlength="60" list="states" autocomplete="address-level1" placeholder="e.g. Andhra Pradesh" required>
+          <div class="err">State can contain letters only.</div>
+        </div>
+
+        <div class="f full" data-f="bike">
+          <label for="bike">Which bike <i>*</i></label>
+          <input id="bike" name="bike" type="text" maxlength="80" list="bikes" placeholder="e.g. Hero XPulse 200 4V" required>
+          <div class="err">Please tell us which bike.</div>
+        </div>
+
+        <div class="f full" data-f="reason">
+          <label for="reason">Reason for enquiry <i>*</i> <span class="count" id="count">0 / 2000</span></label>
+          <textarea id="reason" name="reason" maxlength="2000" placeholder="Tell us about your ride, collab idea or question…" required></textarea>
+          <div class="err">Please tell us a little about your enquiry (at least 5 characters).</div>
+        </div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+      <div class="send">
+        <button type="submit" id="submit">Send enquiry</button>
+        <small>Fields marked * are required.</small>
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <datalist id="states">
+    <option value="Andhra Pradesh"><option value="Arunachal Pradesh"><option value="Assam"><option value="Bihar"><option value="Chhattisgarh">
+    <option value="Goa"><option value="Gujarat"><option value="Haryana"><option value="Himachal Pradesh"><option value="Jharkhand">
+    <option value="Karnataka"><option value="Kerala"><option value="Madhya Pradesh"><option value="Maharashtra"><option value="Manipur">
+    <option value="Meghalaya"><option value="Mizoram"><option value="Nagaland"><option value="Odisha"><option value="Punjab">
+    <option value="Rajasthan"><option value="Sikkim"><option value="Tamil Nadu"><option value="Telangana"><option value="Tripura">
+    <option value="Uttar Pradesh"><option value="Uttarakhand"><option value="West Bengal">
+    <option value="Andaman and Nicobar Islands"><option value="Chandigarh"><option value="Dadra and Nagar Haveli and Daman and Diu">
+    <option value="Delhi"><option value="Jammu and Kashmir"><option value="Ladakh"><option value="Lakshadweep"><option value="Puducherry">
+  </datalist>
+  <datalist id="bikes">
+    <option value="Hero XPulse 200 4V"><option value="Royal Enfield Himalayan 450"><option value="Royal Enfield Classic 350">
+    <option value="Royal Enfield Bullet 350"><option value="Royal Enfield Hunter 350"><option value="Royal Enfield Interceptor 650">
+    <option value="KTM 390 Adventure"><option value="KTM 390 Duke"><option value="Bajaj Dominar 400"><option value="Bajaj Pulsar">
+    <option value="TVS Apache RTR 160"><option value="TVS Ronin"><option value="Yamaha R15"><option value="Yamaha MT-15">
+    <option value="Honda CB350"><option value="Honda Hornet 2.0"><option value="Suzuki V-Strom SX"><option value="BMW G 310 GS">
+    <option value="Triumph Scrambler 400 X"><option value="Kawasaki Versys 650"><option value="Other">
+  </datalist>
+</main>
+
+<footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org</footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function () {
+  // Google Form "SKM Group Website Enquiry" — its responses are linked to the "SKM Group riders enquiry" sheet.
+  var ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSef8tCezxO_6VDUaka_Q11LWubuwDWWxSvQEG8YTtFoW82-YA/formResponse';
+  var FIELDS = {
+    name: 'entry.608644745', phone: 'entry.426526410', email: 'entry.1696188694', district: 'entry.245774550',
+    state: 'entry.744743764', bike: 'entry.1657657186', reason: 'entry.1939879597'
+  };
+
+  var form = document.getElementById('enquiry');
+  var $ = function (id) { return document.getElementById(id); };
+  var NOT_LETTER = /[^\p{L}\p{M} ]/gu;   // anything that is not a letter or space
+  var WORDS = /^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*$/u;
+  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+  // Block numbers / special characters as the user types or pastes.
+  ['name', 'district', 'state'].forEach(function (id) {
+    $(id).addEventListener('input', function (e) {
+      var v = e.target.value.replace(NOT_LETTER, '').replace(/ {2,}/g, ' ').replace(/^ /, '');
+      if (v !== e.target.value) e.target.value = v;
+    });
+  });
+  $('phone').addEventListener('input', function (e) {
+    var v = e.target.value.replace(/\D/g, '');
+    if (v !== e.target.value) e.target.value = v;
+  });
+  $('email').addEventListener('input', function (e) {
+    var v = e.target.value.replace(/\s/g, '');
+    if (v !== e.target.value) e.target.value = v;
+  });
+  $('cc').addEventListener('change', function () {
+    var india = $('cc').value === '+91';
+    $('phone').maxLength = india ? 10 : 14;
+    $('phone').placeholder = india ? '9876543210' : 'Phone number';
+    if (india) $('phone').value = $('phone').value.slice(0, 10);
+  });
+  $('reason').addEventListener('input', function () { $('count').textContent = $('reason').value.length + ' / 2000'; });
+
+  function val(id) { return $(id).value.trim(); }
+  var rules = {
+    name:     function () { return WORDS.test(val('name')); },
+    phone:    function () { var p = val('phone'); return $('cc').value === '+91' ? /^[6-9]\d{9}$/.test(p) : /^\d{6,14}$/.test(p); },
+    email:    function () { return EMAIL.test(val('email')); },
+    district: function () { return WORDS.test(val('district')); },
+    state:    function () { return WORDS.test(val('state')); },
+    bike:     function () { return val('bike').length >= 2; },
+    reason:   function () { return val('reason').length >= 5; }
+  };
+  function check(key) {
+    var ok = rules[key]();
+    form.querySelector('[data-f="' + key + '"]').classList.toggle('bad', !ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(function (key) {
+    var el = $(key);
+    el.addEventListener('blur', function () { if (el.value) check(key); });
+    el.addEventListener('input', function () {
+      if (form.querySelector('[data-f="' + key + '"]').classList.contains('bad')) check(key);
+    });
+  });
+
+  var msg = $('msg'), btn = $('submit');
+  function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.className = 'msg';
+    var bad = Object.keys(rules).filter(function (k) { return !check(k); });
+    if (bad.length) { $(bad[0]).focus(); show('no', 'Please fix the highlighted fields.'); return; }
+
+    function done() {
+      form.reset(); $('count').textContent = '0 / 2000';
+      show('ok', 'Thanks! Your enquiry has been received — the SKM Group crew will contact you soon.');
+    }
+    if ($('website').value) { done(); return; }   // honeypot filled: a bot, don't send
+
+    var one = function (s) { return s.trim().replace(/\s+/g, ' '); };
+    var data = new URLSearchParams();
+    data.append(FIELDS.name, one($('name').value));
+    data.append(FIELDS.phone, $('cc').value + ' ' + val('phone'));
+    data.append(FIELDS.email, val('email').toLowerCase());
+    data.append(FIELDS.district, one($('district').value));
+    data.append(FIELDS.state, one($('state').value));
+    data.append(FIELDS.bike, one($('bike').value));
+    data.append(FIELDS.reason, $('reason').value.trim());
+
+    btn.disabled = true; btn.textContent = 'Sending…';
+    // Google Forms does not allow reading the reply from another site, so a completed request counts as sent.
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      .then(done)
+      .catch(function () {
+        show('no', 'Sorry, we could not send your enquiry right now. Please try again, or email hello@skmgroup.dpdns.org.');
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Send enquiry'; });
+  });
+})();
+</script>
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
