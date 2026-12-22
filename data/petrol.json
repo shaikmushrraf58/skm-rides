@@ -1,11 +1,10 @@
 {
  "checked": "2026-12-22",
- "updated": "2026-12-19",
+ "updated": "2026-12-22",
  "source": "goodreturns.in",
  "source_url": "https://www.goodreturns.in/petrol-price.html",
  "states": [
   {"name":"Andaman & Nicobar","id":"an","price":88.66,"change":0},
-  {"name":"Andhra Pradesh","id":"ap","price":117.51,"change":0},
   {"name":"Arunachal Pradesh","id":"ar","price":97.96,"change":0},
   {"name":"Assam","id":"as","price":105.73,"change":0},
   {"name":"Bihar","id":"br","price":113.37,"change":0},
