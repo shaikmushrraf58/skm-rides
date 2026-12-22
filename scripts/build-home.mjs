@@ -1,7 +1,7 @@
-// Builds the homepage (index.html) and the map panel data (assets/home-atlas.js) from data/home.mjs.
+// Builds the homepage (index.html) from data/home.mjs and scripts/home.template.html.
 // Run after editing the content: node scripts/build-home.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { PHOTOS, VIDEOS, LANDSCAPES, PLACES } from '../data/home.mjs';
+import { PHOTOS, VIDEOS, AROUND, LANDSCAPES, PLACES } from '../data/home.mjs';
 
 const root = new URL('../', import.meta.url);
 const CM = 'https://upload.wikimedia.org/wikipedia/commons/';
@@ -10,72 +10,53 @@ const enc = p => p.split('/').map(encodeURIComponent).join('/');
 const file = p => p.split('/').pop();
 const page = p => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file(p));
 const thumb = (p, w) => `${CM}thumb/${enc(p)}/${w}px-${encodeURIComponent(file(p))}.webp`;
-const STD = [500, 960, 1280, 1920];                       // the thumbnail widths Wikimedia serves
+const STD = [330, 500, 960, 1280, 1920];                  // the thumbnail widths Wikimedia serves
+const used = new Map();
+const photo = key => { const f = PHOTOS[key]; if (!f) throw new Error('No photo: ' + key); used.set(f[0], f); return f; };
 const srcset = ([p, w], max = 1920) => STD.filter(x => x < w && x <= max).map(x => `${thumb(p, x)} ${x}w`).join(', ');
 const img = (key, alt, sizes, max = 1280, extra = 'loading="lazy"') => {
-  const f = PHOTOS[key]; if (!f) throw new Error('No photo: ' + key);
-  return `<img ${extra} decoding="async" width="${f[1]}" height="${f[2]}" alt="${esc(alt)}" sizes="${sizes}" src="${thumb(f[0], f[1] > 960 ? 960 : 500)}" srcset="${srcset(f, max)}">`;
+  const f = photo(key);
+  return `<img ${extra} decoding="async" width="${f[1]}" height="${f[2]}" alt="${esc(alt)}" sizes="${sizes}" src="${thumb(f[0], 960 < f[1] ? 960 : 500)}" srcset="${srcset(f, max)}">`;
 };
 
-const P = PLACES.map((r, i) => ({ n: i + 1, id: r[0], name: r[1], type: r[2] === 'S' ? 'State' : 'Union Territory', cap: r[3], at: r[4], short: r[5], geo: r[6], nat: r[7], tour: r[8], roads: r[9] }));
-if (P.filter(p => p.type === 'State').length !== 28 || P.length !== 36) throw new Error('Expected 28 states and 8 Union Territories');
-const list = s => s.split(', ').map(x => `<li>${esc(x)}</li>`).join('');
+const P = PLACES.map((r, i) => ({ id: r[0], name: r[1], ut: r[2] === 'U', cap: r[3], at: r[4], n: r[2] === 'U' ? i - 27 : i + 1 }));
+if (P.filter(p => !p.ut).length !== 28 || P.length !== 36) throw new Error('Expected 28 states and 8 Union Territories');
 
-/* ---- map panel ---- */
-const panel = p => `<figure>${img(p.id, `${p.at}, ${p.name}`, '(max-width:900px) 92vw, 40vw')}<figcaption>${esc(p.at)}</figcaption></figure>
-<div class="p-body"><h3>${esc(p.name)}</h3>
-<p class="p-meta"><span>${p.type}, ${p.n} of 36</span><span>Capital: ${esc(p.cap)}</span></p>
-<p>${esc(p.geo)}</p>
-<dl><div><dt>Natural landscapes</dt><dd><ul>${list(p.nat)}</ul></dd></div><div><dt>Roads and destinations</dt><dd><ul>${list(p.roads)}</ul></dd></div></dl>
-<p class="p-tour"><strong>On a motorcycle.</strong> ${esc(p.tour)}</p>
-<a class="link" href="/states/#${p.id}">Open the ${esc(p.name)} guide</a></div>`;
+/* photographs beside the map */
+const beside = ([key, land, place]) => `<figure>${img(key, `${land}: ${place}`, '(max-width:1000px) 46vw, 22vw', 960)}<figcaption><b>${esc(land)}</b> ${esc(place)}</figcaption></figure>`;
 
-/* ---- magazine index: rows of one feature, three, two ---- */
-const guide = p => `<h3><a href="/states/#${p.id}">${esc(p.name)}</a></h3><p class="cap">Capital: ${esc(p.cap)}</p><p>${esc(p.short)}</p><a class="link" href="/states/#${p.id}" aria-label="Explore ${esc(p.name)}">Explore more</a>`;
-const entry = (p, cls, sizes) => `<article class="${cls}" id="t-${p.id}"><div class="ph">${img(p.id, `${p.at}, ${p.name}`, sizes, cls.startsWith('feat') ? 1920 : 1280)}</div><div class="tx">${guide(p)}</div></article>`;
-function magazine(items) {
-  const out = []; let i = 0, k = 0;
-  while (i < items.length) {
-    const flip = k % 2 ? ' flip' : '';
-    out.push(entry(items[i++], 'feat' + flip, '(max-width:760px) 92vw, 64vw'));
-    const three = items.slice(i, i += 3); if (three.length) out.push(`<div class="trio${flip}">${three.map(p => entry(p, 'it', '(max-width:760px) 92vw, 31vw')).join('')}</div>`);
-    if (items.length - i === 0) break;
-    if (items.length - i === 4) { k++; continue; }
-    const two = items.slice(i, i += 2); if (two.length) out.push(`<div class="duo${flip}">${two.map(p => entry(p, 'it', '(max-width:760px) 92vw, 50vw')).join('')}</div>`);
-    k++;
-  }
-  return out.join('\n');
-}
+/* landscapes: {{mountains.0}} in the template is the first mountain photo; sizes come from the template as {{mountains.0|40vw}} */
+const shot = (group, i, size, max) => {
+  const x = LANDSCAPES[group]?.[i]; if (!x) throw new Error(`No landscape ${group}.${i}`);
+  return `<figure class="${group[0]}${+i + 1}">${img(x[0], `${x[1]}, ${x[2]}`, `(max-width:760px) 100vw, ${size}`, +max || 1280)}<figcaption><b>${esc(x[1])}</b> ${esc(x[2])}</figcaption></figure>`;
+};
 
-/* ---- landscapes ---- */
-const shot = ([key, ratio, place, where], n) => `<figure style="--r:${ratio}">${img(key, `${place}, ${where}`, `(max-width:760px) 92vw, ${Math.round(92 / n) + 8}vw`, n === 1 ? 1920 : 1280)}<figcaption><b>${esc(place)}</b> ${esc(where)}</figcaption></figure>`;
-const landscapes = LANDSCAPES.map(([t, d, rows]) => `<section class="land"><header><h3>${t}</h3><p>${esc(d)}</p></header>${rows.map(r => `<div class="row">${r.map(x => shot(x, r.length)).join('')}</div>`).join('')}</section>`).join('\n');
-
-/* ---- film ---- */
+/* films: one player; the list swaps what it plays */
 const vsrc = (p, q) => `${CM}transcoded/${enc(p)}/${encodeURIComponent(file(p))}.${q}.vp9.webm`;
-const poster = p => `${CM}thumb/${enc(p)}/960px--${encodeURIComponent(file(p))}.jpg`;
-const film = ([p, t, d], i) => `<figure class="film${i ? '' : ' main'}"><video controls playsinline preload="none" width="1920" height="1080" data-poster="${poster(p)}" aria-label="${esc(t)}. ${esc(d)}"><source src="${vsrc(p, i ? '480p' : '720p')}" type="video/webm"><source src="${CM + enc(p)}" type="video/webm"><a href="${page(p)}">Watch ${esc(t)}</a></video><figcaption><b>${esc(t)}</b> ${esc(d)}</figcaption></figure>`;
-const still = (key, place, where) => `<figure class="still">${img(key, `${place}, ${where}`, '(max-width:760px) 92vw, 46vw')}<figcaption><b>${esc(place)}</b> ${esc(where)}</figcaption></figure>`;
+const poster = (p, w) => `${CM}thumb/${enc(p)}/${w}px--${encodeURIComponent(file(p))}.jpg`;
+const V0 = VIDEOS[0], part = v => v[5] || '';
+const player = `<video id="film" controls playsinline preload="none" width="1280" height="720" data-poster="${poster(V0[0], 960)}" aria-label="${esc(V0[1])}"><source src="${vsrc(V0[0], '480p') + part(V0)}" type="video/webm"><source src="${CM + enc(V0[0]) + part(V0)}" type="video/webm"></video>`;
+const reel = VIDEOS.map(([p, t, d, , , cut = ''], i) => `<li><button type="button" aria-pressed="${!i}" data-v="${vsrc(p, '') + cut}" data-o="${CM + enc(p) + cut}" data-p="${poster(p, 960)}"><img loading="lazy" decoding="async" src="${poster(p, 330)}" width="330" height="186" alt=""><span><b>${esc(t)}</b> ${esc(d)}</span></button></li>`).join('');
 
-/* ---- photo credits ---- */
-const used = new Map(); Object.entries(PHOTOS).forEach(([, f]) => used.set(f[0], f));
+/* the 36: each one is its own outline, cut from a photograph taken there */
+const tile = p => `<li><a href="/states/#${p.id}" data-id="${p.id}" data-at="${esc(p.at)}" data-img="${thumb(photo(p.id)[0], 0)}"><span class="shape"></span><b><i>${p.n}</i> ${esc(p.name)}</b></a></li>`;
+
+const T = readFileSync(new URL('scripts/home.template.html', root), 'utf8');
+const hero = photo('shinkuloops');
+const parts = {
+  HERO_SET: srcset(hero), HERO: img('shinkuloops', 'Hairpin road climbing towards the snow peaks below Shinku La, Himachal Pradesh', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
+  OG: `${CM}thumb/${enc(hero[0])}/1280px-${encodeURIComponent(file(hero[0]))}`,
+  WEST: AROUND.slice(0, 5).map(beside).join(''), EAST: AROUND.slice(5).map(beside).join(''),
+  PLAYER: player, REEL: reel,
+  RIDE: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud at sunrise', '100vw', 1920),
+  STATES: P.filter(p => !p.ut).map(tile).join(''), UTS: P.filter(p => p.ut).map(tile).join(''),
+  YEAR: new Date().getFullYear(),
+};
+let html = T.replace(/\{\{(\w+)\.(\d)\|(\w+)(?:\|(\d+))?\}\}/g, (_, g, i, s, m) => shot(g, i, s, m))
+  .replace(/\{\{(\w+)\}\}/g, (m, k) => { if (k === 'CREDITS') return m; if (!(k in parts)) throw new Error('Unknown part ' + k); return parts[k]; });
 const credits = [...used.values()].map(f => `<li><a href="${page(f[0])}">${esc(file(f[0]).replace(/\.\w+$/, '').replace(/_/g, ' '))}</a>, ${esc(f[3])}, ${f[4]}</li>`)
   .concat(VIDEOS.map(v => `<li><a href="${page(v[0])}">${esc(v[1])} (video)</a>, ${esc(v[3])}, ${v[4]}</li>`))
   .concat('<li>State and Union Territory boundaries: <a href="https://github.com/udit-001/india-maps-data">india-maps-data</a></li>').join('');
-
-const T = readFileSync(new URL('scripts/home.template.html', root), 'utf8');
-const hero = PHOTOS.padum, btn = p => `<li><button type="button" data-id="${p.id}"${p.n === 1 ? ' aria-pressed="true"' : ' aria-pressed="false"'}><b>${p.n}</b>${esc(p.name)}</button></li>`;
-const parts = {
-  HERO_SET: srcset(hero), HERO: img('padum', 'Empty road running straight towards the snow peaks of the Zanskar range near Padum, Ladakh', '100vw', 1920, 'fetchpriority="high"'),
-  PANEL: panel(P[0]), STATE_BTNS: P.slice(0, 28).map(btn).join(''), UT_BTNS: P.slice(28).map(btn).join(''),
-  LANDSCAPES: landscapes, FILM_LEAD: film(VIDEOS[0], 0), FILMS: VIDEOS.slice(1).map((v, i) => film(v, i + 1)).join('\n'),
-  STILLS: [still('shinku', 'Shinku La, late snow', 'Zanskar, Ladakh'), still('dunes', 'Sam sand dunes', 'Jaisalmer, Rajasthan'), still('spiti', 'Spiti from the Langza road', 'Himachal Pradesh'), still('harsil', 'Harsil valley', 'Uttarakhand')].join('\n'),
-  STATES: magazine(P.slice(0, 28)), UTS: magazine(P.slice(28)),
-  END: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud', '100vw', 1920),
-  FOOT_STATES: P.map(p => `<li><a href="/states/#${p.id}">${esc(p.name)}</a></li>`).join(''),
-  CREDITS: credits, YEAR: new Date().getFullYear(),
-};
-const html = T.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw new Error('Unknown part ' + k); return parts[k]; });
+html = html.replace('{{CREDITS}}', () => credits);
 writeFileSync(new URL('index.html', root), html);
-writeFileSync(new URL('assets/home-atlas.js', root), '/* SKM GROUP homepage: map panel content. Built by scripts/build-home.mjs, do not edit by hand. */\nwindow.SKM_ATLAS=' + JSON.stringify(Object.fromEntries(P.map(p => [p.id, panel(p)]))) + ';\n');
-console.log('index.html', html.length, 'bytes');
+console.log('index.html', html.length, 'bytes,', used.size, 'photos');
