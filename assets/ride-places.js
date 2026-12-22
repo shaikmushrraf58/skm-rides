@@ -29,7 +29,7 @@ window.SKM_RIDE_NAMES={"ap":"Andhra Pradesh","tg":"Telangana","kl":"Kerala","mp"
   const card = (id, p, i) => {
     const [name, dist, why, wt, img, lat, lon] = p;
     const links = [wt ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wt.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : '',
-      lat != null ? `<a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=13/${lat}/${lon}" target="_blank" rel="noopener">Map ↗</a>` : ''].join('');
+      lat != null ? `<a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Map ↗</a>` : ''].join('');
     return `<article class="rp-card" data-q="${esc((name + ' ' + dist + ' ' + why).toLowerCase())}">
       <div class="rp-ph"><i>${esc(name[0])}</i>${img ? `<img loading="lazy" decoding="async" alt="${esc(name)}" src="${imgUrl(img, 330)}" srcset="${imgUrl(img, 330)} 330w, ${imgUrl(img, 500)} 500w" sizes="(max-width:600px) 92vw, 260px" onload="this.classList.add('on')" onerror="this.remove()">` : ''}<em>${String(i + 1).padStart(2, '0')}</em></div>
       <div class="rp-tx"><b>${esc(name)}</b><small>${esc(dist)}</small><p>${esc(why)}</p><span class="rp-ln">${links}</span></div></article>`;
