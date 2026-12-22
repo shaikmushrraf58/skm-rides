@@ -1,5 +1,6 @@
 // SKM GROUP homepage content. Edit here, then run: node scripts/build-home.mjs
 // Photo: [Commons path, width, height, author, licence]
+// Rule for every photo: open it at full size first and make sure there are no people in it.
 export const PHOTOS = {
   padum: ['8/8d/Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg', 9069, 6046, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   zulukroad: ['a/ab/Winding_road_at_Zuluk_village.jpg', 6000, 4000, 'Laluttam', 'CC BY-SA 4.0'],
@@ -75,15 +76,13 @@ export const PHOTOS = {
   ld: ['a/af/Agatti_Airstrip.jpg', 2481, 1827, 'Julio', 'CC BY-SA 2.0'],
   py: ['8/8c/Pondicherry-Rock_beach_aerial_view.jpg', 5184, 3456, 'Karthik Easvur', 'CC BY-SA 3.0'],
   // added for the "One India, many journeys" homepage
-  shinkuloops: ['1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg', 6000, 4000, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
-  rushi: ['0/09/Aerial_view_of_Rushikonda_beach.jpg', 4000, 2250, 'iMahesh', 'CC BY-SA 4.0'],
-  rushiroad: ['8/84/Aerial_view_of_Rushikonda_beach_and_road.jpg', 4000, 2250, 'iMahesh', 'CC BY-SA 4.0'],
+  maravanthe: ['2/24/Maravanthe_Beach_4.jpg', 4000, 1868, 'JosephAssisFernandes', 'CC BY-SA 4.0'],
+  thotla: ['7/7f/Thotlakonda_beach_view_(3).JPG', 4000, 3000, 'Adityamadhav83', 'CC BY-SA 3.0'],
+  arichal: ['7/71/Road_to_Arichal_Munai.jpg', 4000, 1894, 'Shivashanky', 'CC BY-SA 4.0'],
   coffee: ['a/a3/Road_Coffee_Estate_Inakanahalli_Coorg_Jun24_A7CR_01542.jpg', 9504, 6336, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   gutturu: ['e/ee/Gutturu_road,AP_-_panoramio.jpg', 4320, 3240, 'rajaraman sundaram', 'CC BY 3.0'],
-  thenu: ['b/b9/Thenu_Lahaul_Himachal_Jul16_D32_13040.jpg', 5589, 3339, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   marlimund: ['d/d8/Fields_Hazy_Mountains_Marlimund_Ooty_Nilgiris_Aug25_A7CR_07258.jpg', 7394, 4929, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   tadoba: ['3/33/Bamboo-Lined_Forest_Trail_in_Tadoba_Andhari_National_Park.jpg', 4837, 3224, 'Rohit Sharma', 'CC BY-SA 4.0'],
-  kudle: ['8/8c/Kudle_beach_gokarna.jpg', 2592, 1944, 'Happyshopper', 'CC BY 2.5'],
   sela: ['b/b3/Sela_Pass,_Arunachal_Pradesh.JPG', 6016, 4000, 'Saurabhgupta8', 'CC BY-SA 4.0'],
   krangsuri: ['d/d1/Khrangsuri_waterfall,_Meghalaya_01_(edit).jpg', 5864, 3909, 'Chirnzb, edited', 'CC BY-SA 4.0'],
   weisaw: ['e/e6/Wei_Sawdong_Waterfall_(4).jpg', 3000, 4000, 'ANKAN', 'CC BY-SA 4.0'],
@@ -114,17 +113,17 @@ export const AROUND = [
   ['bandipur', 'Forest roads', 'Bandipur, Karnataka'],
   ['palakkad', 'Agricultural fields', 'Palakkad, Kerala'],
   ['tenkasi', 'Countryside highways', 'Tenkasi, Tamil Nadu'],
-  ['dhanush', 'Coastal roads', 'Dhanushkodi, Tamil Nadu'],
+  ['dn', 'Coastal roads', 'Jampore, Daman'],
 ];
 
 // Landscapes: photos for each of the six sections, in page order: [photo, place, state]
 export const LANDSCAPES = {
   mountains: [['padum', 'Zanskar range', 'Himalaya, Ladakh'], ['shinku', 'Shinku La', 'Ladakh'], ['spitiroad', 'Spiti cliff road', 'Himachal Pradesh'], ['kausani', 'Kumaon from Kausani', 'Uttarakhand'], ['agasthya', 'Agasthyamalai', 'Western Ghats']],
-  beaches: [['palolem', 'Palolem', 'Goa'], ['kudle', 'Kudle, Gokarna', 'Coastal Karnataka'], ['varkala', 'Varkala', 'Kerala'], ['kanyakumari', 'Kanyakumari', 'Tamil Nadu'], ['rushi', 'Rushikonda', 'Andhra Pradesh']],
+  beaches: [['palolem', 'Palolem', 'Goa'], ['maravanthe', 'Maravanthe', 'Coastal Karnataka'], ['varkala', 'Varkala', 'Kerala'], ['kanyakumari', 'Kanyakumari', 'Tamil Nadu'], ['thotla', 'Thotlakonda', 'Andhra Pradesh']],
   hills: [['sela', 'Sela Pass', 'Arunachal Pradesh'], ['munnar', 'Munnar', 'Kerala'], ['mawkdok', 'Mawkdok valley', 'Meghalaya'], ['mandal', 'Mandalpatti, Coorg', 'Karnataka'], ['zuluk', 'Zuluk', 'Sikkim']],
-  roads: [['valparai', 'Mountain bends', 'Valparai ghat road, Tamil Nadu'], ['gutturu', 'National highway', 'NH 44 near Gutturu, Andhra Pradesh'], ['tadoba', 'Forest track', 'Tadoba, Maharashtra'], ['rushiroad', 'Coastal highway', 'Beach road at Rushikonda, Andhra Pradesh'], ['chopta', 'Countryside road', 'Rhododendron season, Chopta, Uttarakhand']],
+  roads: [['valparai', 'Mountain bends', 'Valparai ghat road, Tamil Nadu'], ['gutturu', 'National highway', 'NH 44 near Gutturu, Andhra Pradesh'], ['tadoba', 'Forest track', 'Tadoba, Maharashtra'], ['arichal', 'Coastal highway', 'Road to Arichal Munai, Tamil Nadu'], ['chopta', 'Countryside road', 'Rhododendron season, Chopta, Uttarakhand']],
   forests: [['weisaw', 'Wei Sawdong Falls', 'Meghalaya'], ['agforest', 'Agasthyamalai forest', 'Western Ghats'], ['namdapha', 'Namdapha from the air', 'Arunachal Pradesh'], ['jog', 'Jog Falls', 'Karnataka'], ['indus', 'Indus at Chilling', 'Ladakh']],
-  farms: [['sultan', 'Tea gardens, Mirik', 'West Bengal'], ['eluru', 'Paddy at sunrise, Eluru', 'Andhra Pradesh'], ['coffee', 'Coffee estate track, Coorg', 'Karnataka'], ['vythiri', 'Tea estate road, Vythiri', 'Kerala'], ['thenu', 'Thenu village, Lahaul', 'Himachal Pradesh'], ['mustard', 'Mustard terraces', 'Ladakh']],
+  farms: [['sultan', 'Tea gardens, Mirik', 'West Bengal'], ['eluru', 'Paddy at sunrise, Eluru', 'Andhra Pradesh'], ['coffee', 'Coffee estate track, Coorg', 'Karnataka'], ['vythiri', 'Tea estate road, Vythiri', 'Kerala'], ['misty', 'Village paddy, Vattathani', 'Kerala'], ['mustard', 'Mustard terraces', 'Ladakh']],
 };
 
 // id, name, S/U, capital, photo caption, short line, geography, natural landscapes, touring, roads and destinations
