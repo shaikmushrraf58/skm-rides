@@ -70,7 +70,7 @@ figcaption b{color:var(--off);font-weight:700;margin-right:.3em}
 /* hero: words in the sky, road left clear */
 .hero{position:relative;min-height:max(640px,100vh);min-height:max(640px,100svh);display:flex;background:#1d2630;isolation:isolate}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,18,.8),rgba(8,12,18,.6) 40%,rgba(8,12,18,0) 66%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,18,.62),rgba(8,12,18,.5) 38%,rgba(8,12,18,0) 56%)}
 .hero .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-block:clamp(104px,14vh,150px) clamp(30px,5vh,60px)}
 h1{font-size:clamp(37px,min(6.6vw,11.6vh),124px);line-height:.95;letter-spacing:-.035em}
 h1 span{display:block}
@@ -149,7 +149,7 @@ h1 span{display:block}
 .way .lane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:repeating-linear-gradient(180deg,var(--off) 0 64px,transparent 64px 128px)}
 .way .lane div:nth-child(2){padding-top:clamp(70px,11vw,180px)}
 .way figure+figure{margin-top:clamp(34px,4.6vw,78px)}
-.way .r1 img{aspect-ratio:1/1.12}.way .r3 img{aspect-ratio:1.35}.way .r2 img{aspect-ratio:.92}.way .r4 img{aspect-ratio:.92}.way .r5 img{aspect-ratio:1.55}
+.way .r1 img{aspect-ratio:1/1.12}.way .r3 img{aspect-ratio:1.35}.way .r2 img{aspect-ratio:.92}.way .r4 img{aspect-ratio:.92;object-position:24% 50%}.way .r5 img{aspect-ratio:1.55}
 
 .wood .set{display:grid;grid-template-columns:1fr 1.45fr;gap:var(--gap) clamp(20px,3.4vw,60px)}
 .wood .f1 img{height:100%;min-height:100%}
@@ -183,7 +183,7 @@ h1 span{display:block}
 .reel [aria-pressed=true] img{outline:3px solid var(--red)}
 
 /* the community */
-.ride>img{width:100%;height:clamp(380px,56vw,960px);object-fit:cover;object-position:50% 100%}
+.ride>img{width:100%;height:clamp(340px,48vw,820px);object-fit:cover;object-position:50% 40%}
 .ride .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:34px clamp(40px,6vw,110px);padding-block:clamp(40px,5vw,84px) var(--band)}
 .ride .go{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:26px}
 .ride .go svg{width:24px;height:24px;fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
@@ -228,8 +228,8 @@ footer{padding-block:clamp(48px,5vw,80px) 30px;font-size:16px}
   .cut{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:760px){
-  .hero::after{background:linear-gradient(180deg,rgba(8,12,18,.84),rgba(8,12,18,.7) 58%,rgba(8,12,18,0) 80%)}
-  .hero>img{object-position:27% 100%}
+  .hero::after{background:linear-gradient(180deg,rgba(8,12,18,.7),rgba(8,12,18,.62) 46%,rgba(8,12,18,0) 62%)}
+  .hero>img{object-position:30% 100%}
   .hero .wrap{justify-content:flex-start;gap:20px;padding-top:98px}
   .say{align-self:auto;background:none;padding:0}
   .say p{font-size:16px;margin-bottom:18px}
@@ -341,7 +341,7 @@ footer{padding-block:clamp(48px,5vw,80px) 30px;font-size:16px}
 </section>
 
 <section class="way wrap" aria-labelledby="l-way">
-  <header><h3 id="l-way">Roads &amp; highways</h3><p>Hairpins, bamboo tunnels and a sea wall for a verge.</p></header>
+  <header><h3 id="l-way">Roads &amp; highways</h3><p>Hairpins, bamboo tunnels and a straight run beside the sea.</p></header>
   <div class="lane"><div>{{roads.0|44vw}}{{roads.2|44vw}}{{roads.4|44vw}}</div><div>{{roads.1|44vw}}{{roads.3|44vw}}</div></div>
 </section>
 
