@@ -3,5 +3,7 @@
    photos, opening hours and veg info on the Hotels and Restaurants pages.
    Leave it empty to use free OpenStreetMap data only. */
 window.SKM_CONFIG = {
-  googleMapsKey: ''
+  googleMapsKey: '',
+  // Social links in the homepage footer. Add yours like this: ['Instagram', 'https://www.instagram.com/yourname']
+  social: []
 };
