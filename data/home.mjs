@@ -74,38 +74,58 @@ export const PHOTOS = {
   la: ['5/51/Tso_Moriri,_Ladakh_(34855616204).jpg', 5015, 3340, 'Tanay Kibe', 'CC BY-SA 2.0'],
   ld: ['a/af/Agatti_Airstrip.jpg', 2481, 1827, 'Julio', 'CC BY-SA 2.0'],
   py: ['8/8c/Pondicherry-Rock_beach_aerial_view.jpg', 5184, 3456, 'Karthik Easvur', 'CC BY-SA 3.0'],
+  // added for the "One India, many journeys" homepage
+  shinkuloops: ['1/19/Darcha_Padum_Road_Below_Shinku_La_Lahaul_Oct22_A7C_03533.jpg', 6000, 4000, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
+  rushi: ['0/09/Aerial_view_of_Rushikonda_beach.jpg', 4000, 2250, 'iMahesh', 'CC BY-SA 4.0'],
+  rushiroad: ['8/84/Aerial_view_of_Rushikonda_beach_and_road.jpg', 4000, 2250, 'iMahesh', 'CC BY-SA 4.0'],
+  coffee: ['a/a3/Road_Coffee_Estate_Inakanahalli_Coorg_Jun24_A7CR_01542.jpg', 9504, 6336, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
+  gutturu: ['e/ee/Gutturu_road,AP_-_panoramio.jpg', 4320, 3240, 'rajaraman sundaram', 'CC BY 3.0'],
+  thenu: ['b/b9/Thenu_Lahaul_Himachal_Jul16_D32_13040.jpg', 5589, 3339, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
+  marlimund: ['d/d8/Fields_Hazy_Mountains_Marlimund_Ooty_Nilgiris_Aug25_A7CR_07258.jpg', 7394, 4929, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
+  tadoba: ['3/33/Bamboo-Lined_Forest_Trail_in_Tadoba_Andhari_National_Park.jpg', 4837, 3224, 'Rohit Sharma', 'CC BY-SA 4.0'],
+  kudle: ['8/8c/Kudle_beach_gokarna.jpg', 2592, 1944, 'Happyshopper', 'CC BY 2.5'],
+  sela: ['b/b3/Sela_Pass,_Arunachal_Pradesh.JPG', 6016, 4000, 'Saurabhgupta8', 'CC BY-SA 4.0'],
+  krangsuri: ['d/d1/Khrangsuri_waterfall,_Meghalaya_01_(edit).jpg', 5864, 3909, 'Chirnzb, edited', 'CC BY-SA 4.0'],
+  weisaw: ['e/e6/Wei_Sawdong_Waterfall_(4).jpg', 3000, 4000, 'ANKAN', 'CC BY-SA 4.0'],
+  sultan: ['f/f9/The_sultan_of_tea.jpg', 5472, 3648, 'Yoghya', 'CC BY-SA 4.0'],
+  vythiri: ['4/49/Tea_plantation_in_Vythiri_1.jpg', 4000, 3000, 'Athulvis', 'CC BY-SA 4.0'],
 };
 PHOTOS.gj = PHOTOS.rann;
 
+// Films: [Commons path, title, place and length, author, licence, optional part to play: #t=start,end in seconds]
 export const VIDEOS = [
-  ['5/5a/Sohrarim.webm', 'The road through Sohrarim', 'East Khasi Hills, Meghalaya. Drone, 51 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['c/c1/Phe_Phe_falls.webm', 'Phe Phe Falls', 'Jaintia Hills, Meghalaya. Drone, 34 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['d/d1/Wahrew_Arc_Bridge.webm', 'Wahrew arch bridge', 'Sohbar, Meghalaya. Drone, 32 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['f/f2/Paddy_Fields.webm', 'Terraced paddy', 'Uttarakhand. Drone, 11 seconds', 'Bhuvi Uniyal', 'CC BY-SA 4.0'],
-  ['4/4f/Varkala_Beach.webm', 'Arabian Sea at Varkala', 'Kerala coast. 19 seconds', 'Shishirdasika', 'CC BY-SA 4.0'],
+  ['4/48/Sohra_Monsoon_Roads.webm', 'Monsoon highway to Sohra', 'Meghalaya, 1 minute', 'Wann Majaw', 'CC BY 4.0', '#t=5,65'],
+  ['5/5a/Sohrarim.webm', 'The road through Sohrarim', 'Meghalaya, 51 seconds', 'Wann Majaw', 'CC BY 4.0'],
+  ['4/4e/Mawlangren_Above_the_Clouds.webm', 'Mawlangren above the clouds', 'Meghalaya, 49 seconds', 'Wann Majaw', 'CC BY 4.0'],
+  ['c/c1/Phe_Phe_falls.webm', 'Phe Phe Falls', 'Meghalaya, 34 seconds', 'Wann Majaw', 'CC BY 4.0'],
+  ['f/f2/Paddy_Fields.webm', 'Terraced paddy', 'Uttarakhand, 11 seconds', 'Bhuvi Uniyal', 'CC BY-SA 4.0'],
+  ['4/4f/Varkala_Beach.webm', 'The Arabian Sea at Varkala', 'Kerala, 19 seconds', 'Shishirdasika', 'CC BY-SA 4.0'],
 ];
 
-// Landscapes: rows of [photo, crop ratio, place, detail]
-export const LANDSCAPES = [
-  ['Mountains', 'Cliff roads, frozen passes and villages above the cloud line.', [
-    [['spitiroad', 1.5, 'Spiti cliff road', 'Himachal Pradesh'], ['indus', .8, 'Indus at Chilling', 'Ladakh']],
-    [['kalpa', 1.9, 'Kinner Kailash from Kalpa', 'Himachal Pradesh'], ['kausani', 1.1, 'Kumaon Himalaya from Kausani', 'Uttarakhand'], ['zuluk', 1.3, 'Zuluk', 'Sikkim']]]],
-  ['Beaches', 'Two seas, one ocean, two island chains and more than 7,500 km of coast.', [
-    [['neil', .9, 'Shaheed Dweep', 'Andaman Islands'], ['pondy', 1.55, 'First light by the harbour', 'Puducherry'], ['palolem', .9, 'Palolem', 'Goa']],
-    [['varkala', 1.5, 'Varkala', 'Kerala coastline'], ['kanyakumari', 1.5, 'Kanyakumari', 'Tamil Nadu coastline']]]],
-  ['Hills and valleys', 'Tea slopes, shola grassland and valleys that fill with rain.', [
-    [['munnar', 2.4, 'Lockhart tea estate, Munnar', 'Kerala']],
-    [['agasthya', 1.1, 'Agasthyamalai', 'Western Ghats'], ['mandal', 1.1, 'Mandalpatti, Coorg', 'Karnataka'], ['ooty', 1.1, 'Emerald Lake, near Ooty', 'Tamil Nadu'], ['mawkdok', 1.1, 'Mawkdok valley', 'Meghalaya hills']]]],
-  ['Forests and waterfalls', 'Monsoon country, where the road is often the only clearing.', [
-    [['jog', 1.25, 'Jog Falls', 'Karnataka'], ['agforest', .85, 'Agasthyamalai forest', 'Western Ghats'], ['namdapha', .85, 'Namdapha', 'Arunachal Pradesh']],
-    [['rootbridge', 1.4, 'Living root bridge', 'Meghalaya'], ['chopta', 1.7, 'Rhododendron season, Chopta', 'Uttarakhand']]]],
-  ['Roads and highways', 'Hairpins, causeways and long straights with nothing on them.', [
-    [['valparai', 1.45, 'Valparai ghat road', 'Tamil Nadu'], ['dhanush', .95, 'Dhanushkodi causeway', 'Tamil Nadu']],
-    [['bandipur', 1.3, 'Bandipur forest road', 'Karnataka'], ['tenkasi', 1.3, 'Tenkasi countryside', 'Tamil Nadu'], ['thar', 1.3, 'Thar desert, near Jaisalmer', 'Rajasthan']]]],
-  ['Fields and countryside', 'The India between destinations, best seen at 50 km/h.', [
-    [['mustard', 1.15, 'Mustard terraces', 'Ladakh'], ['eluru', 1.9, 'Paddy at sunrise, Eluru', 'Andhra Pradesh']],
-    [['misty', 1.3, 'Morning mist, Vattathani', 'Kerala'], ['nanjai', 1.3, 'Green paddy below the hills', 'Tamil Nadu'], ['palakkad', 1.3, 'Palm-edged paddy, Palakkad', 'Kerala']]]],
+// Photographs beside the map: [photo, landscape, place]. The first five go on the left (west), the rest on the right (east).
+export const AROUND = [
+  ['kalpa', 'Himalayan ranges', 'Kinner Kailash, Himachal Pradesh'],
+  ['dunes', 'Desert', 'Sam dunes, Rajasthan'],
+  ['neil', 'Beaches', 'Shaheed Dweep, Andaman Islands'],
+  ['marlimund', 'Western Ghats', 'Nilgiris, Tamil Nadu'],
+  ['ooty', 'Lakes', 'Emerald Lake, Tamil Nadu'],
+  ['harsil', 'Green valleys', 'Harsil, Uttarakhand'],
+  ['krangsuri', 'Waterfalls', 'Krang Suri, Meghalaya'],
+  ['bandipur', 'Forest roads', 'Bandipur, Karnataka'],
+  ['palakkad', 'Agricultural fields', 'Palakkad, Kerala'],
+  ['tenkasi', 'Countryside highways', 'Tenkasi, Tamil Nadu'],
+  ['dhanush', 'Coastal roads', 'Dhanushkodi, Tamil Nadu'],
 ];
+
+// Landscapes: photos for each of the six sections, in page order: [photo, place, state]
+export const LANDSCAPES = {
+  mountains: [['padum', 'Zanskar range', 'Himalaya, Ladakh'], ['shinku', 'Shinku La', 'Ladakh'], ['spitiroad', 'Spiti cliff road', 'Himachal Pradesh'], ['kausani', 'Kumaon from Kausani', 'Uttarakhand'], ['agasthya', 'Agasthyamalai', 'Western Ghats']],
+  beaches: [['palolem', 'Palolem', 'Goa'], ['kudle', 'Kudle, Gokarna', 'Coastal Karnataka'], ['varkala', 'Varkala', 'Kerala'], ['kanyakumari', 'Kanyakumari', 'Tamil Nadu'], ['rushi', 'Rushikonda', 'Andhra Pradesh']],
+  hills: [['sela', 'Sela Pass', 'Arunachal Pradesh'], ['munnar', 'Munnar', 'Kerala'], ['mawkdok', 'Mawkdok valley', 'Meghalaya'], ['mandal', 'Mandalpatti, Coorg', 'Karnataka'], ['zuluk', 'Zuluk', 'Sikkim']],
+  roads: [['valparai', 'Mountain bends', 'Valparai ghat road, Tamil Nadu'], ['gutturu', 'National highway', 'NH 44 near Gutturu, Andhra Pradesh'], ['tadoba', 'Forest track', 'Tadoba, Maharashtra'], ['rushiroad', 'Coastal highway', 'Beach road at Rushikonda, Andhra Pradesh'], ['chopta', 'Countryside road', 'Rhododendron season, Chopta, Uttarakhand']],
+  forests: [['weisaw', 'Wei Sawdong Falls', 'Meghalaya'], ['agforest', 'Agasthyamalai forest', 'Western Ghats'], ['namdapha', 'Namdapha from the air', 'Arunachal Pradesh'], ['jog', 'Jog Falls', 'Karnataka'], ['indus', 'Indus at Chilling', 'Ladakh']],
+  farms: [['sultan', 'Tea gardens, Mirik', 'West Bengal'], ['eluru', 'Paddy at sunrise, Eluru', 'Andhra Pradesh'], ['coffee', 'Coffee estate track, Coorg', 'Karnataka'], ['vythiri', 'Tea estate road, Vythiri', 'Kerala'], ['thenu', 'Thenu village, Lahaul', 'Himachal Pradesh'], ['mustard', 'Mustard terraces', 'Ladakh']],
+};
 
 // id, name, S/U, capital, photo caption, short line, geography, natural landscapes, touring, roads and destinations
 export const PLACES = [
