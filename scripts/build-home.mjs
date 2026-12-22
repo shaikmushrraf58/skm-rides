@@ -42,13 +42,13 @@ const reel = VIDEOS.map(([p, t, d, , , cut = ''], i) => `<li><button type="butto
 const tile = p => `<li><a href="/states/#${p.id}" data-id="${p.id}" data-at="${esc(p.at)}" data-img="${thumb(photo(p.id)[0], 0)}"><span class="shape"></span><b><i>${p.n}</i> ${esc(p.name)}</b></a></li>`;
 
 const T = readFileSync(new URL('scripts/home.template.html', root), 'utf8');
-const hero = photo('shinkuloops');
+const hero = photo('zulukroad');
 const parts = {
-  HERO_SET: srcset(hero), HERO: img('shinkuloops', 'Hairpin road climbing towards the snow peaks below Shinku La, Himachal Pradesh', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
+  HERO_SET: srcset(hero), HERO: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud at sunrise', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
   OG: `${CM}thumb/${enc(hero[0])}/1280px-${encodeURIComponent(file(hero[0]))}`,
   WEST: AROUND.slice(0, 5).map(beside).join(''), EAST: AROUND.slice(5).map(beside).join(''),
   PLAYER: player, REEL: reel,
-  RIDE: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud at sunrise', '100vw', 1920),
+  RIDE: img('thar', 'Empty road through the Thar desert near Jaisalmer, Rajasthan', '100vw', 1920),
   STATES: P.filter(p => !p.ut).map(tile).join(''), UTS: P.filter(p => p.ut).map(tile).join(''),
   YEAR: new Date().getFullYear(),
 };
