@@ -179,18 +179,6 @@ h1 span:last-child{color:#7ddc6a}
 .farm .plot .f5{grid-column:span 6}.farm .plot .f3{grid-column:span 4}.farm .plot .f4,.farm .plot .f6{grid-column:span 5}
 .farm .plot figcaption{position:absolute;left:0;bottom:0;background:var(--mint);padding:8px 14px 0 0}
 
-/* films */
-.cine .in{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(280px,1fr);gap:clamp(20px,2.6vw,46px);margin-top:clamp(28px,3.4vw,56px);align-items:start}
-.cine{background:var(--peach)}
-.cine video{width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:cover}
-.cine .top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 60px;flex-wrap:wrap}
-.reel button{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;width:100%;padding:10px 0;border-bottom:1px solid var(--line);color:var(--grey);font-size:15px;line-height:1.35}
-.reel li:first-child button{padding-top:0}
-.reel img{width:128px;height:72px;object-fit:cover}
-.reel b{display:block;color:var(--ink);font-size:17px}
-.reel button:hover b{text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:2px;text-underline-offset:4px}
-.reel [aria-pressed=true] img{outline:3px solid var(--saffron)}
-
 /* the community */
 .ride>img{width:100%;height:clamp(340px,48vw,820px);object-fit:cover;object-position:50% 40%}
 .ride .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:34px clamp(40px,6vw,110px);padding-block:clamp(40px,5vw,84px) var(--band)}
@@ -235,7 +223,7 @@ footer::before{bottom:100%}
   .mid{grid-column:1/-1;order:-1}
   .side{display:grid;gap:18px;align-content:start}
   .side img{aspect-ratio:16/10;flex:none}
-  .cine .in,.ride .wrap{grid-template-columns:minmax(0,1fr)}
+  .ride .wrap{grid-template-columns:minmax(0,1fr)}
   .cut{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:760px){
@@ -366,13 +354,6 @@ footer::before{bottom:100%}
 </section>
 </div>
 
-<section class="cine band" id="films" aria-labelledby="h-film">
-  <div class="wrap">
-    <div class="top"><h2 id="h-film">India on film.</h2><p class="lead">Six short films of roads, hills, fields and sea. Choose one to play it.</p></div>
-    <div class="in">{{PLAYER}}<ol class="reel">{{REEL}}</ol></div>
-  </div>
-</section>
-
 <section class="ride" aria-labelledby="h-ride">
   {{RIDE}}
   <div class="wrap">
@@ -400,7 +381,7 @@ footer::before{bottom:100%}
       <div><img class="full" src="/assets/skm-logo.webp" alt="SKM GROUP, Riders Kaa Paradise" width="1200" height="670" loading="lazy"><p>Exploring every corner of India on two wheels.</p></div>
       <ul id="foot-links"><li><a href="#explore">Map</a></li><li><a href="#territories">States &amp; UTs</a></li><li><a href="/trips/">Trips</a></li><li><a href="/planner/">Trip planner</a></li><li><a href="/blogs/">Blogs</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
     </div>
-    <div class="legal"><span>© {{YEAR}} SKM Group. All rights reserved.</span><details><summary>Photo, video and map credits</summary><ul>{{CREDITS}}</ul></details></div>
+    <div class="legal"><span>© {{YEAR}} SKM Group. All rights reserved.</span><details><summary>Photo and map credits</summary><ul>{{CREDITS}}</ul></details></div>
   </div>
 </footer>
 
@@ -433,14 +414,6 @@ footer::before{bottom:100%}
     ol.querySelectorAll('a').forEach(function(a){var id=a.dataset.id,d=(M.t&&M.t[id])||M.s[id].d,b=ROUND[id]?[0,0,100,100]:size(d),p=ROUND[id]?'<circle cx="50" cy="50" r="50"/>':'<path d="'+d+'"/>';
       a.firstChild.innerHTML='<svg aria-hidden="true" viewBox="'+b.join(' ')+'" preserveAspectRatio="xMinYMax meet">'+p.replace('<','<g class="bg"><')+'</g>'+cut('t-'+id,p,b,id,pic(a,500))+'<g class="ln">'+p+'</g></svg>'})
   }).catch(function(){})})});
-  // films: one player, nothing loads until a film is chosen
-  var film=$('#film');near(film,function(){film.poster=film.dataset.poster},'300px 0px');
-  $('.reel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('.reel button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    film.poster=b.dataset.p;film.setAttribute('aria-label',b.querySelector('b').textContent);
-    var s=film.querySelectorAll('source');s[0].src=b.dataset.v.replace('..vp9','.'+(innerWidth>900?'720p':'480p')+'.vp9');s[1].src=b.dataset.o;film.load();
-    var p=film.play();if(p)p.catch(function(){});
-    var r=film.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)film.scrollIntoView({block:'start'})});
   // if a photo is refused (Wikimedia limits bursts), ask again twice; the last try for page photos is the JPEG version
   addEventListener('error',function(e){var im=e.target,html=im.tagName==='IMG';if(!html&&im.tagName!=='image')return;
     var url=html?im.src:im.getAttribute('href'),n=+im.dataset.n||0;if(n>1||!url||url.indexOf('wikimedia')<0)return;im.dataset.n=n+1;
