@@ -9,7 +9,6 @@ export const PHOTOS = {
   indus: ['7/70/Indus_River_in_Ladakh_01.jpg', 5184, 3456, 'Bernard Gagnon', 'CC BY-SA 4.0'],
   dhanush: ['1/1d/Road_to_Dhanushkodi_01.jpg', 3264, 2448, 'Athulvis', 'CC BY-SA 4.0'],
   tenkasi: ['8/80/View_of_Western_Ghats_from_Thenkasi_road_06.jpg', 4000, 3000, 'Athulvis', 'CC BY-SA 4.0'],
-  thar: ['d/da/Thar_Desert_01.jpg', 3872, 2592, 'Antoine Taveneaux', 'CC BY-SA 3.0'],
   rann: ['0/01/White_salt_desert_at_Rann_of_Kutch.jpg', 4608, 2592, 'Prof Ranga Sai', 'CC BY-SA 4.0'],
   mustard: ['3/3d/Mustard_Growing_in_a_Terraced_Field_in_Ladakh,_India_(edit).jpg', 7360, 4912, 'Chris Hunkeler', 'CC BY-SA 2.0'],
   palakkad: ['c/c9/Paddy_field_in_Palakkad.jpg', 4032, 3024, 'Vibinandrews', 'CC BY-SA 4.0'],
