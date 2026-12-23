@@ -81,7 +81,7 @@ async function drawMap(box, { onClick, tip, ride = true } = {}) {
 }
 
 /* draw a route (list of [label, lat, lon]) on a map svg; returns the group so it can be removed */
-function drawRoute(svg, pts, { color = '#fff', dash = '7 6', labels = true } = {}) {
+function drawRoute(svg, pts, { color = '#1a237e', dash = '7 6', labels = true } = {}) {
   const g = document.createElementNS(NS,'g');
   const line = document.createElementNS(NS,'polyline');
   line.setAttribute('points', pts.map(p => toMap(p[1], p[2]).join(',')).join(' '));
@@ -90,7 +90,7 @@ function drawRoute(svg, pts, { color = '#fff', dash = '7 6', labels = true } = {
   pts.forEach((p, i) => {
     const [x, y] = toMap(p[1], p[2]);
     const c = document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r', i===0||i===pts.length-1 ? 8 : 5.5);
-    c.setAttribute('fill', i===0 ? '#3ddc84' : i===pts.length-1 ? '#e0293f' : '#fff'); c.setAttribute('stroke','#0b0d12'); c.setAttribute('stroke-width','2');
+    c.setAttribute('fill', i===0 ? '#138808' : i===pts.length-1 ? '#ff7a1a' : '#fff'); c.setAttribute('stroke','#1a237e'); c.setAttribute('stroke-width','2');
     const t = document.createElementNS(NS,'title'); t.textContent = p[0]; c.appendChild(t); g.appendChild(c);
   });
   svg.appendChild(g); return g;
@@ -99,7 +99,7 @@ function drawRoute(svg, pts, { color = '#fff', dash = '7 6', labels = true } = {
 /* the full list of places to ride in every state (assets/ride-places.js) — loaded once, only when needed */
 let rideP = null;
 const ride = () => rideP || (rideP = window.SKM_RIDE ? Promise.resolve(window.SKM_RIDE) : new Promise((ok, no) => {
-  const s = document.createElement('script'); s.src = '/assets/ride-places.js?v=20261218'; s.onload = () => ok(window.SKM_RIDE); s.onerror = () => { rideP = null; no(); };
+  const s = document.createElement('script'); s.src = '/assets/ride-places.js?v=20261223'; s.onload = () => ok(window.SKM_RIDE); s.onerror = () => { rideP = null; no(); };
   document.head.appendChild(s);
 }));
 

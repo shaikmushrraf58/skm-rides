@@ -4,24 +4,25 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Planner · SKM GROUP</title>
 <meta name="description" content="Find hotels, guest houses and hostels near any place in India, then book on Booking.com, Agoda, MakeMyTrip, Goibibo or the hotel's own website.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/nearby.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
+<link rel="stylesheet" href="/assets/nearby.css?v=20261223">
 <style>
   .bookall{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
   .bookall span{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-  .stars{color:#ffcf5a;font-size:14px;letter-spacing:1px}
+  .stars{color:#b84300;font-size:14px;letter-spacing:1px}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -97,10 +98,10 @@
 <footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Hotel data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="/assets/places.js"></script>
+<script src="/assets/places.js?v=20261223"></script>
 <script src="/assets/coords.js"></script>
 <script src="/assets/config.js?v=3"></script>
-<script src="/assets/nearby.js?v=3"></script>
+<script src="/assets/nearby.js?v=20261223"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id), esc = NEARBY.esc;
@@ -191,7 +192,7 @@
     filter: items => items.filter(i => o.types.includes(i.type) && (!o.web || i.web) && (!o.phone || i.ph) && (!o.stars || i.stars)),
     sort: () => o.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : o.sort === 'stars' ? (a, b) => (b.stars - a.stars) || (a.km - b.km)
       : o.sort === 'rated' ? (a, b) => (b.rating - a.rating) || ((b.g && b.g.count || 0) - (a.g && a.g.count || 0)) || (a.km - b.km) : (a, b) => a.km - b.km,
-    color: it => it.type === 'hotel' ? '#e0293f' : it.type === 'guest' ? '#ff9f43' : it.type === 'hostel' ? '#5ab0ff' : '#c08bff',
+    color: it => it.type === 'hotel' ? '#ff7a1a' : it.type === 'guest' ? '#138808' : it.type === 'hostel' ? '#1a237e' : '#8a5cc2',
     card: (it, d) => {
       const t = it.t, g = it.g || {}, town = townOf(), gb = NEARBY.googleBits(it);
       const q = it.name + (town ? ', ' + town : '');
@@ -216,6 +217,6 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>

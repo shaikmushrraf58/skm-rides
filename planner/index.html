@@ -4,68 +4,69 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom Trip Planner · SKM GROUP</title>
 <meta name="description" content="Build your own motorcycle trip across India: pick places from every state on the map, add your own stops, and download the plan.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
 <style>
   .layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:26px}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
   .mapcol{position:sticky;top:86px}
   @media (max-width:900px){.mapcol{position:static}}
   .imap svg .pin circle{cursor:pointer}
-  .imap svg .pin text{font:700 11px Inter,system-ui,sans-serif;fill:#0b0d12;pointer-events:none}
+  .imap svg .pin text{font:700 11px Inter,system-ui,sans-serif;fill:#101a3a;pointer-events:none}
   .imap.drop svg{cursor:crosshair}
-  .imap.drop path.st:hover{fill:#2a3142}
+  .imap.drop path.st:hover{fill:#a9d3a2}
   .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block}
-  .btn:hover{border-color:var(--red)}
-  .btn.red{background:var(--red);border-color:var(--red)}
-  .btn.on{background:#3a2730;border-color:var(--red)}
+  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #b9c1d1;background:none;color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{border-color:var(--saffron)}
+  .btn.red{background:var(--saffron);border-color:var(--saffron)}
+  .btn.on{background:#ffc48a;border-color:var(--saffron)}
   .btn:disabled{opacity:.4;cursor:not-allowed}
-  input.txt{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
-  input.txt:focus{outline:2px solid var(--red);border-color:transparent}
+  input.txt{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #b9c1d1;background:#ffffff;color:var(--text);font:500 15px var(--sans)}
+  input.txt:focus{outline:2px solid var(--saffron);border-color:transparent}
   .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-  .tabs button{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer}
-  .tabs button.on{background:var(--red);border-color:var(--red)}
+  .tabs button{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid #b9c1d1;background:none;color:var(--text);cursor:pointer}
+  .tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
   .pick h3{font-family:var(--cond);font-size:clamp(28px,3.4vw,40px);text-transform:uppercase;line-height:.95}
   .pick .sub{color:var(--muted);font-size:13.5px;margin:4px 0 12px}
   .plist{display:flex;flex-direction:column;gap:6px}
-  .prow{display:flex;align-items:center;gap:10px;background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
-  .prow:hover{border-color:#4a5266}
-  .prow.in{border-color:var(--red);background:#1b1220}
-  .prow .box{width:20px;height:20px;border-radius:6px;border:2px solid #4a5266;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
-  .prow.in .box{background:var(--red);border-color:var(--red)}
+  .prow{display:flex;align-items:center;gap:10px;background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+  .prow:hover{border-color:#7f8aa3}
+  .prow.in{border-color:var(--saffron);background:#fff3e6}
+  .prow .box{width:20px;height:20px;border-radius:6px;border:2px solid #7f8aa3;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .prow.in .box{background:var(--saffron);border-color:var(--saffron)}
   .prow span.n{flex:1}
   .prow small{color:var(--muted);font-size:12px}
   .stgroup{margin-bottom:14px}
-  .stgroup h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;margin:10px 0 6px;color:var(--paper)}
+  .stgroup h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;margin:10px 0 6px;color:var(--text)}
   .allbox{max-height:520px;overflow:auto;padding-right:4px}
   .results{margin-top:10px}
   .itin{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .itin li{display:flex;align-items:center;gap:10px;background:#0c0f16;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .itin li .num{width:28px;height:28px;border-radius:50%;background:#fff;color:#0b0d12;display:grid;place-items:center;font:800 13px var(--sans);flex:none}
-  .itin li:first-child .num{background:#3ddc84}
-  .itin li:last-child:not(:first-child) .num{background:var(--red);color:#fff}
+  .itin li{display:flex;align-items:center;gap:10px;background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .itin li .num{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--navy);color:var(--text);display:grid;place-items:center;font:800 13px var(--sans);flex:none}
+  .itin li:first-child .num{background:#138808;border-color:#138808;color:#fff}
+  .itin li:last-child:not(:first-child) .num{background:var(--saffron);color:var(--text)}
   .itin li .nm{flex:1;min-width:0}
   .itin li .nm b{display:block;font-family:var(--cond);font-size:20px;text-transform:uppercase;line-height:1.05}
   .itin li .nm small{color:var(--muted);font-size:12px}
-  .itin li .leg{display:block;color:#9aa3b2;font-size:11.5px;letter-spacing:.06em}
-  .ic{background:none;border:1px solid #3a4152;color:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px;flex:none}
-  .ic:hover{border-color:var(--red)}
+  .itin li .leg{display:block;color:#56607a;font-size:11.5px;letter-spacing:.06em}
+  .ic{background:none;border:1px solid #b9c1d1;color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px;flex:none}
+  .ic:hover{border-color:var(--saffron)}
   .ic:disabled{opacity:.3;cursor:default}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
   @media (max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}}
-  .facts div{background:#1b1220;border:1px solid #3a2730;border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
-  .facts b{display:block;font-family:var(--cond);font-size:28px;letter-spacing:0;color:#fff;text-transform:none}
+  .facts div{background:#fff3e6;border:1px solid #ffc48a;border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a3d00}
+  .facts b{display:block;font-family:var(--cond);font-size:28px;letter-spacing:0;color:var(--text);text-transform:none}
   .row2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
   @media (max-width:560px){.row2{grid-template-columns:1fr 1fr}.row2 label:first-child{grid-column:1/-1}}
   .row2 label{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .row2 input{margin-top:6px}
-  .empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed #3a4152;border-radius:12px;text-align:center}
+  .empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed #b9c1d1;border-radius:12px;text-align:center}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000;color:#fff;font:600 13px var(--sans);padding:10px 16px;border-radius:99px;z-index:900;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
   #printout{display:none}
@@ -82,7 +83,7 @@
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -101,7 +102,7 @@
   <div class="layout">
     <div class="mapcol">
       <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
-      <div class="legend"><span><b style="background:#3ddc84"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#e0293f"></b>Finish</span><span><b style="background:#3a2730"></b>States in your trip</span></div>
+      <div class="legend"><span><b style="background:#138808"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#ff7a1a"></b>Finish</span><span><b style="background:#ffc48a"></b>States in your trip</span></div>
       <div class="bar">
         <button class="btn" id="dropBtn" type="button">📍 Drop a pin</button>
         <span class="hint" id="dropHint" style="font-size:13px;display:none">Tap the map where you want the stop.</span>
@@ -164,7 +165,7 @@
 
 <footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0) · Place locations: Wikipedia</footer>
 
-<script src="/assets/places.js"></script>
+<script src="/assets/places.js?v=20261223"></script>
 <script>
 (async () => {
   const $ = id => document.getElementById(id);
@@ -350,9 +351,9 @@
         const [x, y] = SKM.toMap(s.lat, s.lon), last = i === trip.stops.length - 1 && i > 0;
         const g = document.createElementNS(NS, 'g');
         const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 9);
-        c.setAttribute('fill', i === 0 ? '#3ddc84' : last ? '#e0293f' : '#fff'); c.setAttribute('stroke', '#0b0d12'); c.setAttribute('stroke-width', '2');
+        c.setAttribute('fill', i === 0 ? '#138808' : last ? '#ff7a1a' : '#fff'); c.setAttribute('stroke', '#1a237e'); c.setAttribute('stroke-width', '2');
         const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y + 4); t.setAttribute('text-anchor', 'middle'); t.textContent = i + 1;
-        if (last) t.style.fill = '#fff';
+        if (i === 0) t.style.fill = '#fff';
         const ti = document.createElementNS(NS, 'title'); ti.textContent = (i + 1) + '. ' + s.name; c.appendChild(ti);
         g.append(c, t); pinG.appendChild(g);
       });
@@ -403,7 +404,7 @@
   };
   $('dlPdf').onclick = () => {
     const S = summary();
-    const mapSvg = m ? m.svg.outerHTML.replace(/class="st\b([^"]*)"/g, (_, c) => `fill="${/\bride\b/.test(c) ? '#f6c9d0' : '#e9e9ee'}" stroke="#999" stroke-width=".6"`) : '';
+    const mapSvg = m ? m.svg.outerHTML.replace(/class="st\b([^"]*)"/g, (_, c) => `fill="${/\bride\b/.test(c) ? '#ffc48a' : '#e9e9ee'}" stroke="#999" stroke-width=".6"`) : '';
     $('printout').innerHTML = `<h1>${esc(trip.name || 'My trip')}</h1>
       <p>${trip.date ? 'Starts ' + esc(dateFmt(trip.date)) + ' · ' : ''}${trip.stops.length} stops · approx. ${S.km.toLocaleString('en-IN')} km · ${S.days} riding days at ${esc(trip.perday)} km/day · ${S.states.size} states</p>
       ${mapSvg}
@@ -419,6 +420,6 @@
   if (location.hash.length > 1 && m && m.paths[location.hash.slice(1)]) onState(location.hash.slice(1), m.paths[location.hash.slice(1)]);
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>

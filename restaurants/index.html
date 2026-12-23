@@ -4,27 +4,28 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Restaurants · SKM GROUP</title>
 <meta name="description" content="Find pure veg and non-veg restaurants, dhabas and cafés near any place in India, with cuisine, opening hours, maps and reviews.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/nearby.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
+<link rel="stylesheet" href="/assets/nearby.css?v=20261223">
 <style>
   /* Indian food mark: green square + dot = veg, brown square + triangle = non-veg */
   .mark{width:16px;height:16px;border:2px solid;border-radius:3px;display:inline-grid;place-items:center;flex:none;background:#fff}
   .mark.veg{border-color:#1e9e4a}.mark.veg::after{content:"";width:8px;height:8px;border-radius:50%;background:#1e9e4a}
   .mark.non{border-color:#8b3a1e}.mark.non::after{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #8b3a1e}
-  .tag.veg{background:#123a22;color:#8ff0b0}.tag.non{background:#3a1e12;color:#ffb99a}.tag.opt{background:#2c3312;color:#e1f08f}
-  .hours{font-size:12.5px;color:#c4cad6}
+  .tag.veg{background:#dff1dc;color:#0b5d05}.tag.non{background:#f7e3d8;color:#7a2f12}.tag.opt{background:#f0f3d6;color:#4f5a00}
+  .hours{font-size:12.5px;color:#3a4463}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -93,10 +94,10 @@
 <footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Restaurant data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="/assets/places.js"></script>
+<script src="/assets/places.js?v=20261223"></script>
 <script src="/assets/coords.js"></script>
 <script src="/assets/config.js?v=3"></script>
-<script src="/assets/nearby.js?v=3"></script>
+<script src="/assets/nearby.js?v=20261223"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id), esc = NEARBY.esc;
@@ -184,7 +185,7 @@
     filter: items => items.filter(i => dietOk(i) && o.types.includes(i.type) && (!o.cuisine || i.cu.includes(o.cuisine))
       && (!o.open || (i.g && i.g.open === true)) && (!o.hours || i.hoursTxt) && (!o.delivery || i.delivery) && (!o.outdoor || i.outdoor) && (!o.ac || yes(i.t.air_conditioning)) && (!o.phone || i.ph)),
     sort: () => o.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : o.sort === 'rated' ? (a, b) => (b.rating - a.rating) || ((b.g && b.g.count || 0) - (a.g && a.g.count || 0)) || (a.km - b.km) : (a, b) => a.km - b.km,
-    color: it => isVeg(it.diet) ? '#2fbf5f' : isNon(it.diet) ? '#c0582f' : it.diet === 'opt' ? '#c8d84a' : '#9aa3b2',
+    color: it => isVeg(it.diet) ? '#2fbf5f' : isNon(it.diet) ? '#c0582f' : it.diet === 'opt' ? '#c8d84a' : '#56607a',
     card: (it, d) => {
       const t = it.t, g = it.g || {}, town = (api.where && api.where.name !== 'Near you') ? (api.where.town || api.where.name) : '', gb = NEARBY.googleBits(it);
       const badge = isVeg(it.diet) ? '<span class="mark veg" title="Pure veg"></span>' : isNon(it.diet) ? '<span class="mark non" title="Serves non-veg"></span>' : '';
@@ -212,6 +213,6 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>

@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuel &amp; Mileage Calculator · SKM GROUP</title>
 <meta name="description" content="Work out how far your bike will go, how long you can ride and what it will cost, from your fuel, mileage, tank size and speed.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
 <style>
   .layout{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(320px,1.05fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:26px}
   @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -20,16 +21,16 @@
   .ctl .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
   .ctl label{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .ctl .num{display:flex;align-items:center;gap:6px}
-  .ctl .num input{width:84px;padding:7px 9px;border-radius:8px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:700 16px var(--sans);text-align:right}
+  .ctl .num input{width:84px;padding:7px 9px;border-radius:8px;border:1px solid #b9c1d1;background:#ffffff;color:var(--text);font:700 16px var(--sans);text-align:right}
   .ctl .num span{font-size:12px;color:var(--muted);min-width:34px}
-  .ctl .num input:focus,.ctl select:focus{outline:2px solid var(--red);border-color:transparent}
+  .ctl .num input:focus,.ctl select:focus{outline:2px solid var(--saffron);border-color:transparent}
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:50%}
-  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p),#2a3040 var(--p))}
-  input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2a3040}
-  input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--red)}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--red);margin-top:-7px}
-  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--red)}
-  input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--saffron) var(--p),#d5dbe6 var(--p))}
+  input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#d5dbe6}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--saffron)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--saffron);margin-top:-7px}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--saffron)}
+  input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
   .dual{position:relative;height:28px}
   .dual input{position:absolute;inset:0;pointer-events:none;background:none}
   .dual input::-webkit-slider-thumb{pointer-events:auto}
@@ -37,40 +38,40 @@
   .dual input::-webkit-slider-runnable-track{background:transparent}
   .dual input::-moz-range-track{background:transparent}
   .dual input::-moz-range-progress{background:transparent}
-  .dual .rail{position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:#2a3040}
-  .dual .band{position:absolute;top:10px;height:8px;border-radius:4px;background:var(--red)}
-  .ctl select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
+  .dual .rail{position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:#d5dbe6}
+  .dual .band{position:absolute;top:10px;height:8px;border-radius:4px;background:var(--saffron)}
+  .ctl select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #b9c1d1;background:#ffffff;color:var(--text);font:500 15px var(--sans)}
   .hint2{font-size:12.5px;color:var(--muted);margin-top:6px}
-  .warn{background:#2a1d10;border:1px solid #6b4a1c;color:#ffcf8a;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:8px}
+  .warn{background:#fff3e6;border:1px solid #ff9f45;color:#7a3600;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:8px}
   .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
-  .tile{background:#1b1220;border:1px solid #3a2730;border-radius:12px;padding:12px 14px}
-  .tile small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
-  .tile b{display:block;font-family:var(--cond);font-size:32px;line-height:1.05;color:#fff}
-  .tile span{font-size:12.5px;color:#c4cad6}
+  .tile{background:#fff3e6;border:1px solid #ffc48a;border-radius:12px;padding:12px 14px}
+  .tile small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a3d00}
+  .tile b{display:block;font-family:var(--cond);font-size:32px;line-height:1.05;color:var(--text)}
+  .tile span{font-size:12.5px;color:#3a4463}
   .chart{margin-top:22px}
   .chart h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:4px}
   .chart .cap{font-size:12.5px;color:var(--muted);margin-bottom:10px}
   .row{display:grid;grid-template-columns:118px 1fr 158px;gap:10px;align-items:center;margin:8px 0}
-  .row .v{font:700 12.5px var(--sans);white-space:nowrap;color:#fff;text-align:right;overflow:hidden;text-overflow:ellipsis}
+  .row .v{font:700 12.5px var(--sans);white-space:nowrap;color:var(--text);text-align:right;overflow:hidden;text-overflow:ellipsis}
   @media (max-width:560px){.row .v{font-size:12px}.row{grid-template-columns:1fr 142px;row-gap:4px;margin:12px 0}.row .nm{grid-column:1/-1}.tile b{font-size:25px}}
-  .row .nm{font-size:13px;color:#d5dae3;line-height:1.2}
-  .row .track{position:relative;height:26px;background:#141924;border-radius:0 6px 6px 0}
+  .row .nm{font-size:13px;color:#2a3454;line-height:1.2}
+  .row .track{position:relative;height:26px;background:#eef1f6;border-radius:0 6px 6px 0}
   .row .lo,.row .hi{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
-  .row .hi{background:repeating-linear-gradient(135deg,rgba(224,41,63,.45) 0 6px,rgba(224,41,63,.25) 6px 12px)}
-  .row .lo{background:var(--red)}
-  .row .tank{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--red)}
+  .row .hi{background:repeating-linear-gradient(135deg,rgba(255,122,26,.55) 0 6px,rgba(255,122,26,.25) 6px 12px)}
+  .row .lo{background:var(--saffron)}
+  .row .tank{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--saffron)}
   .key{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
   .key i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
-  .gauge{position:relative;height:34px;border-radius:8px;background:#141924;overflow:hidden;border:1px solid var(--line)}
-  .gauge .f{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#e0293f,#ff5a6a)}
-  .gauge .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:#fff;text-shadow:0 1px 3px #000}
-  .gauge .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+  .gauge{position:relative;height:34px;border-radius:8px;background:#eef1f6;overflow:hidden;border:1px solid var(--line)}
+  .gauge .f{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff7a1a,#ff9f45)}
+  .gauge .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:var(--text);text-shadow:0 0 3px #fff}
+  .gauge .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(16,26,58,.14)}
   .src{font-size:12px;color:var(--muted);margin-top:16px}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -129,7 +130,7 @@
       <div class="chart" id="cDist"></div>
       <div class="chart" id="cTime"></div>
       <div class="chart" id="cCost"></div>
-      <div class="key"><span><i style="background:var(--red)"></i>Sure amount</span><span><i style="background:repeating-linear-gradient(135deg,rgba(224,41,63,.45) 0 4px,rgba(224,41,63,.25) 4px 8px)"></i>Possible extra, depending on mileage</span></div>
+      <div class="key"><span><i style="background:var(--saffron)"></i>Sure amount</span><span><i style="background:repeating-linear-gradient(135deg,rgba(255,122,26,.55) 0 4px,rgba(255,122,26,.25) 4px 8px)"></i>Possible extra, depending on mileage</span></div>
       <p class="src">Estimates only. Real mileage changes with load, terrain, altitude, weather and how you ride. Keep a reserve and refuel before the light comes on in remote areas.</p>
     </div>
   </div>
@@ -237,7 +238,7 @@
   sync(); calc();
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>

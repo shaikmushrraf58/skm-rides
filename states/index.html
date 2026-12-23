@@ -4,34 +4,36 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>States of India · SKM GROUP</title>
 <meta name="description" content="All 28 states and 8 union territories of India, with 1,150 places to ride to — photos, districts and why each one is worth the ride.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
 <style>
-  .search{width:100%;max-width:420px;margin-top:6px;padding:12px 16px;border-radius:12px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:500 15px var(--sans)}
-  .search:focus{outline:2px solid var(--red);border-color:transparent}
+  .search{width:100%;max-width:420px;margin-top:6px;padding:12px 16px;border-radius:12px;border:1px solid #b9c1d1;background:#ffffff;color:var(--text);font:500 15px var(--sans)}
+  .search:focus{outline:2px solid var(--saffron);border-color:transparent}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
   .scard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit}
-  .scard:hover,.scard.on{border-color:var(--red)}
-  .scard.on{background:#1b1220}
+  .scard:hover,.scard.on{border-color:var(--saffron)}
+  .scard.on{background:#fff3e6}
   .scard .shape{width:58px;height:58px;flex:none}
   .scard .shape svg{width:100%;height:100%}
-  .scard .shape path{fill:#e0293f}
+  .scard .shape path{fill:#138808}
+  .scard:nth-child(even) .shape path{fill:#ff7a1a}
   .scard b{display:block;font-family:var(--cond);font-size:21px;line-height:1.05;text-transform:uppercase}
   .scard small{color:var(--muted);font-size:12px}
   #detail{margin:22px 0 8px;scroll-margin-top:90px}
   #detail:empty{display:none}
-  .close{float:right;background:none;border:1px solid #3a4152;color:var(--paper);border-radius:99px;padding:6px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-  .close:hover{border-color:var(--red)}
+  .close{float:right;background:none;border:1px solid #b9c1d1;color:var(--text);border-radius:99px;padding:6px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .close:hover{border-color:var(--saffron)}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -54,7 +56,7 @@
 
 <footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map shapes: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0) · Place photos and text: Wikipedia</footer>
 
-<script src="/assets/places.js"></script>
+<script src="/assets/places.js?v=20261223"></script>
 <script>
 (async () => {
   const P = SKM.PLACES, grid = document.getElementById('grid'), detail = document.getElementById('detail');
@@ -111,6 +113,6 @@
   if (P[start]) open(start);
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>

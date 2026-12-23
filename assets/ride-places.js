@@ -9,21 +9,21 @@ window.SKM_RIDE_NAMES={"ap":"Andhra Pradesh","tg":"Telangana","kl":"Kerala","mp"
   const IMG = 'https://upload.wikimedia.org/wikipedia/';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const css = `.rp{margin:8px 0 10px}.rp-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between;margin:22px 0 14px}
-.rp-head h4{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--saffron,var(--red,#e0293f));margin:0}
-.rp-head input{flex:0 1 260px;padding:9px 14px;border-radius:999px;border:1px solid var(--line,#2a2f3b);background:rgba(255,255,255,.04);color:inherit;font:500 14px inherit}
+.rp-head h4{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--saffron-text,#b84300);margin:0}
+.rp-head input{flex:0 1 260px;padding:9px 14px;border-radius:999px;border:1px solid var(--line,#dfe3ec);background:#fff;color:inherit;font:500 14px inherit}
 .rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.rp-card{background:rgba(255,255,255,.03);border:1px solid var(--line,#232835);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.rp-card:hover{border-color:var(--saffron,var(--red,#e0293f))}
-.rp-ph{aspect-ratio:16/10;background:linear-gradient(135deg,#1d2230,#2b1f26);position:relative;overflow:hidden}
+.rp-card{background:#fff;border:1px solid var(--line,#dfe3ec);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.rp-card:hover{border-color:var(--saffron,#ff7a1a)}
+.rp-ph{aspect-ratio:16/10;background:linear-gradient(135deg,#fff3e6,#dff1dc);position:relative;overflow:hidden}
 .rp-ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}.rp-ph img.on{opacity:1}
-.rp-ph i{position:absolute;inset:0;display:grid;place-items:center;font:800 46px 'Barlow Condensed',sans-serif;color:rgba(255,255,255,.14);font-style:normal}
-.rp-ph em{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;padding:3px 8px;border-radius:99px;font-style:normal}
+.rp-ph i{position:absolute;inset:0;display:grid;place-items:center;font:800 46px 'Barlow Condensed',sans-serif;color:rgba(26,35,126,.2);font-style:normal}
+.rp-ph em{position:absolute;left:8px;top:8px;background:#0b5d05;color:#fff;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;padding:3px 8px;border-radius:99px;font-style:normal}
 .rp-tx{padding:11px 13px 13px;display:flex;flex-direction:column;gap:4px;flex:1}
 .rp-tx b{font:700 19px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
-.rp-tx small{color:var(--muted,#9aa3b2);font-size:12px}
+.rp-tx small{color:var(--muted,#56607a);font-size:12px}
 .rp-tx p{font-size:13.5px;line-height:1.45;margin:2px 0 6px;opacity:.85}
-.rp-ln{margin-top:auto;display:flex;gap:14px;font-size:12px}.rp-ln a{color:var(--muted,#9aa3b2);text-decoration:none}.rp-ln a:hover{color:var(--saffron,var(--red,#e0293f))}
-.rp-none{color:var(--muted,#9aa3b2);font-size:14px}`;
+.rp-ln{margin-top:auto;display:flex;gap:14px;font-size:12px}.rp-ln a{color:var(--muted,#56607a);text-decoration:none}.rp-ln a:hover{color:var(--saffron-text,#b84300)}
+.rp-none{color:var(--muted,#56607a);font-size:14px}`;
   let styled = false;
   const imgUrl = (p, w) => !p ? '' : IMG + (p.includes('/500px-') ? p.replace('/500px-', '/' + w + 'px-') : p);
   const card = (id, p, i) => {

@@ -4,50 +4,51 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Us · SKM Group</title>
 <meta name="description" content="Contact SKM Group — ride invites, collabs, trip planning and bike questions. Send us an enquiry and we'll get back to you.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
 <style>
   .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:start}
-  .contact .side p{color:#c4cad6;font-size:15px;margin-top:14px}
-  .contact .side a{color:#fff}
+  .contact .side p{color:#3a4463;font-size:15px;margin-top:14px}
+  .contact .side a{color:var(--text)}
   form.panel{padding:clamp(20px,3vw,32px)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
   .full{grid-column:1/-1}
   .f label{display:block;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-  .f label i{color:var(--red);font-style:normal}
-  .f input,.f select,.f textarea{width:100%;font:500 15px var(--sans);color:var(--paper);background:#0c0f16;border:1px solid #2c3242;
+  .f label i{color:var(--saffron-text);font-style:normal}
+  .f input,.f select,.f textarea{width:100%;font:500 15px var(--sans);color:var(--text);background:#ffffff;border:1px solid #b9c1d1;
     border-radius:10px;padding:12px 14px;outline:none;transition:border-color .15s}
   .f textarea{min-height:130px;resize:vertical;line-height:1.5}
-  .f select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#9aa3b2 50%),linear-gradient(135deg,#9aa3b2 50%,transparent 50%);
+  .f select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#56607a 50%),linear-gradient(135deg,#56607a 50%,transparent 50%);
     background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
-  .f input:focus,.f select:focus,.f textarea:focus{border-color:#5a6477}
-  .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--red)}
-  .f .err{display:none;color:#ff6b7d;font-size:12.5px;margin-top:6px}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:#8cc484}
+  .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--saffron)}
+  .f .err{display:none;color:#b3261e;font-size:12.5px;margin-top:6px}
   .f.bad .err{display:block}
   .phone{display:grid;grid-template-columns:118px 1fr;gap:8px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .send{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .send button{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);border:1px solid var(--red);
+  .send button{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:var(--saffron);border:1px solid var(--saffron);
     border-radius:99px;padding:14px 28px;cursor:pointer}
   .send button[disabled]{opacity:.6;cursor:wait}
   .send small{color:var(--muted);font-size:12.5px}
   .msg{display:none;margin-top:18px;padding:14px 16px;border-radius:10px;font-size:14.5px}
-  .msg.ok{display:block;background:#0f2a1c;border:1px solid #1f6b43;color:#bff0d3}
-  .msg.no{display:block;background:#2a0f15;border:1px solid #6b1f2c;color:#ffc9d1}
-  .count{float:right;color:#5c6473;font-size:11px;letter-spacing:0;text-transform:none}
+  .msg.ok{display:block;background:#e9f5e7;border:1px solid #138808;color:#0b4f05}
+  .msg.no{display:block;background:#fdecea;border:1px solid #b3261e;color:#8c1d18}
+  .count{float:right;color:#56607a;font-size:11px;letter-spacing:0;text-transform:none}
   @media (max-width:860px){.contact{grid-template-columns:1fr}}
   @media (max-width:560px){.grid{grid-template-columns:1fr}.phone{grid-template-columns:104px 1fr}}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/">Trips</a></li>
@@ -55,7 +56,7 @@
     <li><a href="/states/">States</a></li>
     <li><a href="/blogs/">Blogs</a></li>
     <li><a href="/about/">About Us</a></li>
-    <li class="keep"><a href="/contact/" class="on">Contact</a></li>
+    <li><a href="/contact/" class="on">Contact</a></li>
   </ul>
 </nav>
 
@@ -263,6 +264,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>

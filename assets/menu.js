@@ -17,22 +17,22 @@
   ];
   var css = ''
     + '.sm-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:10px;margin-right:6px;'
-    + 'background:rgba(255,255,255,.06);border:1px solid #2c3242;border-radius:10px;cursor:pointer;flex:none}'
-    + '.sm-btn span{display:block;height:2px;background:#f4f1ea;border-radius:2px}'
-    + '.sm-btn:hover{border-color:#e0293f}'
+    + 'background:#fff;border:1px solid #b9c1d1;border-radius:10px;cursor:pointer;flex:none}'
+    + '.sm-btn span{display:block;height:2px;background:#101a3a;border-radius:2px}'
+    + '.sm-btn:hover{border-color:#ff7a1a}'
     + '.sm-left{display:flex;align-items:center;gap:6px;min-width:0}'
     + '.sm-shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:998;opacity:0;pointer-events:none;transition:opacity .25s}'
-    + '.sm-drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:#0f121a;border-right:1px solid #232835;z-index:999;'
+    + '.sm-drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:#ffffff;border-right:0;border-top:6px solid #ff7a1a;border-bottom:6px solid #138808;z-index:999;'
     + 'transform:translateX(-102%);transition:transform .28s ease;display:flex;flex-direction:column;padding:18px 16px;overflow-y:auto;font-family:Inter,system-ui,sans-serif}'
     + 'body.sm-open .sm-shade{opacity:1;pointer-events:auto}body.sm-open .sm-drawer{transform:none}body.sm-open{overflow:hidden}'
     + '.sm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}'
-    + '.sm-head b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:24px;letter-spacing:.04em;color:#f4f1ea}'
-    + '.sm-x{background:none;border:0;color:#f4f1ea;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}'
-    + '.sm-drawer a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:#f4f1ea;border-left:3px solid transparent}'
+    + '.sm-head .brand b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:24px;letter-spacing:.03em;color:#101a3a}'
+    + '.sm-x{background:none;border:0;color:#101a3a;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}'
+    + '.sm-drawer a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:#101a3a;border-left:3px solid transparent}'
     + '.sm-drawer a strong{display:block;font-family:"Barlow Condensed",Impact,sans-serif;font-size:21px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}'
-    + '.sm-drawer a small{display:block;color:#9aa3b2;font-size:12.5px}'
-    + '.sm-drawer a:hover{background:#171c27}.sm-drawer a.on{background:#171c27;border-left-color:#e0293f}'
-    + '.sm-foot{margin-top:auto;padding-top:18px;color:#5c6473;font-size:12px}'
+    + '.sm-drawer a small{display:block;color:#56607a;font-size:12.5px}'
+    + '.sm-drawer a:hover{background:#fff3e6}.sm-drawer a.on{background:#fff3e6;border-left-color:#ff7a1a}'
+    + '.sm-foot{margin-top:auto;padding-top:18px;color:#56607a;font-size:12px}'
     + '@media (max-width:640px){.nav ul li:not(.keep){display:none!important}}'
     // phones: keep text at the size we set (no auto-enlarging in landscape), let long headings wrap instead of
     // running off-screen, and use 16px text in form boxes so iPhones don't zoom in when one is tapped
@@ -44,7 +44,7 @@
   var drawer = document.createElement('aside');
   drawer.className = 'sm-drawer'; drawer.id = 'sideMenu'; drawer.setAttribute('aria-label', 'Site menu'); drawer.setAttribute('aria-hidden', 'true');
   function fill(list) {
-    drawer.innerHTML = '<div class="sm-head"><b>SKM GROUP</b><button class="sm-x" type="button" aria-label="Close menu">&times;</button></div>'
+    drawer.innerHTML = '<div class="sm-head"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span><button class="sm-x" type="button" aria-label="Close menu">&times;</button></div>'
       + list.map(function (l) {
           var on = l[0].indexOf('#') < 0 && path === l[0];
           return '<a href="' + l[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><strong>' + l[1] + '</strong><small>' + l[2] + '</small></a>';

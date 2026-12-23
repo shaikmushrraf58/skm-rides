@@ -118,29 +118,25 @@ window.NEARBY = (() => {
         layer.clearLayers();
         const dLat = r / 111.32, dLon = r / (111.32 * Math.cos(rad(w.lat)));
         map.fitBounds([[w.lat - dLat, w.lon - dLon], [w.lat + dLat, w.lon + dLon]], { padding: [10, 10] });
-        L.circle([w.lat, w.lon], { radius: r * 1000, color: '#e0293f', weight: 1, fillOpacity: .04, interactive: false }).addTo(layer);
-        L.circleMarker([w.lat, w.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#3ddc84', fillOpacity: 1 }).bindTooltip(esc(w.name)).addTo(layer);
+        L.circle([w.lat, w.lon], { radius: r * 1000, color: '#ff7a1a', weight: 1, fillOpacity: .04, interactive: false }).addTo(layer);
+        L.circleMarker([w.lat, w.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#138808', fillOpacity: 1 }).bindTooltip(esc(w.name)).addTo(layer);
       },
       marker(it, color, onClick) {
-        const m = L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: '#0b0d12', fillColor: color, fillOpacity: 1 })
+        const m = L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: '#101a3a', fillColor: color, fillOpacity: 1 })
           .bindTooltip(esc(it.name)).on('click', onClick).addTo(layer);
-        return { remove: () => layer.removeLayer(m), sel: on => { m.setStyle({ radius: on ? 11 : 7, color: on ? '#fff' : '#0b0d12' }); if (on) { m.bringToFront(); m.openTooltip(); } }, pan: () => map.panTo(m.getLatLng()) };
+        return { remove: () => layer.removeLayer(m), sel: on => { m.setStyle({ radius: on ? 11 : 7, color: on ? '#fff' : '#101a3a' }); if (on) { m.bringToFront(); m.openTooltip(); } }, pan: () => map.panTo(m.getLatLng()) };
       },
     };
   }
-  const DARK = [{ elementType: 'geometry', stylers: [{ color: '#1d2027' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#9aa3b2' }] },
-    { elementType: 'labels.text.stroke', stylers: [{ color: '#0b0d12' }] }, { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2c313c' }] },
-    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a4152' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0e1626' }] },
-    { featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }];
   function googleMap(el, g) {
-    const map = new g.maps.Map(el, { styles: DARK, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: 'cooperative', clickableIcons: false });
+    const map = new g.maps.Map(el, { mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: 'cooperative', clickableIcons: false });
     let shapes = [];
-    const dot = (color, big) => ({ path: g.maps.SymbolPath.CIRCLE, scale: big ? 10 : 7, fillColor: color, fillOpacity: 1, strokeColor: big ? '#fff' : '#0b0d12', strokeWeight: 2 });
+    const dot = (color, big) => ({ path: g.maps.SymbolPath.CIRCLE, scale: big ? 10 : 7, fillColor: color, fillOpacity: 1, strokeColor: big ? '#fff' : '#101a3a', strokeWeight: 2 });
     return {
       area(w, r) {
         shapes.forEach(s => s.setMap(null)); shapes = [];
-        const c = new g.maps.Circle({ map, center: { lat: w.lat, lng: w.lon }, radius: r * 1000, strokeColor: '#e0293f', strokeWeight: 1, fillOpacity: .04, clickable: false });
-        shapes.push(c, new g.maps.Marker({ map, position: { lat: w.lat, lng: w.lon }, title: w.name, icon: dot('#3ddc84'), zIndex: 1 }));
+        const c = new g.maps.Circle({ map, center: { lat: w.lat, lng: w.lon }, radius: r * 1000, strokeColor: '#ff7a1a', strokeWeight: 1, fillOpacity: .04, clickable: false });
+        shapes.push(c, new g.maps.Marker({ map, position: { lat: w.lat, lng: w.lon }, title: w.name, icon: dot('#138808'), zIndex: 1 }));
         map.fitBounds(c.getBounds(), 10);
       },
       marker(it, color, onClick) {

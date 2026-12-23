@@ -4,51 +4,52 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://upload.wikimedia.org; connect-src 'self' https://en.wikipedia.org https://maps.mail.ru https://overpass-api.de https://overpass.private.coffee https://nominatim.openstreetmap.org https://maps.googleapis.com https://places.googleapis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ff7a1a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip Planner · SKM GROUP</title>
 <meta name="description" content="Plan a motorcycle trip across India: ready-made routes with day-by-day plans, a fuel and days calculator, and a packing checklist.">
-<link rel="icon" type="image/png" href="/SKMGROUP%20Mountain%20Rider%20Logo.png">
+<link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
 <style>
   .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
   .tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit}
-  .tcard:hover,.tcard.on{border-color:var(--red)}
-  .tcard.on{background:#1b1220}
+  .tcard:hover,.tcard.on{border-color:var(--saffron)}
+  .tcard.on{background:#fff3e6}
   .tcard b{display:block;font-family:var(--cond);font-size:24px;line-height:1.05;text-transform:uppercase;margin:4px 0 8px}
   .tcard .row{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-  .kick{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .kick{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--saffron-text)}
   .plan{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr);gap:clamp(18px,4vw,44px);margin-top:26px;align-items:start}
   @media (max-width:900px){.plan{grid-template-columns:1fr}}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
   @media (max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}}
-  .facts div{background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .facts b{display:block;font-family:var(--cond);font-size:24px;letter-spacing:0;color:var(--paper);text-transform:none}
-  .days{list-style:none;border-left:2px solid #2d3444;margin-left:8px}
-  .days li{position:relative;padding:0 0 14px 20px;color:#d5dae3}
-  .days li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+  .facts div{background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .facts b{display:block;font-family:var(--cond);font-size:24px;letter-spacing:0;color:var(--text);text-transform:none}
+  .days{list-style:none;border-left:2px solid var(--green);margin-left:8px}
+  .days li{position:relative;padding:0 0 14px 20px;color:#2a3454}
+  .days li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--saffron);border:2px solid var(--bg)}
   .days li em{font-style:normal;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block}
-  .note{background:#0c0f16;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;color:#c4cad6;font-size:14px;margin-top:14px}
+  .note{background:#ffffff;border:1px solid var(--line);border-left:3px solid var(--saffron);border-radius:10px;padding:12px 14px;color:#3a4463;font-size:14px;margin-top:14px}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
   .calc label{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .calc input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid #3a4152;background:#0f131b;color:var(--paper);font:600 16px var(--sans)}
-  .calc input:focus{outline:2px solid var(--red);border-color:transparent}
+  .calc input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid #b9c1d1;background:#ffffff;color:var(--text);font:600 16px var(--sans)}
+  .calc input:focus{outline:2px solid var(--saffron);border-color:transparent}
   .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
-  .out div{background:#1b1220;border:1px solid #3a2730;border-radius:12px;padding:14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9b6bd}
-  .out b{display:block;font-family:var(--cond);font-size:34px;color:#fff;letter-spacing:0}
+  .out div{background:#fff3e6;border:1px solid #ffc48a;border-radius:12px;padding:14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a3d00}
+  .out b{display:block;font-family:var(--cond);font-size:34px;color:var(--text);letter-spacing:0}
   .check{columns:2 260px;list-style:none}
   .check li{break-inside:avoid;margin-bottom:8px}
-  .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:#d5dae3}
-  .check input{accent-color:var(--red);width:18px;height:18px;margin-top:2px;flex:none}
-  .check h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;color:var(--paper);margin:4px 0 8px}
-  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #3a4152;background:none;color:var(--paper);cursor:pointer}
-  .btn:hover{border-color:var(--red)}
+  .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:#2a3454}
+  .check input{accent-color:var(--saffron);width:18px;height:18px;margin-top:2px;flex:none}
+  .check h4{font-family:var(--cond);font-size:20px;text-transform:uppercase;color:var(--text);margin:4px 0 8px}
+  .btn{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #b9c1d1;background:none;color:var(--text);cursor:pointer}
+  .btn:hover{border-color:var(--saffron)}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="logo" href="/"><img src="/SKMGROUP%20Mountain%20Rider%20Logo.png" alt="">SKM GROUP</a>
+  <a class="logo" href="/" aria-label="SKM GROUP, Riders Kaa Paradise: home"><img src="/assets/skm-emblem.webp" alt="" width="144" height="86"><span class="brand"><b><i class="o">S</i>K<i class="g">M</i> GROUP</b><small><i class="o">Riders</i> Kaa <i class="g">Paradise</i></small></span></a>
   <ul>
     <li class="keep"><a href="/">Home</a></li>
     <li><a href="/trips/" class="on">Trips</a></li>
@@ -70,7 +71,7 @@
   <div class="plan">
     <div>
       <div class="imap" id="imap"><div class="tip" id="tip"></div></div>
-      <div class="legend"><span><b style="background:#3ddc84"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#e0293f"></b>Finish</span></div>
+      <div class="legend"><span><b style="background:#138808"></b>Start</span><span><b style="background:#fff"></b>Stop</span><span><b style="background:#ff7a1a"></b>Finish</span></div>
     </div>
     <div class="panel" id="detail"></div>
   </div>
@@ -102,7 +103,7 @@
 
 <footer>© <span id="yr"></span> SKM GROUP · skmgroup.dpdns.org · Map: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/india</a> (CC BY 4.0)</footer>
 
-<script src="/assets/places.js"></script>
+<script src="/assets/places.js?v=20261223"></script>
 <script>
 /* =====================================================================
    EDIT HERE — ready-made trips. stops: [name, latitude, longitude].
@@ -169,7 +170,7 @@ const CHECK = {
     tripsEl.querySelectorAll('.tcard').forEach(c => c.classList.toggle('on', c.dataset.id === id));
     if (m) { if (routeG) routeG.remove(); routeG = SKM.drawRoute(m.svg, t.stops); }
     detail.innerHTML = `<span class="kick">${t.region}</span><h3 style="font-family:var(--cond);font-size:clamp(32px,4vw,46px);text-transform:uppercase;line-height:.95;margin:6px 0 8px">${t.name}</h3>
-      <p style="color:#c4cad6">${t.summary}</p>
+      <p style="color:#3a4463">${t.summary}</p>
       <div class="facts"><div><b>~${t.km.toLocaleString('en-IN')}</b>km</div><div><b>${t.days}</b>days</div><div><b>${t.season}</b>best season</div><div><b>${t.level}</b>difficulty</div></div>
       <ol class="days">${planDays(t)}</ol>
       <div class="note">${t.note}</div>`;
@@ -200,6 +201,6 @@ const CHECK = {
   select(TRIPS.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : 'ladakh', false);
 })();
 </script>
-<script src="/assets/menu.js" defer></script>
+<script src="/assets/menu.js?v=20261223" defer></script>
 </body>
 </html>
