@@ -14,14 +14,14 @@
 <meta property="og:title" content="SKM Group: Born to Ride. Driven to Explore. United by India.">
 <meta property="og:description" content="Exploring every corner of India on two wheels.">
 <meta property="og:url" content="https://www.skmgroup.dpdns.org/">
-<meta property="og:image" content="{{OG}}">
+<meta property="og:image" content="https://www.skmgroup.dpdns.org/assets/hero-himalaya.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/skm-icon.png">
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
-<link rel="preload" as="image" fetchpriority="high" imagesizes="(max-aspect-ratio:3/2) 150vh, 100vw" imagesrcset="{{HERO_SET}}">
+<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-himalaya.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SKM Group","url":"https://www.skmgroup.dpdns.org/","logo":"https://www.skmgroup.dpdns.org/assets/skm-icon.png","description":"Motorcycle touring community exploring all 28 states and 8 Union Territories of India."}</script>
 <style>
 /* Colours of the Indian flag: saffron for actions, white ground, India green, chakra navy for text */
@@ -72,18 +72,15 @@ footer::before{content:"";position:absolute;left:0;right:0;height:6px;background
 
 /* hero: words in the sky, road left clear */
 .hero{position:relative;min-height:max(680px,100vh);min-height:max(680px,100svh);display:flex;background:#2a3454;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,18,.62),rgba(8,12,18,.5) 58%,rgba(8,12,18,0) 80%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,18,.52),rgba(8,12,18,.4) 52%,rgba(8,12,18,0) 80%)}
 .hero .wrap{width:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:28px;padding-block:clamp(120px,17vh,180px) clamp(30px,5vh,60px)}
 h1{font-size:clamp(37px,min(6.6vw,11.6vh),124px);line-height:.95;letter-spacing:-.035em}
 h1 span{display:block;color:#fff}
 h1 span:first-child{color:#ff9a4a}
 h1 span:last-child{color:#7ddc6a}
 .hero .lede{margin:0;max-width:34em;color:#fff;font-size:clamp(17px,1.5vw,23px);line-height:1.5;text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,18,.7)}
-.hero .ride{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;container-type:size}
-.ride-stage{position:absolute;bottom:0;width:max(100cqw,150cqh);aspect-ratio:3/2;left:calc((100cqw - max(100cqw,150cqh))*var(--px,.5))}
-.ride-stage>*{position:absolute;left:0;top:0;display:block;max-width:none}
-.ride-stage img{width:100%;height:100%;object-fit:cover}
+.hero .ride{position:absolute;left:0;z-index:-1;pointer-events:none}
 
 /* the map */
 .atlas .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,56px)}
@@ -229,8 +226,7 @@ footer::before{bottom:100%}
 }
 @media(max-width:760px){
   .hero::after{background:linear-gradient(180deg,rgba(8,12,18,.7),rgba(8,12,18,.62) 46%,rgba(8,12,18,0) 62%)}
-  .hero>img{object-position:70% 100%}
-  .hero .ride{--px:.7}
+  .hero>img{object-position:64% 75%}
   .hero .wrap{justify-content:flex-start;gap:20px;padding-top:108px}
   .hero h1{font-size:min(8.6vw,50px)}
   .read{position:static;width:auto;text-align:left;min-height:62px;margin-top:-6px}
@@ -288,7 +284,7 @@ footer::before{bottom:100%}
 
 <main>
 <section class="hero" aria-label="Introduction">
-  {{HERO}}
+  <img fetchpriority="high" decoding="async" width="1672" height="941" alt="Dirt mountain track facing a wall of snow-covered Himalayan peaks" src="/assets/hero-himalaya.webp">
   <div class="wrap">
     <h1><span>Born to Ride.</span> <span>Driven to Explore.</span> <span>United by India.</span></h1>
     <p class="lede">Experience the freedom of two wheels across India's mountains, deserts, valleys and coastlines.</p>
@@ -425,6 +421,6 @@ footer::before{bottom:100%}
 })();
 </script>
 <script src="/assets/menu.js?v=20261223" defer></script>
-<script src="/assets/hero-ride.js?v=1" defer></script>
+<script src="/assets/hero-ride.js?v=2" defer></script>
 </body>
 </html>
