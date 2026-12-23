@@ -31,8 +31,8 @@ const shot = (group, i, size, max) => {
   return `<figure class="${group[0]}${+i + 1}">${img(x[0], `${x[1]}, ${x[2]}`, `(max-width:760px) 100vw, ${size}`, +max || 1280)}<figcaption><b>${esc(x[1])}</b> ${esc(x[2])}</figcaption></figure>`;
 };
 
-/* the 36: each one is its own outline, cut from a photograph taken there */
-const tile = p => `<li><a href="/states/#${p.id}" data-id="${p.id}" data-at="${esc(p.at)}" data-img="${thumb(photo(p.id)[0], 0)}"><span class="shape"></span><b><i>${p.n}</i> ${esc(p.name)}</b></a></li>`;
+/* the 36: names, photos and links for the homepage map */
+const tile = p => `<li><a href="/states/#${p.id}" data-id="${p.id}" data-at="${esc(p.at)}" data-img="${thumb(photo(p.id)[0], 0)}"><b><i>${p.n}</i> ${esc(p.name)}</b></a></li>`;
 
 const T = readFileSync(new URL('scripts/home.template.html', root), 'utf8');
 const parts = {

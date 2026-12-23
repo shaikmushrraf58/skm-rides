@@ -185,23 +185,6 @@ h1 span:last-child{color:#7ddc6a}
 .ride .go a{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
 .ride .go a:hover{border-color:var(--saffron)}
 
-/* the 36 */
-.all36 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 60px;flex-wrap:wrap}
-.all36 h3{margin-top:clamp(48px,6vw,100px);padding-bottom:16px;border-bottom:4px solid var(--green);font-size:clamp(25px,2.6vw,44px)}
-.cut{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(26px,3vw,52px) clamp(14px,2vw,34px);margin-top:clamp(26px,3vw,48px)}
-.cut.u{grid-template-columns:repeat(4,1fr)}
-.cut a{display:block;text-decoration:none}
-.shape{display:block;aspect-ratio:1;margin-bottom:14px}
-.cut.u .shape{aspect-ratio:1.25}
-.shape svg{width:100%;height:100%;overflow:visible}
-.shape .bg{fill:#cfe6cb}
-.shape .ln{fill:none;stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.cut a:hover .ln,.cut a:focus-visible .ln{stroke:var(--saffron)}
-.cut b{display:block;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:700}
-.cut b i{font-style:normal;color:#56607a;font-weight:600;margin-right:.25em;font-variant-numeric:tabular-nums}
-.cut a:hover b{color:var(--saffron-text)}
-.all36 .note{margin-top:34px;font-size:14px;color:var(--grey)}
-
 footer{position:relative;background:var(--deep);color:#fff;padding-block:clamp(48px,5vw,80px) 30px;font-size:16px}
 footer::before{bottom:100%}
 .f .full{width:min(340px,80vw);border-radius:12px}
@@ -222,7 +205,6 @@ footer::before{bottom:100%}
   .side{display:grid;gap:18px;align-content:start}
   .side img{aspect-ratio:16/10;flex:none}
   .ride .wrap{grid-template-columns:minmax(0,1fr)}
-  .cut{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:760px){
   .hero::after{background:linear-gradient(180deg,rgba(8,12,18,.7),rgba(8,12,18,.62) 46%,rgba(8,12,18,0) 62%)}
@@ -263,8 +245,6 @@ footer::before{bottom:100%}
   .farm .plot figure{height:54vw}
   .farm .plot .f1,.farm .plot .f2{grid-column:1/-1!important;height:62vw}
   .farm .plot figcaption{font-size:13px;padding:6px 10px 0 0}
-  .cut{grid-template-columns:repeat(3,1fr)}
-  .cut.u{grid-template-columns:repeat(2,1fr)}
   .legal details ul{columns:1}
 }
 </style>
@@ -276,7 +256,7 @@ footer::before{bottom:100%}
   <ul>
     <li class="md"><a href="#explore">Map</a></li>
     <li class="md"><a href="#landscapes">Landscapes</a></li>
-    <li class="md"><a href="#territories">States &amp; UTs</a></li>
+    <li class="md"><a href="/states/">States &amp; UTs</a></li>
     <li class="md"><a href="/about/">About</a></li>
     <li class="keep"><a href="/contact/">Contact</a></li>
   </ul>
@@ -300,6 +280,11 @@ footer::before{bottom:100%}
       <div class="mid"><div id="map"><p class="read" id="read"><b>Every piece is a photograph</b><span>Each state and Union Territory is filled with a place inside it. Choose one to open its guide.</span></p><div class="key"><span style="--k:#138808">State</span><span style="--k:#ff7a1a">Union Territory</span></div></div></div>
       <div class="side">{{EAST}}</div>
     </div>
+  </div>
+  <!-- names, photos and links the map above reads -->
+  <div hidden>
+<ol class="cut">{{STATES}}</ol>
+<ol class="cut u">{{UTS}}</ol>
   </div>
 </section>
 
@@ -356,24 +341,13 @@ footer::before{bottom:100%}
       <div class="go"><a href="/trips/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21c0-5 12-4 12-9S6 9 6 3M12 3v2M12 19v2"/></svg>Pick a route</a><a href="/planner/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Plan a trip</a><a href="/permits/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Check permits</a><a href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact us</a></div></div>
   </div>
 </section>
-
-<section class="all36 paper band" id="territories" aria-labelledby="h-all">
-  <div class="wrap">
-    <div class="top"><h2 id="h-all">All 36, piece by piece.</h2><p class="lead">Every outline is cut from a photograph taken there. Open one for its places to ride.</p></div>
-    <h3 id="states">28 States</h3>
-    <ol class="cut">{{STATES}}</ol>
-    <h3 id="uts">8 Union Territories</h3>
-    <ol class="cut u">{{UTS}}</ol>
-    <p class="note">Outlines are not to the same scale. The two island territories are shown as circles. Puducherry and Daman show their largest areas.</p>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f">
       <div><img class="full" src="/assets/skm-logo.webp" alt="SKM GROUP, Riders Kaa Paradise" width="1200" height="670" loading="lazy"><p>Exploring every corner of India on two wheels.</p></div>
-      <ul id="foot-links"><li><a href="#explore">Map</a></li><li><a href="#territories">States &amp; UTs</a></li><li><a href="/trips/">Trips</a></li><li><a href="/planner/">Trip planner</a></li><li><a href="/blogs/">Blogs</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <ul id="foot-links"><li><a href="#explore">Map</a></li><li><a href="/states/">States &amp; UTs</a></li><li><a href="/trips/">Trips</a></li><li><a href="/planner/">Trip planner</a></li><li><a href="/blogs/">Blogs</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
     </div>
     <div class="legal"><span>© {{YEAR}} SKM Group. All rights reserved.</span><details><summary>Photo and map credits</summary><ul>{{CREDITS}}</ul></details></div>
   </div>
@@ -386,7 +360,6 @@ footer::before{bottom:100%}
   function near(el,cb,m){if(!el)return;if(!('IntersectionObserver' in window))return cb(el);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();cb(el)}})},{rootMargin:m||'700px 0px'});io.observe(el)}
   function shapes(){return lib||(lib=load('/assets/home-map.js').then(function(){return window.IN36}))}
   var WEST={gj:1}, // crop from the left
-      ROUND={an:1,ld:1}, // islands, shown as circles in the tiles
       DOT={ch:1,dl:1,py:1,ld:1,dn:1};
   // one photograph clipped to one outline; box is [x,y,w,h]
   function cut(key,shape,box,id,url){return '<clipPath id="'+key+'">'+shape+'</clipPath><image clip-path="url(#'+key+')" href="'+url+'" x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'" preserveAspectRatio="'+(WEST[id]?'xMin':'xMid')+'YMid slice"/>'}
@@ -402,12 +375,7 @@ footer::before{bottom:100%}
     var first=read.innerHTML,svg=map.firstChild;
     function tell(e){var g=e.target.closest('a[data-id]');if(!g)return;var a=$('.cut a[data-id="'+g.dataset.id+'"]');read.innerHTML='<b></b><span></span>';read.firstChild.textContent=name(a);read.lastChild.textContent=(a.closest('.u')?'Union Territory':'State')+'. Photograph: '+a.dataset.at}
     svg.addEventListener('mouseover',tell);svg.addEventListener('focusin',tell);svg.addEventListener('mouseleave',function(){read.innerHTML=first});
-  }).catch(function(){read.innerHTML='<b>The map did not load</b><span>All 36 are listed further down this page.</span>'})});
-  // tiles
-  document.querySelectorAll('.cut').forEach(function(ol){near(ol,function(){shapes().then(function(M){
-    ol.querySelectorAll('a').forEach(function(a){var id=a.dataset.id,d=(M.t&&M.t[id])||M.s[id].d,b=ROUND[id]?[0,0,100,100]:size(d),p=ROUND[id]?'<circle cx="50" cy="50" r="50"/>':'<path d="'+d+'"/>';
-      a.firstChild.innerHTML='<svg aria-hidden="true" viewBox="'+b.join(' ')+'" preserveAspectRatio="xMinYMax meet">'+p.replace('<','<g class="bg"><')+'</g>'+cut('t-'+id,p,b,id,pic(a,500))+'<g class="ln">'+p+'</g></svg>'})
-  }).catch(function(){})})});
+  }).catch(function(){read.innerHTML='<b>The map did not load</b><span><a href="/states/">See all 36 on the States page</a></span>'})});
   // if a photo is refused (Wikimedia limits bursts), ask again twice; the last try for page photos is the JPEG version
   addEventListener('error',function(e){var im=e.target,html=im.tagName==='IMG';if(!html&&im.tagName!=='image')return;
     var url=html?im.src:im.getAttribute('href'),n=+im.dataset.n||0;if(n>1||!url||url.indexOf('wikimedia')<0)return;im.dataset.n=n+1;
