@@ -1,4 +1,4 @@
-/* SKM GROUP — side menu (hamburger drawer) shared by every page */
+/* SKM GROUP — side menu (hamburger drawer) and footer, shared by every page */
 (function () {
   var links = [
     ['/', 'Home', 'Back to the start'],
@@ -34,6 +34,18 @@
     + '.sm-drawer a:hover{background:#fff3e6}.sm-drawer a.on{background:#fff3e6;border-left-color:#ff7a1a}'
     + '.sm-foot{margin-top:auto;padding-top:18px;color:#56607a;font-size:12px}'
     + '@media (max-width:640px){.nav ul li:not(.keep){display:none!important}}'
+    // footer
+    + 'footer.ft{margin:0;padding:clamp(44px,5vw,76px) 0 26px;text-align:left;font-size:16px;line-height:1.5}main+footer.ft,.toast+footer.ft{margin-top:56px}'
+    + '.ft-in{max-width:1680px;margin:0 auto;padding:0 clamp(18px,4.4vw,72px)}'
+    + '.ft-top{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,minmax(0,1fr));gap:40px clamp(20px,3vw,56px)}'
+    + '.ft img{display:block;width:min(260px,70vw);height:auto;border-radius:10px;background:none}.ft-top p{margin:14px 0 0;max-width:30ch;color:#fff}'
+    + '.ft h2{font:700 16px/1.3 inherit;font-family:inherit;font-size:16px;font-weight:700;font-stretch:100%;letter-spacing:0;text-transform:none;color:#ffc48a;margin:0 0 10px}'
+    + '.ft ul{list-style:none;margin:0;padding:0}.ft-top li a{display:inline-block;padding:6px 0;color:#fff;text-decoration:none}'
+    + '.ft a:hover,.ft a[aria-current]{text-decoration:underline;text-decoration-color:#ff7a1a;text-decoration-thickness:2px;text-underline-offset:5px}'
+    + '.ft-sos a{display:block;color:#fff;text-decoration:none;padding:4px 0 10px}.ft-sos b{display:block;font-size:26px;line-height:1.15}.ft-sos small{font-size:14px}'
+    + '.ft-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);font-size:14px}.ft-end>div{max-width:80ch}.ft-end .ft-up{margin-left:auto}'
+    + '@media (max-width:1100px){.ft-top{grid-template-columns:repeat(4,minmax(0,1fr))}.ft-id{grid-column:1/-1}}'
+    + '@media (max-width:700px){.ft-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.ft-end .ft-up{margin-left:0}}@media print{footer.ft{display:none}}'
     // phones: keep text at the size we set (no auto-enlarging in landscape), let long headings wrap instead of
     // running off-screen, and use 16px text in form boxes so iPhones don't zoom in when one is tapped
     + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}h1,h2,h3{overflow-wrap:break-word}'
@@ -52,10 +64,44 @@
       + '<div class="sm-foot">skmgroup.dpdns.org</div>';
     drawer.querySelector('.sm-x').addEventListener('click', function () { set(false); btn.focus(); });
   }
-  fill(links);
+  /* the footer: every page in the menu, grouped. A page not named here goes under Explore. */
+  var foot = document.querySelector('footer'), note, social = [];
+  var PLAN = ['/planner/', '/hotels/', '/restaurants/', '/petrol/', '/fuel/', '/permits/'], US = ['/about/', '/contact/'];
+  if (foot) {
+    // keep what each page already says about its data (photo, map and price credits)
+    note = document.createElement('div');
+    var own = foot.querySelector('details');
+    if (own) { note.className = 'legal-note'; note.appendChild(own); }
+    else note.innerHTML = foot.innerHTML.replace(/^\s*©[\s\S]*?skmgroup\.dpdns\.org(\s*·\s*)?/, '');
+    foot.className = 'ft';
+  }
+  function footer(list) {
+    if (!foot) return;
+    function col(title, items) {
+      return '<nav aria-label="' + title + '"><h2>' + title + '</h2><ul>' + items.map(function (l) {
+        return '<li><a href="' + l[0] + '"' + (path === l[0] ? ' aria-current="page"' : '') + '>' + l[1].replace(/&(?!amp;)/g, '&amp;') + '</a></li>';
+      }).join('') + '</ul></nav>';
+    }
+    function pick(set) { return list.filter(function (l) { return set.indexOf(l[0]) >= 0; }); }
+    foot.innerHTML = '<div class="ft-in"><div class="ft-top"><div class="ft-id"><a href="/" aria-label="SKM GROUP: home"><img src="/assets/skm-logo.webp" alt="SKM GROUP, Riders Kaa Paradise" width="1200" height="670" loading="lazy"></a><p>Exploring every corner of India on two wheels.</p></div>'
+      + col('Explore', list.filter(function (l) { return PLAN.concat(US).indexOf(l[0]) < 0; })) + col('Plan your ride', pick(PLAN)) + col('SKM GROUP', pick(US).concat(social))
+      + '<div class="ft-sos"><h2>Help on the road</h2><a href="tel:112"><b>112</b><small>Any emergency, all India</small></a><a href="tel:1033"><b>1033</b><small>National Highway helpline, 24 hours</small></a></div></div>'
+      + '<div class="ft-end"><span>© ' + new Date().getFullYear() + ' SKM GROUP. All rights reserved.</span><a class="ft-up" href="#">Back to top</a></div></div>';
+    if (note.innerHTML.trim()) foot.querySelector('.ft-end').insertBefore(note, foot.querySelector('.ft-up'));
+    foot.querySelector('.ft-up').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo(0, 0); });
+  }
+  var pages = links;
+  fill(links); footer(links);
+  // social links: add them in /assets/config.js and they appear in every footer
+  function addSocial() {
+    social = ((window.SKM_CONFIG || {}).social || []).filter(function (s) { return /^https:\/\//.test(s[1]); }).map(function (s) { return [s[1], s[0]]; });
+    if (social.length) footer(pages);
+  }
+  if (window.SKM_CONFIG) addSocial();
+  else { var cf = document.createElement('script'); cf.src = '/assets/config.js'; cf.onload = addSocial; document.head.appendChild(cf); }
   // the menu list lives in /assets/menu-links.json, always fetched fresh so new pages show up straight away
   fetch('/assets/menu-links.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (list) { if (list && list.length && JSON.stringify(list) !== JSON.stringify(links)) fill(list); }).catch(function () {});
+    .then(function (list) { if (list && list.length && JSON.stringify(list) !== JSON.stringify(links)) { pages = list; fill(list); footer(list); } }).catch(function () {});
   var shade = document.createElement('div'); shade.className = 'sm-shade';
   document.body.appendChild(shade); document.body.appendChild(drawer);
 
