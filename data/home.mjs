@@ -91,16 +91,6 @@ export const PHOTOS = {
 };
 PHOTOS.gj = PHOTOS.rann;
 
-// Films: [Commons path, title, place and length, author, licence, optional part to play: #t=start,end in seconds]
-export const VIDEOS = [
-  ['4/48/Sohra_Monsoon_Roads.webm', 'Monsoon highway to Sohra', 'Meghalaya, 1 minute', 'Wann Majaw', 'CC BY 4.0', '#t=5,65'],
-  ['5/5a/Sohrarim.webm', 'The road through Sohrarim', 'Meghalaya, 51 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['4/4e/Mawlangren_Above_the_Clouds.webm', 'Mawlangren above the clouds', 'Meghalaya, 49 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['c/c1/Phe_Phe_falls.webm', 'Phe Phe Falls', 'Meghalaya, 34 seconds', 'Wann Majaw', 'CC BY 4.0'],
-  ['f/f2/Paddy_Fields.webm', 'Terraced paddy', 'Uttarakhand, 11 seconds', 'Bhuvi Uniyal', 'CC BY-SA 4.0'],
-  ['4/4f/Varkala_Beach.webm', 'The Arabian Sea at Varkala', 'Kerala, 19 seconds', 'Shishirdasika', 'CC BY-SA 4.0'],
-];
-
 // Photographs beside the map: [photo, landscape, place]. The first five go on the left (west), the rest on the right (east).
 export const AROUND = [
   ['kalpa', 'Himalayan ranges', 'Kinner Kailash, Himachal Pradesh'],
