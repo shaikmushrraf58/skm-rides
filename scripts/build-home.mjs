@@ -40,7 +40,6 @@ const parts = {
   HERO_SET: srcset(hero), HERO: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud at sunrise', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
   OG: `${CM}thumb/${enc(hero[0])}/1280px-${encodeURIComponent(file(hero[0]))}`,
   WEST: AROUND.slice(0, 5).map(beside).join(''), EAST: AROUND.slice(5).map(beside).join(''),
-  RIDE: img('thar', 'Empty road through the Thar desert near Jaisalmer, Rajasthan', '100vw', 1920),
   STATES: P.filter(p => !p.ut).map(tile).join(''), UTS: P.filter(p => p.ut).map(tile).join(''),
   YEAR: new Date().getFullYear(),
 };
