@@ -4,6 +4,7 @@
 export const PHOTOS = {
   padum: ['8/8d/Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg', 9069, 6046, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   zulukroad: ['a/ab/Winding_road_at_Zuluk_village.jpg', 6000, 4000, 'Laluttam', 'CC BY-SA 4.0'],
+  zanskarroad: ['9/9c/NPD_Road_South_Zangla_Zanskar_Jun24_A7CR_00970.jpg', 9504, 6336, 'Timothy A. Gonsalves', 'CC BY-SA 4.0'],
   spitiroad: ['7/7d/Camino_a_Spiti_valley,_Himachal_Pradesh_(8512879095).jpg', 2160, 1440, 'Carlos Adampol Galindo', 'CC BY-SA 2.0'],
   valparai: ['2/26/Valparai_GhatRoad.JPG', 2048, 1536, 'Dilli2040', 'CC BY-SA 3.0'],
   indus: ['7/70/Indus_River_in_Ladakh_01.jpg', 5184, 3456, 'Bernard Gagnon', 'CC BY-SA 4.0'],
