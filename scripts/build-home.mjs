@@ -35,9 +35,9 @@ const shot = (group, i, size, max) => {
 const tile = p => `<li><a href="/states/#${p.id}" data-id="${p.id}" data-at="${esc(p.at)}" data-img="${thumb(photo(p.id)[0], 0)}"><span class="shape"></span><b><i>${p.n}</i> ${esc(p.name)}</b></a></li>`;
 
 const T = readFileSync(new URL('scripts/home.template.html', root), 'utf8');
-const hero = photo('zulukroad');
+const hero = photo('zanskarroad');
 const parts = {
-  HERO_SET: srcset(hero), HERO: img('zulukroad', 'Hairpin road at Zuluk, Sikkim, above a sea of cloud at sunrise', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
+  HERO_SET: srcset(hero), HERO: img('zanskarroad', 'Empty mountain road near Zangla, Zanskar, Ladakh, below snow peaks', '(max-aspect-ratio:3/2) 150vh, 100vw', 1920, 'fetchpriority="high"'),
   OG: `${CM}thumb/${enc(hero[0])}/1280px-${encodeURIComponent(file(hero[0]))}`,
   WEST: AROUND.slice(0, 5).map(beside).join(''), EAST: AROUND.slice(5).map(beside).join(''),
   STATES: P.filter(p => !p.ut).map(tile).join(''), UTS: P.filter(p => p.ut).map(tile).join(''),
