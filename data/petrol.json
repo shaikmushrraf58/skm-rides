@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-28",
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "source": "goodreturns.in",
  "source_url": "https://www.goodreturns.in/petrol-price.html",
  "states": [
@@ -10,7 +10,7 @@
   {"name":"Assam","id":"as","price":105.73,"change":0},
   {"name":"Bihar","id":"br","price":113.37,"change":0},
   {"name":"Chandigarh","id":"ch","price":101.54,"change":0},
-  {"name":"Chhatisgarh","id":"ct","price":108.06,"change":0},
+  {"name":"Chhatisgarh","id":"ct","price":109.73,"change":0},
   {"name":"Dadra and Nagar Haveli and Daman and Diu","id":"dn","price":99.44,"change":0},
   {"name":"Delhi","id":"dl","price":102.12,"change":0},
   {"name":"Goa","id":"ga","price":104,"change":0},
